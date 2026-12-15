@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>رياضيات ريما وديما</title>
+<meta name="claude:search" content="صفحة تدريب تفاعلية لرياضيات الصف الثاني، الفصل الرابع: تمثيل البيانات وقراءتها. الطفلة تختار درساً من ثمانية وتحل أسئلة تتغير كل مرة: جدول الإشارات، التمثيل بالصور وبالأعمدة، أنشئ جدولاً، الحدث الأكيد والمستحيل، والأكثر والأقل إمكانية، مع نجوم وتلميحات فورية. ألوان أصفر وأزرق مرحة مثل كتاب المدرسة، تشبه ألعاب التعليم للأطفال.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1533);--card:light-dark(#ffffff,#18204a);--soft:light-dark(#fff5cc,#242c5e);--ink:light-dark(#152042,#eef1ff);--mute:light-dark(#56607e,#aab3d8);--line:light-dark(#d5dcee,#38447e);--sun:#ffd23f;--blue:light-dark(#1f4fd6,#6f95ff);--deep:#1f4fd6;--ok:light-dark(#178a45,#5ee08f);--bad:light-dark(#c62828,#ff8a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Baloo Bhaijaan 2',Tahoma,'Segoe UI',sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding-inline:max(4vw,16px)}
+header{background:var(--sun);color:#1b1d2e;padding-block:16px 14px}
+.hd{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:4px 0 0;font-size:16px}
+.girls{display:flex;gap:8px;align-items:center}
+.girls button{min-height:50px;padding:4px 24px;border-radius:999px;border:3px solid #1b1d2e;background:#fff;color:#1b1d2e;font-weight:800;font-size:21px}
+.girls button[aria-pressed=true]{background:#1b1d2e;color:var(--sun)}
+nav{background:var(--deep);padding-block:14px}
+.track{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;max-width:1240px;margin:auto}
+.st{border:0;border-radius:18px;background:rgba(255,255,255,.13);color:#fff;padding:8px 6px;text-align:center;min-height:92px;line-height:1.25}
+.st:hover{background:rgba(255,255,255,.24)}
+.st b{display:block;font-size:22px}
+.st span{display:block;font-size:14px}
+.st i{display:block;font-style:normal;color:var(--sun);letter-spacing:2px;font-size:17px;margin-top:2px}
+.st[aria-current=true]{background:#fff;color:#1f4fd6}
+.st[aria-current=true] i{color:#e0a000}
+main{max-width:1240px;margin:auto;padding-block:20px 48px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);gap:20px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.idea{background:var(--soft);border-radius:22px;padding:18px 20px;align-self:start}
+.idea small{font-weight:700;color:var(--mute);font-size:15px}
+.idea h2{margin:0 0 8px;font-size:clamp(26px,3vw,34px);line-height:1.1}
+.idea p{margin:0 0 10px}
+.idea .ex{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.work{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px clamp(14px,3vw,28px) 22px}
+.prog{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:center;color:var(--mute);font-size:15px}
+.dots{display:flex;gap:6px}.dots span{width:15px;height:15px;border-radius:50%;background:var(--line)}
+.dots .d1{background:var(--ok)}.dots .d0{background:var(--bad)}.dots .now{outline:3px solid var(--blue);outline-offset:1px}
+.qt{font-size:clamp(20px,2.6vw,25px);font-weight:700;margin:8px 0 14px;line-height:1.5}
+.qv{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.ans{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.op,.go,.sm{min-height:54px;min-width:90px;padding:6px 20px;border-radius:16px;border:3px solid var(--blue);background:var(--card);font-weight:800;font-size:22px}
+.op:hover,.sm:hover{background:var(--soft)}
+.op.yes{background:var(--ok);border-color:var(--ok);color:#fff}
+.op.no{border-color:var(--bad);color:var(--bad);opacity:.55;text-decoration:line-through}
+.go{background:var(--deep);border-color:var(--deep);color:#fff}
+.sm{min-height:48px;font-size:19px;min-width:0}
+.ghost{border-color:var(--line)}
+.fb{min-height:1.6em;text-align:center;font-size:20px;font-weight:700;margin:14px 0 0;line-height:1.5}
+.fb.good{color:var(--ok);animation:pop .35s}.fb.bad{color:var(--bad)}
+@keyframes pop{from{transform:scale(.7)}}
+.next{display:flex;justify-content:center;margin-top:12px}
+.scroll{overflow-x:auto;max-width:100%}
+table.tt{border-collapse:collapse;background:var(--card);font-size:18px}
+.tt th{background:var(--sun);color:#1b1d2e}
+.tt th,.tt td{border:2px solid var(--line);padding:4px 12px;text-align:center;vertical-align:middle}
+.tt td.n{font-weight:800;color:var(--blue);min-width:2.4em}
+.ta{stroke:var(--ink);stroke-width:3;stroke-linecap:round;display:block}
+.tw{min-height:56px;min-width:70px;display:flex;align-items:center;justify-content:center;padding:4px 12px;border:2px dashed var(--line);border-radius:12px}
+.pg,.bg{border:3px solid var(--blue);border-radius:16px;padding:10px;background:var(--card);width:min(100%,520px)}
+.gt{text-align:center;font-weight:800;margin-bottom:6px}
+.pr{display:grid;grid-template-columns:6.5em minmax(0,1fr);border-top:2px solid var(--line)}
+.pl{display:flex;align-items:center;gap:4px;font-weight:700;font-size:15px;padding:2px 4px;background:var(--soft)}
+.pc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.pc i,.pc button{aspect-ratio:1;border:0;border-inline-start:1px solid var(--line);display:grid;place-items:center;background:none;padding:3px;border-radius:0}
+.pc button:hover{background:var(--soft)}
+.ic{width:100%;max-width:36px;height:auto;display:block}
+.ic.s{width:24px;flex:none}
+.key{margin-top:8px;font-size:15px;font-weight:700;border:2px solid var(--line);border-radius:10px;padding:2px 10px;display:inline-block}
+.bgi{display:grid;grid-template-columns:2em repeat(var(--n),minmax(0,1fr))}
+.ax{font-size:15px;color:var(--mute);display:grid;place-items:center}
+.c{height:34px;border:1px solid var(--line);margin-inline:12%;background:none;padding:0;border-radius:0;display:block;width:76%}
+button.c:hover{background:var(--soft)}
+.bl{font-size:14px;font-weight:700;text-align:center;padding-top:6px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.bag{position:relative;width:min(100%,230px);padding:24px 12px 14px;border:3px solid light-dark(#9fb3d9,#6273b5);border-radius:10px 10px 28px 28px;background:light-dark(#f2f6ff,#ffffff12)}
+.bag::before{content:'';position:absolute;inset:9px 10px auto;height:6px;border-radius:3px;background:light-dark(#9fb3d9,#6273b5)}
+.bc{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.cu{width:36px;height:36px;flex:none}
+.cu.b{width:54px;height:54px}
+.done{text-align:center;padding:10px 0}
+.big{font-size:70px;line-height:1.1;color:#f0b000;letter-spacing:10px}
+.dim{color:var(--line)}
+@media(prefers-reduced-motion:reduce){.fb.good{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="apple" viewBox="0 0 40 40"><path d="M20 12c-4-3-14-2-14 9 0 8 6 16 10 16 2 0 2-1 4-1s2 1 4 1c4 0 10-8 10-16 0-11-10-12-14-9z" fill="#e53935"/><path d="M20 12c0-4 1-6 3-8" stroke="#6d4c41" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M22 9c3-4 8-4 10-3-1 3-6 5-10 3z" fill="#43a047"/><ellipse cx="13" cy="20" rx="2.2" ry="4.5" fill="#fff" opacity=".4"/></symbol>
+<symbol id="orange" viewBox="0 0 40 40"><circle cx="20" cy="22" r="14" fill="#fb8c00"/><circle cx="20" cy="22" r="14" fill="none" stroke="#e65100" stroke-width="1"/><path d="M20 8c2-3 7-4 9-3-2 4-6 5-9 3z" fill="#43a047"/><circle cx="14" cy="17" r="3" fill="#fff" opacity=".35"/></symbol>
+<symbol id="banana" viewBox="0 0 40 40"><path d="M7 9c1 16 15 25 29 17l-1-4C23 27 12 20 11 9z" fill="#fdd835" stroke="#b8860b" stroke-width="1.3" stroke-linejoin="round"/><path d="M7 9l1-3 3 1v2z" fill="#6d4c41"/></symbol>
+<symbol id="grape" viewBox="0 0 40 40"><g fill="#8e24aa"><circle cx="13" cy="14" r="5"/><circle cx="23" cy="14" r="5"/><circle cx="18" cy="22" r="5"/><circle cx="28" cy="22" r="5"/><circle cx="8" cy="22" r="5"/><circle cx="13" cy="30" r="5"/><circle cx="23" cy="30" r="5"/></g><path d="M18 9c1-3 3-5 6-6" stroke="#6d4c41" stroke-width="2" fill="none"/><g fill="#fff" opacity=".35"><circle cx="11" cy="12" r="1.5"/><circle cx="16" cy="20" r="1.5"/><circle cx="11" cy="28" r="1.5"/></g></symbol>
+<symbol id="straw" viewBox="0 0 40 40"><path d="M20 37C11 30 7 22 7 17c0-4 5-6 13-6s13 2 13 6c0 5-4 13-13 20z" fill="#e91e63"/><path d="M11 12l5-5 4 4 4-4 5 5-9 2z" fill="#2e7d32"/><g fill="#ffeb3b"><ellipse cx="14" cy="19" rx="1" ry="1.5"/><ellipse cx="20" cy="18" rx="1" ry="1.5"/><ellipse cx="26" cy="19" rx="1" ry="1.5"/><ellipse cx="17" cy="25" rx="1" ry="1.5"/><ellipse cx="23" cy="25" rx="1" ry="1.5"/><ellipse cx="20" cy="31" rx="1" ry="1.5"/></g></symbol>
+<symbol id="cube" viewBox="0 0 40 40"><rect x="4" y="13" width="26" height="23" rx="3" fill="currentColor"/><path d="M4 13l7-8h26l-7 8z" fill="currentColor"/><path d="M4 13l7-8h26l-7 8z" fill="#fff" opacity=".32"/><path d="M30 13l7-8v23l-7 8z" fill="currentColor"/><path d="M30 13l7-8v23l-7 8z" fill="#000" opacity=".25"/><circle cx="17" cy="24.5" r="5" fill="#000" opacity=".2"/></symbol>
+</svg>
+
+<header class="band">
+ <div class="hd">
+  <div><h1>رياضيات ريما وديما</h1><p>الفصل الرابع: تمثيل البيانات وقراءتها</p></div>
+  <div class="girls" role="group" aria-label="مين تحل الحين؟">
+   <button id="g1" data-g="ريما" aria-pressed="true">ريما</button>
+   <button id="g2" data-g="ديما" aria-pressed="false">ديما</button>
+  </div>
+ </div>
+</header>
+<nav class="band" aria-label="الدروس"><div class="track" id="track"></div></nav>
+<main class="band">
+ <section class="idea" id="idea"></section>
+ <section class="work" aria-live="polite"><div class="prog"><span id="pt"></span><div class="dots" id="dots"></div></div><div id="qa"></div></section>
+</main>
+
+<script>
+{
+const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=s=>document.querySelector(s);
+const FR=[{n:'التفاح',s:'apple',c:'#e53935'},{n:'البرتقال',s:'orange',c:'#fb8c00'},{n:'الموز',s:'banana',c:'#fbc02d'},{n:'العنب',s:'grape',c:'#8e24aa'},{n:'الفراولة',s:'straw',c:'#e91e63'}];
+const CU=[{n:'أحمر',c:'#e53935'},{n:'أصفر',c:'#fbc02d'},{n:'أخضر',c:'#43a047'},{n:'أزرق',c:'#1e88e5'},{n:'بنفسجي',c:'#8e24aa'},{n:'برتقالي',c:'#fb8c00'}];
+const ic=(s,c='')=>`<svg class="ic ${c}" viewBox="0 0 40 40" aria-hidden="true"><use href="#${s}"/></svg>`;
+const cube=(c,b='')=>`<svg class="cu ${b}" viewBox="0 0 40 40" style="color:${c}" aria-hidden="true"><use href="#cube"/></svg>`;
+function tally(n){const g=Math.ceil(n/5);const w=Math.max(1,g)*46;let s='';
+ for(let k=0;k<g;k++){const m=Math.min(5,n-k*5),x=k*46+8;
+  for(let i=0;i<Math.min(4,m);i++)s+=`<line x1="${x+i*8}" y1="8" x2="${x+i*8}" y2="40"/>`;
+  if(m==5)s+=`<line x1="${x-5}" y1="34" x2="${x+29}" y2="14"/>`}
+ return `<svg class="ta" viewBox="0 0 ${w} 48" width="${w}" height="48" aria-label="${A(n)} إشارات">${s}</svg>`}
+function opts(n,c){const s=new Set([n]);for(const x of shuf(c))if(s.size<4&&x>=0&&x!==n)s.add(x);let k=1;while(s.size<4){if(!s.has(n+k))s.add(n+k);k++}return shuf([...s])}
+const num=(n,c)=>{const o=opts(n,c);return{opts:o.map(A),a:o.indexOf(n)}};
+const distinct=(k,lo,hi)=>shuf(Array.from({length:hi-lo+1},(_,i)=>lo+i)).slice(0,k);
+const tbl=(h,rows)=>`<div class="scroll"><table class="tt"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const fl=r=>`<span class="row" style="gap:4px;flex-wrap:nowrap">${ic(r.s,'s')}${r.n}</span>`;
+
+/* ===== رسومات ===== */
+function pgraph(d,k,edit,f){return `<div class="pg"><div class="gt">الفاكهة المفضّلة</div>${d.map((r,ri)=>`<div class="pr"><span class="pl">${ic(r.s,'s')}${r.n}</span><div class="pc">${Array.from({length:7},(_,i)=>edit?`<button data-r="${ri}" data-i="${i}" aria-label="${r.n} خانة ${A(i+1)}">${i<f[ri]?ic(r.s):''}</button>`:`<i>${i<r.v/k?ic(r.s):''}</i>`).join('')}</div></div>`).join('')}<div class="key">المفتاح: كل صورة = ${k==1?'إجابة واحدة':'إجابتان'}</div></div>`}
+function bars(d,max,edit,f){let s=`<div class="bg"><div class="gt">الفاكهة المفضّلة</div><div class="bgi" style="--n:${d.length}">`;
+ for(let L=max;L>=1;L--){s+=`<span class="ax">${A(L)}</span>`;d.forEach((r,c)=>{const on=(edit?f[c]:r.v)>=L;const st=on?`style="background:${r.c}"`:'';s+=edit?`<button class="c" data-c="${c}" data-l="${L}" ${st} aria-label="${r.n} ${A(L)}"></button>`:`<span class="c" ${st}></span>`})}
+ s+=`<span class="ax">${A(0)}</span>`+d.map(r=>`<span class="bl">${ic(r.s,'s')}${r.n}</span>`).join('');
+ return s+`</div><div class="key">عدد الطلاب</div></div>`}
+const bag=cs=>`<div class="bag"><div class="bc">${shuf(cs).map(c=>cube(c)).join('')}</div></div>`;
+
+/* ===== أسئلة القراءة (صور وأعمدة) ===== */
+function readQ(d,k,base){const t=R(0,5);const [x,y]=shuf(d);const names=d.map(r=>r.n);
+ const step=k==2?'كل صورة = ٢، عدّي بالقفز: ٢، ٤، ٦، ٨...':base;
+ if(t==0)return{t:`كم طالباً يفضّل ${x.n}؟`,...num(x.v,[x.v+k,x.v-k,x.v+1,x.v-1,x.v/k]),h:step,sol:A(x.v)};
+ if(t==1){const m=d.reduce((a,b)=>b.v>a.v?b:a);return{t:'ما الفاكهة الأكثر تفضيلاً عند الطلاب؟',opts:names,a:names.indexOf(m.n),h:'دوّري على الصف أو العمود الأطول',sol:m.n}}
+ if(t==2){const m=d.reduce((a,b)=>b.v<a.v?b:a);return{t:'ما الفاكهة التي حصلت على أقل عدد من الإجابات؟',opts:names,a:names.indexOf(m.n),h:'دوّري على الصف أو العمود الأقصر',sol:m.n}}
+ if(t==3){const [hi,lo]=x.v>y.v?[x,y]:[y,x];const v=hi.v-lo.v;return{t:`كم يزيد عدد من يفضّلون ${hi.n} على من يفضّلون ${lo.n}؟`,...num(v,[hi.v,lo.v,v+k,v-1,v+1]),h:`«كم يزيد» يعني طرح: الكبير ناقص الصغير. ${step}`,sol:`${A(hi.v)} − ${A(lo.v)} = ${A(v)}`}}
+ if(t==4){const v=x.v+y.v;return{t:`ما مجموع الطلاب الذين يفضّلون ${x.n} و${y.n}؟`,...num(v,[v+k,v-k,v+1,v-1,x.v]),h:`«المجموع» يعني جمع العددين. ${step}`,sol:`${A(x.v)} + ${A(y.v)} = ${A(v)}`}}
+ const v=d.reduce((a,b)=>a+b.v,0);return{t:'كم طالباً أجاب عن سؤال جمع البيانات كلهم؟',...num(v,[v+1,v-1,v+k+1,v-2]),h:`اجمعي كل الأعداد مع بعض. ${step}`,sol:d.map(r=>A(r.v)).join(' + ')+' = '+A(v)}}
+
+/* ===== الدروس ===== */
+const LS=[
+{c:'٤-١',n:'جدول الإشارات',p:'كل إجابة نرسم لها خطاً |. والخط الخامس نرسمه مائلاً فوق الأربعة، فتصير «حزمة» تساوي ٥.',ex:()=>`<div class="tw">${tally(5)}</div><b>= ${A(5)}</b><div class="tw">${tally(8)}</div><b>= ${A(8)}</b>`,
+ g(){const t=R(0,2);
+  if(t==0){const n=R(3,14);return{t:'كم عدد هذه الإشارات؟',v:`<div class="tw">${tally(n)}</div>`,...num(n,[n+1,n-1,n+5,n-5,n+4]),h:'كل حزمة مقفولة بخط مائل = ٥. عدّي: ٥، ١٠... وبعدها كمّلي واحد واحد',sol:A(n)}}
+  if(t==1){const n=R(3,13);let c=0;return{t:`ارسمي العدد ${A(n)} بالإشارات`,v:`<div class="tw" id="tw">${tally(0)}</div><div class="row"><button class="sm" id="add">+ خط</button><button class="sm ghost" id="del">امسحي خط</button></div>`,
+   on(el){const up=()=>{el.querySelector('#tw').innerHTML=tally(c)};el.querySelector('#add').onclick=()=>{if(c<20)c++;up()};el.querySelector('#del').onclick=()=>{if(c>0)c--;up()}},
+   ok:()=>c==n,h:()=>c<n?`رسمتِ ${A(c)} بس، نبي ${A(n)}. أضيفي خطوط`:`رسمتِ ${A(c)}، وهذا أكثر من ${A(n)}. امسحي شوي`,sol:`${A(n)} = ${tally(n)}`}}
+  const d=shuf(FR).slice(0,3);const v=distinct(3,1,9);d.forEach((r,i)=>r.v=v[i]);const [x,y]=d;const s=x.v+y.v;
+  return{t:`كم طالباً يفضّل ${x.n} و${y.n} معاً؟`,v:tbl(['الفاكهة المفضّلة','الإشارات'],d.map(r=>[fl(r),tally(r.v)])),...num(s,[s+1,s-1,x.v,y.v,s+5]),h:'عدّي إشارات كل صف، وبعدها اجمعي العددين',sol:`${A(x.v)} + ${A(y.v)} = ${A(s)}`}}},
+{c:'٤-٢',n:'التمثيل بالصور',p:'نرسم صورة لكل إجابة. انتبهي للمفتاح! إذا كان «كل صورة = إجابتين» نرسم نصف العدد: ٦ إجابات = ٣ صور.',ex:()=>`<b>٦ إجابات، والمفتاح ٢:</b><span class="row" style="gap:2px">${ic('apple','s')}${ic('apple','s')}${ic('apple','s')}</span>`,
+ g(){const k=Math.random()<.6?2:1;const d=shuf(FR).slice(0,3);const p=distinct(3,1,6);d.forEach((r,i)=>r.v=p[i]*k);const f=[0,0,0];
+  return{t:`مثّلي البيانات بالصور. اضغطي على الخانات. (المفتاح: كل صورة = ${k==1?'إجابة واحدة':'إجابتان'})`,v:tbl(['الفاكهة','الإشارات','العدد'],d.map(r=>[fl(r),tally(r.v),`<b>${A(r.v)}</b>`]))+`<div id="pgw">${pgraph(d,k,1,f)}</div>`,
+   on(el){el.querySelector('#pgw').onclick=e=>{const b=e.target.closest('button[data-r]');if(!b)return;const r=+b.dataset.r,i=+b.dataset.i;f[r]=f[r]==i+1?i:i+1;el.querySelector('#pgw').innerHTML=pgraph(d,k,1,f)}},
+   ok:()=>d.every((r,i)=>f[i]==r.v/k),
+   h:()=>{const i=d.findIndex((r,j)=>f[j]!=r.v/k);const r=d[i];return k==2?`صف ${r.n}: العدد ${A(r.v)}، وكل صورة = ٢، يعني نرسم ${A(r.v/2)} صور (نصّ العدد)`:`صف ${r.n}: العدد ${A(r.v)}، يعني ${A(r.v)} صور`},
+   sol:d.map(r=>`${r.n}: ${A(r.v/k)} صور`).join('، ')}}},
+{c:'٤-٣',n:'قراءة التمثيل بالصور',p:'نعدّ الصور في كل صف. إذا كان المفتاح «كل صورة = ٢» نعدّ بالقفز: ٢، ٤، ٦، ٨...',ex:()=>`<span class="row" style="gap:2px">${ic('orange','s')}${ic('orange','s')}${ic('orange','s')}</span><b>والمفتاح ٢ ← ٢، ٤، ٦ = ${A(6)}</b>`,
+ g(){const k=Math.random()<.55?2:1;const d=shuf(FR).slice(0,4);const p=distinct(4,1,7);d.forEach((r,i)=>r.v=p[i]*k);return{...readQ(d,k,'عدّي الصور في الصف'),v:pgraph(d,k)}}},
+{c:'٤-٤',n:'أنشئ جدولاً',p:'نرتّب المسألة في جدول: كل عمود جديد نزيد فيه نفس العدد، حتى نوصل للجواب.',ex:()=>tbl(['الوجبات','١','٢','٣'],[['الأرغفة','٣','٦','٩']]),
+ g(){const inv=Math.random()<.45;
+  const F=[{f:(k,n)=>`يقدّم مطعم ${A(k)} أرغفة خبز مع كل وجبة. إذا طلب ${A(n)} أشخاص وجبة لكل واحد، كم رغيفاً يقدّم لهم؟`,a:'الوجبات',b:'الأرغفة',ks:[3,4]},
+   {f:(k,n)=>`في كل كيس ${A(k)} برتقالات. كم برتقالة في ${A(n)} أكياس؟`,a:'الأكياس',b:'البرتقال',ks:[3,4,5]},
+   {f:(k,n)=>`لدى ذكرى ${A(n)} أزواج من الجوارب. كم جورباً في الدرج؟`,a:'الأزواج',b:'الجوارب',ks:[2]},
+   {f:(k,n)=>`للدرّاجة الهوائية ${A(k)} عجلات. كم عجلة لـ ${A(n)} درّاجات؟`,a:'الدرّاجات',b:'العجلات',ks:[3]}];
+  const I=[{f:(k,T)=>`يحتاج أحمد ${A(T)} علبة عصير، وكل صندوق فيه ${A(k)} علب. كم صندوقاً يشتري؟`,a:'الصناديق',b:'العلب',ks:[2,4,5]},
+   {f:(k,T)=>`يرمي علاء الكرة ${A(k)} مرة في اليوم. كم يوماً يحتاج حتى يرمي ${A(T)} مرة؟`,a:'الأيام',b:'الرميات',ks:[10,20]},
+   {f:(k,T)=>`سيارة حسين تسع ${A(k)} صناديق في كل مرة. كم مرة يحتاج ليوصل ${A(T)} صندوقاً؟`,a:'المرات',b:'الصناديق',ks:[5,10]}];
+  const P=pick(inv?I:F),k=pick(P.ks),n=R(2,6),T=k*n;let c=1;
+  const draw=()=>tbl([P.a,...Array.from({length:c},(_,i)=>A(i+1))],[[P.b,...Array.from({length:c},(_,i)=>A((i+1)*k))]]);
+  return{t:inv?P.f(k,T):P.f(k,n),v:`<div id="tb">${draw()}</div><button class="sm" id="col">+ أضيفي عموداً</button>`,
+   on(el){el.querySelector('#col').onclick=()=>{if(c<8){c++;el.querySelector('#tb').innerHTML=draw()}}},
+   ...num(inv?n:T,inv?[n+1,n-1,T,k]:[T+k,T-k,T+1,k+n]),
+   h:inv?`أضيفي أعمدة حتى يصير الرقم تحت = ${A(T)}، وبعدها شوفي رقم العمود فوق`:`أضيفي أعمدة حتى توصلين ${A(n)} فوق، والجواب هو الرقم اللي تحته`,sol:inv?`${A(n)}`:`${A(T)}`}}},
+{c:'٤-٥',n:'التمثيل بالأعمدة',p:'نلوّن مربعاً واحداً لكل إجابة، من تحت إلى فوق، حتى يصير طول العمود = العدد.',ex:()=>`<b>العدد ${A(3)} ←</b><span style="display:inline-flex;flex-direction:column;gap:2px">${'<span style="width:30px;height:16px;background:#fb8c00;display:block"></span>'.repeat(3)}</span>`,
+ g(){const m=R(3,4);const d=shuf(FR).slice(0,m);const v=distinct(m,1,6);d.forEach((r,i)=>r.v=v[i]);const f=d.map(()=>0);
+  return{t:'لوّني الأعمدة حسب جدول الإشارات. اضغطي على المربع اللي يوصل له العمود.',v:tbl(['الفاكهة','الإشارات'],d.map(r=>[fl(r),tally(r.v)]))+`<div id="bw">${bars(d,6,1,f)}</div>`,
+   on(el){el.querySelector('#bw').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=+b.dataset.c,L=+b.dataset.l;f[c]=f[c]==L?L-1:L;el.querySelector('#bw').innerHTML=bars(d,6,1,f)}},
+   ok:()=>d.every((r,i)=>f[i]==r.v),h:()=>{const i=d.findIndex((r,j)=>f[j]!=r.v);return `عمود ${d[i].n}: عدّي إشاراته (${A(d[i].v)}) ولوّني نفس العدد من المربعات`},sol:d.map(r=>`${r.n}: ${A(r.v)}`).join('، ')}}},
+{c:'٤-٦',n:'قراءة التمثيل بالأعمدة',p:'ننظر إلى رأس العمود، ثم نمشي بعيننا إلى الرقم على الجانب. العمود الأطول = الأكثر.',ex:()=>`<b>رأس العمود عند ٥ ← العدد ${A(5)}</b>`,
+ g(){const m=R(3,4);const d=shuf(FR).slice(0,m);const v=distinct(m,1,8);d.forEach((r,i)=>r.v=v[i]);return{...readQ(d,1,'شوفي رأس العمود والرقم اللي جنبه'),v:bars(d,8)}}},
+{c:'٤-٧',n:'الأكيد والمستحيل',p:'أكيد: يحدث دائماً، مثل سحب لون كل المكعبات من لونه. مستحيل: ما يحدث أبداً، لأن اللون مو موجود في الكيس.',ex:()=>bag(Array(5).fill('#43a047')).replace('bag"','bag" style="width:150px"')+`<b>أخضر = أكيد<br>أحمر = مستحيل</b>`,
+ g(){if(Math.random()<.8){const c=pick(CU);const q=Math.random()<.5?c:pick(CU.filter(z=>z!==c));const s=q===c;
+   return{t:`اختيار مكعب ${q.n} من هذا الكيس:`,v:bag(Array(R(6,9)).fill(c.c))+`<span class="row"><b>←</b>${cube(q.c,'b')}</span>`,opts:['أكيد','مستحيل'],a:s?0:1,
+    h:s?`كل مكعبات الكيس لونها ${c.n}، فأي مكعب تسحبينه بيكون ${c.n}`:`ما في ولا مكعب ${q.n} في الكيس، فما يمكن يطلع`,sol:s?'أكيد':'مستحيل'}}
+  const [a,b]=shuf(CU),n=R(3,5);
+  return{t:`في الكيس ${A(n)} مكعبات لونها ${a.n} و${A(n)} لونها ${b.n}. هل اختيار مكعب ${a.n} أكيد؟`,v:bag([...Array(n).fill(a.c),...Array(n).fill(b.c)]),opts:['نعم، أكيد','لا، مو أكيد'],a:1,h:`ممكن يطلع ${b.n}، فما نقدر نقول أكيد`,sol:'لا، مو أكيد'}}},
+{c:'٤-٨',n:'أكثر إمكانية وأقل إمكانية',p:'اللون اللي عدده أكثر في الكيس فرصته أكبر يطلع = أكثر إمكانية. واللون اللي عدده أقل = أقل إمكانية.',ex:()=>bag(['#e53935','#e53935','#e53935','#e53935','#fbc02d']).replace('bag"','bag" style="width:150px"')+`<b>أحمر = أكثر<br>أصفر = أقل</b>`,
+ g(){const [a,b]=shuf(CU);let [x,y]=distinct(2,1,7);const q=Math.random()<.5?a:b;const qv=q===a?x:y,ov=q===a?y:x;const more=qv>ov;const tl=[0,0];
+  const tt=()=>tbl(['اللون','الإشارات'],[[`<span class="row" style="flex-wrap:nowrap">${cube(a.c)}${a.n}</span>`,tally(tl[0])],[`<span class="row" style="flex-wrap:nowrap">${cube(b.c)}${b.n}</span>`,tally(tl[1])]]);
+  return{t:`في الكيس ${A(x)} ${a.n} و${A(y)} ${b.n}. سحب مكعب ${q.n}:`,v:bag([...Array(x).fill(a.c),...Array(y).fill(b.c)])+`<div><div id="sim">${tt()}</div><div class="row" style="margin-top:8px"><button class="sm" id="draw">جرّبي: اسحبي ١٠ مرات</button></div></div>`,
+   on(el){el.querySelector('#draw').onclick=()=>{tl[0]=tl[1]=0;for(let i=0;i<10;i++)tl[Math.random()<x/(x+y)?0:1]++;el.querySelector('#sim').innerHTML=tt()}},
+   opts:['أكثر إمكانية','أقل إمكانية'],a:more?0:1,h:`قارني: ${q.n} ${A(qv)}، واللون الثاني ${A(ov)}. اللي عدده أكثر = أكثر إمكانية`,sol:more?'أكثر إمكانية':'أقل إمكانية'}}}
+];
+LS.push({c:'★',n:'مراجعة الفصل',p:'أسئلة من كل الدروس مخلوطة. جاهزة للاختبار؟',ex:()=>'',g:()=>pick(LS.slice(0,8)).g()});
+
+/* ===== الحالة ===== */
+let st={};try{st=JSON.parse(localStorage.getItem('rd-math4')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('rd-math4',JSON.stringify(st))}catch(e){}};
+let girl=st.g||'ريما',L=0,qi=0,res=[],Q,tries=0;
+const ROUND=5;
+const best=i=>(st[girl]||{})[i]||0;
+const stars=n=>'★'.repeat(n)+`<span class="dim">${'★'.repeat(3-n)}</span>`;
+
+function drawTrack(){$('#track').innerHTML=LS.map((l,i)=>`<button class="st" data-l="${i}" aria-current="${i==L}"><b>${l.c}</b><span>${l.n}</span><i>${'★'.repeat(best(i))}${'☆'.repeat(3-best(i))}</i></button>`).join('');
+ document.querySelectorAll('.girls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==girl))}
+function drawIdea(){const l=LS[L];$('#idea').innerHTML=`<small>الدرس ${l.c}</small><h2>${l.n}</h2><p>${l.p}</p><div class="ex">${l.ex()}</div>`}
+function dots(){$('#dots').innerHTML=Array.from({length:ROUND},(_,i)=>`<span class="${i<res.length?'d'+res[i]:''} ${i==qi&&res.length<ROUND?'now':''}"></span>`).join('');$('#pt').textContent=`السؤال ${A(Math.min(qi+1,ROUND))} من ${A(ROUND)}`}
+function start(i){L=i;qi=0;res=[];drawTrack();drawIdea();ask()}
+function ask(){Q=LS[L].g();tries=0;dots();
+ $('#qa').innerHTML=`<p class="qt">${Q.t}</p><div class="qv">${Q.v||''}</div><div class="ans">${Q.opts?Q.opts.map((o,i)=>`<button class="op" data-i="${i}">${o}</button>`).join(''):'<button class="go" id="chk">تحقّقي ✓</button>'}</div><p id="fb" class="fb"></p><div class="next" id="nx"></div>`;
+ Q.on&&Q.on($('#qa'))}
+let ac;function tone(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();(ok?[523,784]:[220]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.26)})}catch(e){}}
+const PR=['أحسنتِ يا '+'{g}'+'!','ممتاز يا {g}!','برافو عليكِ يا {g}!','شاطرة يا {g}!'];
+function judge(ok,btn){const fb=$('#fb');if(res.length>qi)return;
+ if(ok){tone(1);if(btn)btn.classList.add('yes');res.push(tries?0:1);fb.className='fb good';fb.innerHTML=tries?`صح يا ${girl}! المرة الجاية من أول محاولة`:pick(PR).replace('{g}',girl);finishQ()}
+ else{tone(0);tries++;if(btn)btn.classList.add('no');fb.className='fb bad';const h=typeof Q.h=='function'?Q.h():Q.h;
+  if(tries>=3){res.push(0);fb.innerHTML=`الجواب الصحيح: ${Q.sol}`;finishQ()}else fb.innerHTML=`مو صح، حاولي مرة ثانية. تلميح: ${h}`}}
+function finishQ(){document.querySelectorAll('.op,#chk').forEach(b=>b.disabled=true);dots();$('#nx').innerHTML=`<button class="go" id="nb">${qi+1<ROUND?'السؤال التالي ←':'شوفي النتيجة'}</button>`;$('#nb').focus()}
+function result(){const c=res.filter(x=>x).length;const s=c==5?3:c>=4?2:c>=2?1:0;st[girl]=st[girl]||{};if(s>best(L))st[girl][L]=s;st.g=girl;save();drawTrack();
+ const msg=s==3?`رهيبة يا ${girl}! كل الأسئلة صح من أول مرة`:s==2?`حلو يا ${girl}! باقي شوي وتوصلين للكامل`:s==1?`بداية طيبة يا ${girl}. جرّبي مرة ثانية`:`ولا يهمك يا ${girl}، اقري «الفكرة» وجرّبي مرة ثانية`;
+ $('#pt').textContent='النتيجة';$('#qa').innerHTML=`<div class="done"><div class="big">${stars(s)}</div><p class="qt">${msg}</p><p>صح من أول محاولة: ${A(c)} من ${A(ROUND)}</p><div class="row"><button class="go" id="again">مرة ثانية</button>${L<LS.length-1?'<button class="sm" id="nextL">الدرس التالي ←</button>':''}</div></div>`}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.g){girl=t.dataset.g;st.g=girl;save();start(L);return}
+ if(t.classList.contains('st')){start(+t.dataset.l);$('main').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(t.classList.contains('op')){judge(+t.dataset.i==Q.a,t);return}
+ if(t.id=='chk'){judge(Q.ok(),null);return}
+ if(t.id=='nb'){qi++;qi<ROUND?ask():result();return}
+ if(t.id=='again'){start(L);return}
+ if(t.id=='nextL'){start(L+1)}});
+start(0);
+}
+</script>
+</body>
+</html>
