@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>رياضيات ريما وديما</title>
-<meta name="claude:search" content="صفحة تدريب تفاعلية لرياضيات الصف الثاني: الفصل الرابع (تمثيل البيانات) والفصل الخامس (جمع الأعداد المكونة من رقمين). الطفلة تختار درساً وتحل أسئلة تتغير كل مرة: جداول الإشارات، التمثيل بالصور والأعمدة، الأكيد والمستحيل، جمع العشرات، العد التصاعدي، الجمع العمودي بإعادة التجميع، والتقدير، مع نجوم وتلميحات فورية. ألوان أصفر وأزرق مرحة مثل كتاب المدرسة، تشبه ألعاب التعليم للأطفال.">
+<meta name="claude:search" content="صفحة تدريب تفاعلية لرياضيات الصف الثاني: الفصل الرابع (تمثيل البيانات) والفصل الخامس (الجمع) والفصل السادس (الطرح). الطفلة تختار درساً وتحل أسئلة تتغير كل مرة: جداول الإشارات، التمثيل بالصور والأعمدة، الأكيد والمستحيل، جمع العشرات، العد التصاعدي، الجمع العمودي بإعادة التجميع، والتقدير، مع نجوم وتلميحات فورية. ألوان أصفر وأزرق مرحة مثل كتاب المدرسة، تشبه ألعاب التعليم للأطفال.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -112,6 +112,7 @@ button.c:hover{background:var(--soft)}
 .nl span::before{content:'';position:absolute;top:-10px;left:50%;height:12px;border-left:2px solid var(--ink)}
 .nl .end{font-weight:800;color:var(--ink);font-size:16px}
 .nl .me{color:#fff;background:var(--deep);border-radius:8px;font-weight:800;font-size:16px}
+.col .x{text-decoration:line-through;text-decoration-color:#c62828;text-decoration-thickness:3px;color:var(--mute)}
 .chip{display:inline-block;padding:4px 14px;border-radius:999px;background:var(--soft);font-weight:800;font-size:20px;margin:3px}
 @media(prefers-reduced-motion:reduce){.fb.good{animation:none}}
 </style>
@@ -135,7 +136,7 @@ button.c:hover{background:var(--soft)}
   </div>
  </div>
 </header>
-<nav class="band" aria-label="الدروس"><div class="chs" role="group" aria-label="الفصل"><button class="ch" id="ch4" data-ch="4">الفصل ٤: البيانات</button><button class="ch" id="ch5" data-ch="5">الفصل ٥: الجمع</button></div><div class="track" id="track"></div></nav>
+<nav class="band" aria-label="الدروس"><div class="chs" role="group" aria-label="الفصل"><button class="ch" id="ch4" data-ch="4">الفصل ٤: البيانات</button><button class="ch" id="ch5" data-ch="5">الفصل ٥: الجمع</button><button class="ch" id="ch6" data-ch="6">الفصل ٦: الطرح</button></div><div class="track" id="track"></div></nav>
 <main class="band">
  <section class="idea" id="idea"></section>
  <section class="work" aria-live="polite"><div class="prog"><span id="pt"></span><div class="dots" id="dots"></div></div><div id="qa"></div></section>
@@ -239,8 +240,9 @@ LS.push({c:'★',n:'مراجعة الفصل',p:'أسئلة من كل الدرو�
 
 /* ===== الفصل ٥: الجمع ===== */
 let keyput=null;
-function blocks(n){const t=Math.floor(n/10),o=n%10;const w=t*13+(o?Math.ceil(o/5)*12:0)+4;let s='';
- for(let i=0;i<t;i++){const x=i*13+2;s+=`<rect x="${x}" y="2" width="10" height="60" fill="#f37021" stroke="#a8440a"/>`;for(let j=1;j<10;j++)s+=`<line x1="${x}" x2="${x+10}" y1="${2+j*6}" y2="${2+j*6}" stroke="#a8440a" stroke-width=".7"/>`}
+function blocks(n,X=0){const t=Math.floor(n/10),o=n%10;const w=t*13+(o?Math.ceil(o/5)*12:0)+4;let s='';
+ for(let i=0;i<t;i++){const x=i*13+2;s+=`<rect x="${x}" y="2" width="10" height="60" fill="#f37021" stroke="#a8440a"/>`;for(let j=1;j<10;j++)s+=`<line x1="${x}" x2="${x+10}" y1="${2+j*6}" y2="${2+j*6}" stroke="#a8440a" stroke-width=".7"/>`;
+  if(i>=t-X)s+=`<path d="M${x-1} 4L${x+11} 60M${x+11} 4L${x-1} 60" stroke="#c62828" stroke-width="2.2"/>`}
  for(let k=0;k<o;k++){const x=t*13+6+Math.floor(k/5)*12,y=52-(k%5)*12;s+=`<rect x="${x}" y="${y}" width="10" height="10" fill="#f37021" stroke="#a8440a"/>`}
  return `<svg class="blk" viewBox="0 0 ${w} 64" width="${w}" height="64" aria-label="${A(n)}">${s}</svg>`}
 function colView(nums,res,k){let g=`${k?`<span class="kv">${A(k)}</span>`:'<span></span>'}<span></span><span></span><span class="h ht">عشرات</span><span class="h ho">آحاد</span><span></span>`;
@@ -325,12 +327,80 @@ const L5=[
   return{t:`عددان مجموعهما ${A(S)}، والفرق بينهما ${A(D)}. ما هما؟`,opts:o,a:o.indexOf(ok),h:'خمّني وتحققي: لازم يكون مجموعهم = '+A(S)+' والكبير ناقص الصغير = '+A(D),sol:ok}}}
 ];
 L5.push({c:'★',n:'مراجعة الفصل',p:'أسئلة من كل دروس الجمع مخلوطة. جاهزة للاختبار؟',ex:()=>'',g:()=>pick(L5.slice(0,10)).g()});
-const CH={4:{t:'الفصل الرابع: تمثيل البيانات وقراءتها',L:LS},5:{t:'الفصل الخامس: جمع الأعداد المكوّنة من رقمين',L:L5}};
+/* ===== الفصل ٦: الطرح ===== */
+const PAD=`<div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-d="${d}">${A(d)}</button>`).join('')}<button data-d="x" style="grid-column:span 5;font-size:18px">امسحي</button></div>`;
+function subView(a,b,res){return `<div class="col"><span></span><span></span><span></span><span class="h ht">عشرات</span><span class="h ho">آحاد</span><span></span><span>${A(Math.floor(a/10))}</span><span>${A(a%10)}</span><span></span><span>${b>=10?A(Math.floor(b/10)):''}</span><span>${A(b%10)}</span><span>−</span><span class="ln"></span><span></span><span>${res>=10?A(Math.floor(res/10)):''}</span><span>${A(res%10)}</span><span></span></div>`}
+function subQ(a,b,t){const at=Math.floor(a/10),ao=a%10,bt=Math.floor(b/10),bo=b%10,br=ao<bo,d=a-b,T=Math.floor(d/10),O=d%10;
+ const v={kt:'',ko:'',o:'',t:''};let sel='o';const nm={kt:'العشرات بعد الاستلاف',ko:'الآحاد بعد الاستلاف',o:'الآحاد',t:'العشرات'};
+ const box=(id,c='')=>`<button class="bx ${c} ${sel==id?'sel':''}" data-bx="${id}" aria-label="${nm[id]}">${v[id]===''?'':A(v[id])}</button>`;
+ const draw=()=>`<div class="col">${box('kt','k')}${box('ko','k')}<span></span><span class="h ht">عشرات</span><span class="h ho">آحاد</span><span></span><span class="${v.kt!==''?'x':''}">${A(at)}</span><span class="${v.ko!==''?'x':''}">${A(ao)}</span><span></span><span>${b>=10?A(bt):''}</span><span>${A(bo)}</span><span>−</span><span class="ln"></span><span></span>${box('t')}${box('o')}<span></span></div>`;
+ const tOk=()=>v.t===T||(T===0&&(v.t===''||v.t===0));
+ return{t,v:`<div class="row" style="gap:20px;align-items:center"><div id="cw">${draw()}</div>${PAD}</div><p style="text-align:center;margin:0;color:var(--mute);font-size:15px">إذا الآحاد ما تكفي: استلفي عشرة. اكتبي فوق العشرات رقم أصغر بواحد، وفوق الآحاد الرقم الجديد.</p>`,
+  on(el){const re=()=>{el.querySelector('#cw').innerHTML=draw()};
+   keyput=d=>{if(d==='x')v[sel]='';else if(sel=='ko')v.ko=(v.ko!==''&&v.ko<10)?v.ko*10+d:d;else{v[sel]=d;if(sel=='o')sel='t'}re()};
+   el.querySelector('#cw').onclick=e=>{const x=e.target.closest('[data-bx]');if(x){sel=x.dataset.bx;re()}};
+   el.querySelector('#pad').onclick=e=>{const x=e.target.closest('[data-d]');if(x)keyput(x.dataset.d==='x'?'x':+x.dataset.d)}},
+  ok:()=>v.o===O&&tOk()&&(br?(v.kt===at-1&&(v.ko===''||v.ko===ao+10)):(v.kt===''&&v.ko==='')),
+  h:()=>{if(v.o!==O)return br?`ما نقدر نطرح ${A(bo)} من ${A(ao)}. نستلف عشرة: نشطب ${A(at)} ونكتب فوقه ${A(at-1)}، والآحاد تصير ${A(ao+10)}. وبعدها ${A(ao+10)} − ${A(bo)}`:`اطرحي الآحاد: ${A(ao)} − ${A(bo)}`;
+   if(br&&v.kt!==at-1)return `استلفنا عشرة، فلازم نشطب ${A(at)} ونكتب فوقه ${A(at-1)} (أصغر بواحد) في المربع الصغير`;
+   if(br&&v.ko!==''&&v.ko!==ao+10)return `الآحاد بعد الاستلاف = ${A(ao)} + ١٠ = ${A(ao+10)}`;
+   if(!br&&(v.kt!==''||v.ko!==''))return 'الآحاد تكفي، ما نحتاج نستلف. امسحي المربعات الصغيرة فوق';
+   return `اطرحي العشرات${br?' بعد ما نقصت واحد':''}: ${A(br?at-1:at)} − ${A(bt)}`},
+  sol:`${A(a)} − ${A(b)} = ${A(d)}`}}
+const sNo=()=>gen(()=>{const a=R(11,99);return[a,Math.random()<.45?R(1,9):R(10,a-1)]},([a,b])=>a%10>=b%10&&a>b);
+const sB1=()=>gen(()=>[R(20,99),R(2,9)],([a,b])=>a%10<b);
+const sB2=()=>gen(()=>{const a=R(30,99);return[a,R(11,a-1)]},([a,b])=>a%10<b%10&&b>=10);
+
+const L6=[
+{c:'٦-١',n:'طرح العشرات',p:'حقائق الطرح تساعدنا: ٥ − ١ = ٤، يعني ٥ عشرات − ١ عشرة = ٤ عشرات = ٤٠.',ex:()=>`${blocks(50,1)}<b>= ${A(40)}</b>`,
+ g(){const a=R(2,9),b=R(1,a-1),s=a-b;
+  if(Math.random()<.5)return{t:`${A(a)} عشرات − ${A(b)} عشرات = كم عشرة؟`,v:blocks(a*10,b),...num(s,[s+1,s-1,a+b]),h:`عدّي العصي اللي ما عليها خط، أو احسبي ${A(a)} − ${A(b)}`,sol:`${A(s)} عشرات`};
+  return{t:`${A(a*10)} − ${A(b*10)} = ؟`,v:blocks(a*10,b),...num(s*10,[s*10+10,s*10-10,s,(a+b)*10]),h:`فكّري: ${A(a)} − ${A(b)} = ${A(s)}، يعني ${A(a)} عشرات − ${A(b)} عشرات = ${A(s)} عشرات`,sol:A(s*10)}}},
+{c:'٦-٢',n:'الطرح بالعد التنازلي',p:'نبدأ بالعدد الكبير ونعدّ للوراء. ٧٥ − ٣: ٧٤، ٧٣، ٧٢. وفي ٨٨ − ٣٠ نعدّ للوراء بالعشرات: ٧٨، ٦٨، ٥٨. الآحاد ما تتغير!',ex:()=>`<span class="trail">٨٨ ← ٧٨ ← ٦٨ ← ٥٨</span>`,
+ g(){const tn=Math.random()<.6,k=R(1,3),sub=tn?k*10:k,n=gen(()=>R(20,99),x=>x-sub>=1),s=n-sub;let c=0;
+  const tr=()=>[n,...Array.from({length:c},(_,i)=>n-(i+1)*(tn?10:1))].map(A).join(' ← ');
+  return{t:`اطرحي بالعد التنازلي: ${A(n)} − ${A(sub)}`,v:`<div><div class="trail" id="tr">${tr()}</div><div class="row" style="margin-top:8px"><button class="sm" id="hop">قفزة − ${tn?'١٠':'١'}</button></div></div>`,
+   on(el){el.querySelector('#hop').onclick=()=>{if(c<k){c++;el.querySelector('#tr').textContent=tr()}}},
+   ...num(s,[s+1,s-1,n+sub,tn?n-k:s-10]),h:tn?`ابدئي من ${A(n)} وعدّي للوراء بالعشرات ${A(k)} ${k==1?'مرة':'مرات'}. رقم الآحاد يبقى ${A(n%10)}!`:`ابدئي من ${A(n)} وعدّي للوراء واحد واحد ${A(k)} ${k==1?'مرة':'مرات'}`,sol:A(s)}}},
+{c:'٦-٣',n:'الطرح بدون إعادة التجميع',p:'نكتب العددين في جدول المنازل، ونبدأ من اليمين: نطرح الآحاد أولاً، ثم العشرات.',ex:()=>subView(74,51,23),
+ g(){const [a,b]=sNo();return subQ(a,b,'أوجدي ناتج الطرح:')}},
+{c:'٦-٤',n:'الطرح بإعادة التجميع',p:'إذا الآحاد اللي فوق أصغر من اللي تحت، ما تكفي للطرح. نستلف عشرة من العشرات: كل عشرة = ١٠ آحاد.',ex:()=>`<b>٢٤ − ٨: الآحاد ٤ ما تكفي<br>نستلف عشرة ← ١٤ آحاد و١ عشرات<br>١٤ − ٨ = ٦، إذن ٢٤ − ٨ = ١٦</b>`,
+ g(){if(Math.random()<.5){const re=Math.random()<.5;const [a,b]=re?sB1():gen(()=>[R(11,99),R(1,9)],([a,b])=>a%10>=b);
+   return{t:`${A(a)} − ${A(b)}: هل نحتاج إعادة تجميع؟`,v:blocks(a),opts:['نعم','لا'],a:re?0:1,h:`قارني الآحاد: هل نقدر نطرح ${A(b)} من ${A(a%10)}؟ إذا ${A(a%10)} أصغر من ${A(b)} نحتاج نستلف عشرة`,sol:re?'نعم':'لا'}}
+  const [a,b]=Math.random()<.6?sB1():gen(()=>[R(11,99),R(1,9)],([a,b])=>a%10>=b);return subQ(a,b,'أوجدي ناتج الطرح:')}},
+{c:'٦-٥',n:'أكتب جملة عددية',p:'نقرأ المسألة ونحدد: هل الشي يزيد ولا ينقص؟ «بقي» و«كم يزيد» يعني طرح. «أخرى» و«أصبحت» يعني جمع.',ex:()=>`<b>١٠ نحلات، طار ٤ ← ١٠ − ٤ = ٦</b>`,
+ g(){const P=[[(x,y)=>`تقف ${A(x)} نملة خارج بيت النمل. إذا دخلت ${A(y)} نملات منها، فكم نملة بقيت في الخارج؟`,'-'],
+   [(x,y)=>`التقط سنجاب ${A(x)} ثمرة، ثم التقط ${A(y)} ثمرات أخرى. كم ثمرة أصبحت عند السنجاب؟`,'+'],
+   [(x,y)=>`في ساحة حديقة الحيوانات ${A(x)} أسداً. إذا دخلت ${A(y)} أسود إلى أقفاصها، فكم أسداً بقي في الساحة؟`,'-'],
+   [(x,y)=>`وقف ${A(x)} طائراً من الببغاء على شجرة، ثم حطّت ${A(y)} ببغاوات أخرى. كم ببغاء على الشجرة الآن؟`,'+'],
+   [(x,y)=>`جمع بلال ${A(x)} طائرة ورقية، وجمعت أخته سارة ${A(y)} طائرات. كم يزيد ما جمعه بلال على ما جمعته سارة؟`,'-'],
+   [(x,y)=>`خبز الخبّاز ${A(x)} رغيفاً، وباع منها ${A(y)}. كم رغيفاً بقي عنده؟`,'-'],
+   [(x,y)=>`في الفصل ${A(x)} طالباً، وغاب منهم اليوم ${A(y)} طلاب. كم طالباً في الفصل اليوم؟`,'-']];
+  const [f,op]=pick(P),x=R(12,40),y=R(2,9);const sm=`${A(x)} − ${A(y)} = ${A(x-y)}`,pl=`${A(x)} + ${A(y)} = ${A(x+y)}`;const ok=op=='-'?sm:pl;
+  const o=shuf([sm,pl,op=='-'?`${A(x)} − ${A(y)} = ${A(x-y+10)}`:`${A(x)} + ${A(y)} = ${A(x+y-10)}`]);
+  return{t:f(x,y)+' اختاري الجملة العددية الصحيحة:',opts:o,a:o.indexOf(ok),h:op=='-'?'العدد نقص («بقي» أو «كم يزيد»)، يعني طرح. وتأكدي من الناتج':'العدد زاد («أخرى» أو «أصبحت»)، يعني جمع. وتأكدي من الناتج',sol:ok}}},
+{c:'٦-٦',n:'رقمين − رقم مع إعادة التجميع',p:'٣٤ − ٦: الآحاد ٤ ما تكفي. نشطب ٣ ونكتب ٢، والآحاد تصير ١٤. ١٤ − ٦ = ٨، و٢ عشرات تنزل. إذن ٣٤ − ٦ = ٢٨.',ex:()=>`${blocks(34)}<b>← ٢٨</b>`,
+ g(){const [a,b]=sB1();return subQ(a,b,'أوجدي ناتج الطرح، ولا تنسين تنقّصين العشرات:')}},
+{c:'٦-٧',n:'رقمين − رقمين مع إعادة التجميع',p:'نفس الطريقة: إذا الآحاد ما تكفي نستلف عشرة، ونشطب رقم العشرات ونكتب أصغر منه بواحد. بعدين نطرح الآحاد، ثم العشرات.',ex:()=>`<b>٥٢ − ١٧: نشطب ٥ ونكتب ٤، والآحاد ١٢<br>١٢ − ٧ = ٥، ٤ − ١ = ٣ ← ٣٥</b>`,
+ g(){const [a,b]=sB2(),d=a-b;if(Math.random()<.3){const w=d+10;return{t:`طرحت جود ${A(a)} − ${A(b)} فكتبت ${A(w)}. وش الجواب الصحيح؟`,v:subView(a,b,w),...num(d,[w,d+1,d-1].filter(x=>x>=0)),h:'جود استلفت عشرة بس نسيت تنقّص رقم العشرات واحد',sol:A(d)}}
+  return subQ(a,b,'أوجدي ناتج الطرح:')}},
+{c:'٦-٨',n:'التحقق من صحة ناتج الطرح',p:'نتحقق بالجمع: نجمع ناتج الطرح مع العدد اللي طرحناه. إذا طلع العدد الكبير، فالإجابة صحيحة.',ex:()=>`<b>٢٥ − ١٠ = ١٥<br>١٥ + ١٠ = ٢٥ ✓</b>`,
+ g(){const [a,b]=Math.random()<.5?sB2():sNo(),c=a-b;
+  if(Math.random()<.5){const ok=`${A(c)} + ${A(b)} = ${A(a)}`;const o=shuf([ok,`${A(a)} + ${A(b)} = ${A(a+b)}`,`${A(c)} + ${A(a)} = ${A(c+a)}`]);
+   return{t:`${A(a)} − ${A(b)} = ${A(c)}. أي جملة جمع نتحقق فيها من الناتج؟`,opts:o,a:o.indexOf(ok),h:'نجمع ناتج الطرح مع العدد اللي طرحناه، ولازم يطلع العدد الكبير',sol:ok}}
+  const right=Math.random()<.5,r=right?c:c+(Math.random()<.5?10:-10)*(c>=10?1:-1);
+  return{t:`حلّت جود: ${A(a)} − ${A(b)} = ${A(r)}. تحققي بالجمع: هل الناتج صحيح؟`,v:colView([r,b],r+b),opts:['نعم، صحيح','لا، غلط'],a:right?0:1,h:`شوفي الجمع: ${A(r)} + ${A(b)} = ${A(r+b)}. هل يساوي ${A(a)}؟`,sol:right?'نعم، صحيح':`لا، الصحيح ${A(c)}`}}},
+{c:'٦-٩',n:'تقدير ناتج الطرح',p:'نقرّب كل عدد لأقرب عشرة ثم نطرح. ١، ٢، ٣، ٤ ننزل للعشرة اللي قبل. ٥، ٦، ٧، ٨، ٩ نطلع للعشرة اللي بعد.',ex:()=>`<b>٣٩ ← ٤٠ و ٣١ ← ٣٠<br>إذن ٣٩ − ٣١ ≈ ١٠</b>`,
+ g(){const [a,b]=gen(()=>[R(21,89),R(11,79)],([a,b])=>a>b&&a%10&&b%10&&rnd(a)>rnd(b));const e=rnd(a)-rnd(b);const o=opts(e,[e+10,e-10,e+20].filter(x=>x>0));
+  return{t:`قدّري ناتج ${A(a)} − ${A(b)}`,v:`<div class="row" style="flex-direction:column">${nl(a)}${nl(b)}</div>`,opts:o.map(A),a:o.indexOf(e),h:`قرّبي كل عدد: ${A(a)} ← ؟ و${A(b)} ← ؟ وبعدها اطرحي العشرتين`,sol:`${A(rnd(a))} − ${A(rnd(b))} = ${A(e)} تقريباً`}}}
+];
+L6.push({c:'★',n:'مراجعة الفصل',p:'أسئلة من كل دروس الطرح مخلوطة. جاهزة للاختبار؟',ex:()=>'',g:()=>pick(L6.slice(0,9)).g()});
+const CH={4:{t:'الفصل الرابع: تمثيل البيانات وقراءتها',L:LS},5:{t:'الفصل الخامس: جمع الأعداد المكوّنة من رقمين',L:L5},6:{t:'الفصل السادس: طرح الأعداد المكوّنة من رقمين',L:L6}};
 
 /* ===== الحالة ===== */
 let st={};try{st=JSON.parse(localStorage.getItem('rd-math4')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('rd-math4',JSON.stringify(st))}catch(e){}};
-let girl=st.g||'ريما',ch=st.ch||5,L=0,qi=0,res=[],Q,tries=0;
+let girl=st.g||'ريما',ch=st.ch||6,L=0,qi=0,res=[],Q,tries=0;
 const ROUND=5;
 const cur=()=>CH[ch].L;
 const bk=i=>ch==4?i:ch+':'+i;
