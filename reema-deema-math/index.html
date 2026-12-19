@@ -509,7 +509,7 @@ let UT=null;
 function say(t){if(!TTS){alert('المتصفح هذا ما يدعم النطق. جرّبي سفاري أو كروم.');return}
  const ss=speechSynthesis;if(!VO)pickV();if(ss.speaking||ss.pending)ss.cancel();if(ss.paused)ss.resume();
  const u=UT=new SpeechSynthesisUtterance(t);u.lang=VO?VO.lang:'ar-SA';if(VO)u.voice=VO;u.rate=.85;u.volume=1;let ok=0;u.onstart=()=>{ok=1};
- ss.speak(u);setTimeout(()=>{if(!ok&&!ss.speaking){const n=$('#vnote');if(n)n.hidden=false}},2000)}
+ u.onerror=e=>{UT.err=e.error};ss.speak(u);setTimeout(()=>{if(!ok&&!ss.speaking){const n=$('#vnote');if(n){n.hidden=false;const v=ss.getVoices();n.insertAdjacentHTML('beforeend',`<br><small dir="ltr">[v=${v.length} ar=${v.filter(x=>/^ar/i.test(x.lang)).map(x=>x.name+'/'+x.lang).join(',')||'none'} err=${UT.err||'-'} inapp=${/FBAN|FBAV|Instagram|WhatsApp|Line|Snapchat|TikTok|GSA|wv\)/.test(navigator.userAgent)?1:0} ${(navigator.userAgent.match(/OS [\d_]+|CriOS\/\d+|Version\/[\d.]+/g)||[]).join(' ')}]</small>`)}}},2000)}
 const qSay=()=>(Q.say||spoken(Q.t))+(Q.opts?'. الخيارات: '+Q.opts.map(o=>spoken(String(o))).join('، '):'');
 
 /* ===== الحالة ===== */
