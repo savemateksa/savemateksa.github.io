@@ -134,6 +134,9 @@ button.c:hover{background:var(--soft)}
 .lv{display:inline-block;padding:0 10px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap}
 .lv.a{background:#d6f5df;color:#11602f}.lv.b{background:#fff1c2;color:#7a5600}.lv.c{background:#ffd9d9;color:#9b1c1c}.lv.z{background:#e3e7f2;color:#3b4560}
 [hidden]{display:none!important}
+.hwx{background:var(--soft);border-radius:12px;padding:8px 12px;margin:0 0 6px;font:inherit;font-size:16px;line-height:1.5;white-space:pre-wrap}
+#hwt{width:100%;font:inherit;font-size:20px;border:3px solid var(--blue);border-radius:14px;padding:8px 12px;background:var(--card);color:var(--ink)}
+.hwl{margin:8px 0 0;padding-inline-start:24px;font-size:17px}.hwl li{margin-bottom:4px}.hwl .bad{color:var(--bad)}
 @media(prefers-reduced-motion:reduce){.fb.good{animation:none}}
 </style>
 </head>
@@ -157,7 +160,7 @@ button.c:hover{background:var(--soft)}
   </div>
  </div>
 </header>
-<nav class="band" aria-label="الدروس"><div class="chs" role="group" aria-label="الفصل"><button class="ch" id="ch4" data-ch="4">الفصل ٤: البيانات</button><button class="ch" id="ch5" data-ch="5">الفصل ٥: الجمع</button><button class="ch" id="ch6" data-ch="6">الفصل ٦: الطرح</button></div><div class="track" id="track"></div></nav>
+<nav class="band" aria-label="الدروس"><div class="chs" role="group" aria-label="الفصل"><button class="ch" id="ch4" data-ch="4">الفصل ٤: البيانات</button><button class="ch" id="ch5" data-ch="5">الفصل ٥: الجمع</button><button class="ch" id="ch6" data-ch="6">الفصل ٦: الطرح</button><button class="ch" id="chw" data-ch="w">✎ واجب المعلم</button></div><div class="track" id="track"></div></nav>
 <main class="band">
  <section class="idea" id="idea"></section>
  <section class="work" aria-live="polite"><div class="prog"><span id="pt"></span><div class="dots" id="dots"></div></div><div id="qa"></div></section>
@@ -454,13 +457,43 @@ function autoHint(q,l){if(/[−+]\s*\?|\?\s*[−+]/.test(q))return 'فكّري: 
   if(b<10)return o=='+'?`ابدئي من ${A(a)} وعدّي ${A(b)} للأمام`:(a%10>=b?`اطرحي الآحاد بس: ${A(a%10)} − ${A(b)}، والعشرات تبقى ${A(Math.floor(a/10))}`:`الآحاد ${A(a%10)} ما تكفي لطرح ${A(b)}، استلفي عشرة`);
   if(b%10==0)return `ابدئي من ${A(a)} وعدّي ${o=='+'?'للأمام':'للوراء'} بالعشرات ${A(b/10)} ${b==10?'مرة':'مرات'}. الآحاد ما تتغير`;
   return o=='+'?'اجمعي الآحاد أولاً، وبعدها العشرات':'اطرحي الآحاد أولاً (وإذا ما كفت استلفي عشرة)، وبعدها العشرات'}
- return l.p}
+ return l.hint||l.p}
 function mk(it,l){const q=String(it.q||'').replace(/؟/g,'?').replace(/(\d)\s*-\s*(?=[\d?])/g,'$1 − ');const show=A(q).replace(/\?/g,'؟');const v=vis(it);let Q;
  if(it.type=='add')Q=colQ(it.nums,'أوجدي ناتج الجمع:');
  else if(it.type=='sub')Q=subQ(it.a,it.b,'أوجدي ناتج الطرح:');
  else if(it.type=='mc')Q={t:show,v,opts:it.opts.map(o=>A(o)),a:it.ans,h:it.hint||autoHint(q,l),sol:A(it.opts[it.ans])};
  else Q=inQ(show,+it.ans,it.hint||autoHint(q,l),v,it.unit);
  Q.src=it.src;return Q}
+/* ===== واجب المعلم ===== */
+const toWd=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function parseHW(text){return text.split('\n').map(x=>x.trim()).filter(Boolean).map((raw,i)=>{const src='س'+(i+1);
+ const ln=toWd(raw).replace(/[؟]/g,'?').replace(/[−–—]/g,'-');
+ if(ln.includes('|')){const [q,a]=ln.split('|');const n=parseInt(a);return isNaN(n)?{bad:raw}:{type:'num',q:q.trim(),ans:n,src,raw}}
+ let m=ln.match(/^(\d+)\s*([+-])\s*(\d+)(?:\s*\+\s*(\d+))?\s*(?:=\s*\?)?$/);
+ if(m){const a=+m[1],b=+m[3],c=m[4]?+m[4]:null;
+  if(m[2]=='+'){const ns=c==null?[a,b]:[a,b,c];const t=ns.reduce((x,y)=>x+y,0);return t<=99?{type:'add',nums:ns,src,raw}:{type:'num',q:ns.join(' + ')+' = ?',ans:t,src,raw}}
+  if(c==null&&a>b)return a<=99?{type:'sub',a,b,src,raw}:{type:'num',q:a+' - '+b+' = ?',ans:a-b,src,raw}}
+ m=ln.match(/^(\d+|\?)\s*([+-])\s*(\d+|\?)\s*=\s*(\d+|\?)$/);
+ if(m&&(ln.match(/\?/g)||[]).length==1){const [x,o,y,z]=[m[1],m[2],m[3],m[4]];let ans;
+  if(z=='?')ans=o=='+'?+x+ +y:x-y;else if(x=='?')ans=o=='+'?z-y:+z+ +y;else ans=o=='+'?z-x:x-z;
+  if(ans>=0)return{type:'num',q:ln,ans,src,raw}}
+ return{bad:raw}})}
+const HWL={c:'✎',get n(){return st.hw?'واجب '+st.hw.d:'واجب المعلم'},hw0:1,hint:'اقري السؤال مرة ثانية على مهل، واستعملي أصابعك أو ارسمي',
+ get p(){const n=st.hw?parseHW(st.hw.text).filter(x=>!x.bad).length:0;return n?`فيه ${A(n)} ${n>10?'سؤال':n>2?'أسئلة':'سؤال'} من المعلم. حلّيها هنا، وبعدها انقليها على الدفتر.`:'ما فيه واجب مكتوب للحين.'},
+ ex:()=>'<button class="sm" id="hwe">✏️ اكتب الواجب (لبابا وماما)</button>',get fx(){return st.hw?parseHW(st.hw.text).filter(x=>!x.bad):[]}};
+CH.w={t:'واجب المعلم',L:[HWL]};
+function hwEditor(){const t=st.hw?st.hw.text:'';$('#pt').textContent='كتابة الواجب';
+ $('#qa').innerHTML=`<h3 style="margin:4px 0">اكتب أسئلة الواجب</h3><p class="src" style="font-size:15px;margin:0 0 6px">كل سؤال في سطر. الأرقام عربية أو إنجليزية. أمثلة:</p>
+<pre class="hwx">٤٥ − ١٨
+٣٧ + ٢٦
+١٢ + ٢٣ + ٣١
+١٦ − ؟ = ٨
+معي ٢٠ قلم وعطيت أختي ٥، كم بقي؟ | ١٥</pre><p class="src" style="font-size:14px;margin:0 0 6px">مسائل الكلام: اكتب السؤال، وبعده | والجواب.</p>
+<textarea id="hwt" rows="8" dir="rtl" aria-label="أسئلة الواجب">${t.replace(/</g,'&lt;')}</textarea><div id="hwp"></div>
+<div class="row" style="margin-top:10px"><button class="go" id="hws">احفظ الواجب</button><button class="sm" id="hwl">انسخ رابط للجوال الثاني</button>${t?'<button class="sm ghost" id="hwc">امسح الواجب</button>':''}</div><p id="hwm" class="fb"></p>`;
+ const pv=()=>{const it=parseHW($('#hwt').value);$('#hwp').innerHTML=it.length?'<ol class="hwl">'+it.map(x=>x.bad?`<li class="bad">⚠ ما فهمته: ${x.bad.replace(/</g,'&lt;')}<br><small>للمسائل اكتب | والجواب</small></li>`:`<li>✓ ${A(x.type=='add'?x.nums.join(' + '):x.type=='sub'?x.a+' − '+x.b:x.q.replace(/-/g,'−')).replace(/\?/g,'؟')} ← <small>${x.type=='num'?'الجواب '+A(x.ans):'جمع/طرح بجدول المنازل'}</small></li>`).join('')+'</ol>':''};
+ $('#hwt').oninput=pv;pv();$('#hwt').focus()}
+function hwSet(text){text=text.trim();if(!text){delete st.hw}else st.hw={text,d:new Date().toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'})};['ريما','ديما'].forEach(g=>{if(st[g])delete st[g]['w:0']});save()}
 const TN={mid:'اختبار منتصف الفصل',chapter:'اختبار الفصل',cumulative:'الاختبار التراكمي',ready:'التهيئة (مراجعة ما قبل الفصل)'};
 Object.entries(CH).forEach(([c,o])=>{const B=BOOK[c];if(!B)return;const nL=o.L.length;
  o.L.forEach((l,i)=>{const d=(B.lessons||{})[c+'-'+(i+1)];if(d){if(d.book&&d.book.length)l.bk=d.book;if(d.hw&&d.hw.length)l.hw=d.hw}});
@@ -486,18 +519,18 @@ const bk=i=>ch==4?i:ch+':'+i;
 const sk=(i,m)=>m=='bk'||m=='hw'?bk(i)+':'+m:bk(i);
 const best=(i,m)=>(st[girl]||{})[sk(i,m)]||0;
 const stars=n=>'★'.repeat(n)+`<span class="dim">${'★'.repeat(3-n)}</span>`;
-const MN={rnd:'تدريب',bk:'أمثلة الكتاب',hw:'الواجب'};
+const MN={rnd:'تدريب',bk:'أمثلة الكتاب',hw:'تمارين الكتاب'};
 
 function drawTrack(){$('#sub').textContent=CH[ch].t;document.querySelectorAll('.ch').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch==ch));
  $('#track').innerHTML=cur().map((l,i)=>{const b=Math.max(best(i),best(i,'bk'),best(i,'hw'));return `<button class="st ${l.tst?'tst':''}" data-l="${i}" aria-current="${i==L}"><b>${l.c}</b><span>${l.n}</span><i>${'★'.repeat(b)}${'☆'.repeat(3-b)}</i></button>`}).join('');
  document.querySelectorAll('.girls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==girl))}
 function drawIdea(){const l=cur()[L];const ms=['rnd',...(l.bk?['bk']:[]),...(l.hw?['hw']:[])];
- $('#idea').innerHTML=`<small>${l.tst?'من الكتاب':'الدرس '+l.c}</small><h2>${l.n}</h2><p>${l.p}</p><div class="ex">${l.ex()}</div>`+(!l.fx&&ms.length>1?`<div class="modes" role="group" aria-label="نوع الأسئلة">${ms.map(m=>`<button data-m="${m}" aria-pressed="${m==mode}">${MN[m]}${m=='rnd'?'':` (${A(l[m].length)})`}<i>${'★'.repeat(best(L,m))}</i></button>`).join('')}</div>`:'')}
+ $('#idea').innerHTML=`<small>${l.hw0?'من المعلم':l.tst?'من الكتاب':'الدرس '+l.c}</small><h2>${l.n}</h2><p>${l.p}</p><div class="ex">${l.ex()}</div>`+(!l.fx&&ms.length>1?`<div class="modes" role="group" aria-label="نوع الأسئلة">${ms.map(m=>`<button data-m="${m}" aria-pressed="${m==mode}">${MN[m]}${m=='rnd'?'':` (${A(l[m].length)})`}<i>${'★'.repeat(best(L,m))}</i></button>`).join('')}</div>`:'')}
 function dots(){$('#dots').innerHTML=Array.from({length:N},(_,i)=>`<span class="${i<res.length?'d'+res[i]:''} ${i==qi&&res.length<N?'now':''}"></span>`).join('');$('#pt').textContent=`${mode=='rnd'?'':MN[mode]||'اختبار'} · السؤال ${A(Math.min(qi+1,N))} من ${A(N)}`.replace(/^ · /,'')}
-function start(i,m){L=i;const l=cur()[i];mode=l.fx?'fx':(m&&l[m]?m:'rnd');seq=l.fx||(mode=='rnd'?null:l[mode]);N=seq?seq.length:5;qi=0;res=[];miss=[];
+function start(i,m){L=i;const l=cur()[i];if(l.hw0&&!l.fx.length){mode='fx';seq=null;$('#rep').hidden=true;$('#idea').hidden=false;$('.work').hidden=false;drawTrack();drawIdea();$('#pt').textContent='';$('#dots').innerHTML='';$('#qa').innerHTML='<div class="done"><p class="qt">ما فيه واجب للحين.</p><p>بابا أو ماما يكتبون أسئلة الواجب من زر «اكتب الواجب».</p><button class="go" id="hwe">✏️ اكتب الواجب</button></div>';return}mode=l.fx?'fx':(m&&l[m]?m:'rnd');seq=l.fx||(mode=='rnd'?null:l[mode]);N=seq?seq.length:5;qi=0;res=[];miss=[];
  $('#rep').hidden=true;$('#idea').hidden=false;$('.work').hidden=false;drawTrack();drawIdea();ask()}
 function ask(){keyput=null;const l=cur()[L];Q=seq?mk(seq[qi],l):l.g();tries=0;dots();if(TTS)speechSynthesis.cancel();
- $('#qa').innerHTML=`<div class="qh"><span class="src">${Q.src?'الكتاب: '+A(Q.src):''}</span><button class="say" id="say" aria-label="اسمعي السؤال">🔊 اسمعي</button></div><p class="vnote" id="vnote" hidden>ما فيه صوت عربي في الجهاز؟ من إعدادات الجوال: تحويل النص إلى كلام، ونزّلوا اللغة العربية.</p><p class="qt">${Q.t}</p><div class="qv">${Q.v||''}</div><div class="ans">${Q.opts?Q.opts.map((o,i)=>`<button class="op" data-i="${i}">${o}</button>`).join(''):'<button class="go" id="chk">تحقّقي ✓</button>'}</div><p id="fb" class="fb"></p><div class="next" id="nx"></div>`;
+ $('#qa').innerHTML=`<div class="qh"><span class="src">${Q.src?(ch=='w'?'الواجب: ':'الكتاب: ')+A(Q.src):''}</span><button class="say" id="say" aria-label="اسمعي السؤال">🔊 اسمعي</button></div><p class="vnote" id="vnote" hidden>ما فيه صوت عربي في الجهاز؟ من إعدادات الجوال: تحويل النص إلى كلام، ونزّلوا اللغة العربية.</p><p class="qt">${Q.t}</p><div class="qv">${Q.v||''}</div><div class="ans">${Q.opts?Q.opts.map((o,i)=>`<button class="op" data-i="${i}">${o}</button>`).join(''):'<button class="go" id="chk">تحقّقي ✓</button>'}</div><p id="fb" class="fb"></p><div class="next" id="nx"></div>`;
  Q.on&&Q.on($('#qa'))}
 let ac;function tone(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();(ok?[523,784]:[220]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.26)})}catch(e){}}
 const PR=['أحسنتِ يا '+'{g}'+'!','ممتاز يا {g}!','برافو عليكِ يا {g}!','شاطرة يا {g}!'];
@@ -524,7 +557,7 @@ const TIPS={'نسيان العشرة المنقولة في الجمع':'هاتو
 function lvl(g){if(!g||g.n<3)return['z','لسه ما حلّت كفاية'];const r=g.f/g.n;return r>=.85?['a','متمكنة']:r>=.6?['b','متوسطة']:['c','تحتاج شرح']}
 const pc=g=>g&&g.n?A(Math.round(g.f/g.n*100))+'٪':'—';
 function report(){const html=['ريما','ديما'].map(name=>{const G=(st.log||{})[name]||{};const ks=Object.keys(G).filter(k=>CH[k.split(':')[0]]&&CH[k.split(':')[0]].L[+k.split(':')[1]]);
-  const nm=k=>{const [c,i]=k.split(':');const l=CH[c].L[+i];return (l.tst?'':l.c+' ')+l.n+(l.tst?' (ف'+A(c)+')':'')};
+  const nm=k=>{const [c,i]=k.split(':');const l=CH[c].L[+i];if(c=='w')return 'واجب المعلم';return (l.tst?'':l.c+' ')+l.n+(l.tst?' (ف'+A(c)+')':'')};
   const tot=ks.reduce((a,k)=>({n:a.n+G[k].n,f:a.f+G[k].f}),{n:0,f:0});
   const weak=ks.filter(k=>G[k].n>=3&&G[k].f/G[k].n<.6).sort((a,b)=>G[a].f/G[a].n-G[b].f/G[b].n).slice(0,4);
   const tags={};ks.forEach(k=>Object.entries(G[k].t||{}).forEach(([t,v])=>tags[t]=(tags[t]||0)+v));const tt=Object.entries(tags).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>=2).slice(0,3);
@@ -545,7 +578,11 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id=='repb'||t.id=='repb2'){report();return}
  if(t.id=='repx'){start(L,mode);return}
  if(t.dataset.g){girl=t.dataset.g;st.g=girl;save();start(L,mode);return}
- if(t.dataset.ch){ch=+t.dataset.ch;st.ch=ch;save();start(0);return}
+ if(t.dataset.ch){ch=t.dataset.ch=='w'?'w':+t.dataset.ch;st.ch=ch;save();start(0);return}
+ if(t.id=='hwe'){hwEditor();return}
+ if(t.id=='hws'){hwSet($('#hwt').value);start(0);return}
+ if(t.id=='hwc'){if(confirm('تمسح الواجب؟')){hwSet('');start(0)}return}
+ if(t.id=='hwl'){const v=$('#hwt').value.trim();if(!v)return;const u=location.origin+location.pathname+'#hw='+encodeURIComponent(v);const done=()=>{$('#hwm').className='fb good';$('#hwm').textContent='انسخ الرابط. أرسله للجوال الثاني (واتساب مثلاً)، وإذا انفتح ينحفظ الواجب فيه.'};(navigator.clipboard?navigator.clipboard.writeText(u).then(done,()=>prompt('انسخ الرابط:',u)):prompt('انسخ الرابط:',u));return}
  if(t.dataset.m){start(L,t.dataset.m);return}
  if(t.classList.contains('st')){start(+t.dataset.l);$('main').scrollIntoView({behavior:'smooth',block:'start'});return}
  if(t.classList.contains('op')){judge(+t.dataset.i==Q.a,t);return}
@@ -554,6 +591,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)r
  if(t.id=='again'){start(L,mode);return}
  if(t.id=='nextL'){start(L+1)}});
 document.addEventListener('keydown',e=>{if(!keyput)return;if(/^[0-9٠-٩]$/.test(e.key)){keyput(+String('٠١٢٣٤٥٦٧٨٩'.indexOf(e.key)>=0?'٠١٢٣٤٥٦٧٨٩'.indexOf(e.key):e.key))}else if(e.key=='Backspace'){keyput('x')}});
+{const m=location.hash.match(/^#hw=(.*)$/);if(m){try{hwSet(decodeURIComponent(m[1]));st.ch='w';ch='w';save()}catch(e){}history.replaceState(null,'',location.pathname+location.search)}}
 start(0);
 }
 </script>
