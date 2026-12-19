@@ -479,7 +479,7 @@ function parseHW(text){return text.split('\n').map(x=>x.trim()).filter(Boolean).
   if(ans>=0)return{type:'num',q:ln,ans,src,raw}}
  return{bad:raw}})}
 const HWL={c:'✎',get n(){return st.hw?'واجب '+st.hw.d:'واجب المعلم'},hw0:1,hint:'اقري السؤال مرة ثانية على مهل، واستعملي أصابعك أو ارسمي',
- get p(){const n=st.hw?parseHW(st.hw.text).filter(x=>!x.bad).length:0;return n?`فيه ${A(n)} ${n>10?'سؤال':n>2?'أسئلة':'سؤال'} من المعلم. حلّيها هنا، وبعدها انقليها على الدفتر.`:'ما فيه واجب مكتوب للحين.'},
+ get p(){const n=st.hw?parseHW(st.hw.text).filter(x=>!x.bad).length:0;return n?`فيه ${n==1?'سؤال واحد':n==2?'سؤالين':A(n)+' '+(n>10?'سؤال':'أسئلة')} من المعلم. حلّيها هنا، وبعدها انقليها على الدفتر.`:'ما فيه واجب مكتوب للحين.'},
  ex:()=>'<button class="sm" id="hwe">✏️ اكتب الواجب (لبابا وماما)</button>',get fx(){return st.hw?parseHW(st.hw.text).filter(x=>!x.bad):[]}};
 CH.w={t:'واجب المعلم',L:[HWL]};
 function hwEditor(){const t=st.hw?st.hw.text:'';$('#pt').textContent='كتابة الواجب';
@@ -526,7 +526,7 @@ function drawTrack(){$('#sub').textContent=CH[ch].t;document.querySelectorAll('.
  document.querySelectorAll('.girls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==girl))}
 function drawIdea(){const l=cur()[L];const ms=['rnd',...(l.bk?['bk']:[]),...(l.hw?['hw']:[])];
  $('#idea').innerHTML=`<small>${l.hw0?'من المعلم':l.tst?'من الكتاب':'الدرس '+l.c}</small><h2>${l.n}</h2><p>${l.p}</p><div class="ex">${l.ex()}</div>`+(!l.fx&&ms.length>1?`<div class="modes" role="group" aria-label="نوع الأسئلة">${ms.map(m=>`<button data-m="${m}" aria-pressed="${m==mode}">${MN[m]}${m=='rnd'?'':` (${A(l[m].length)})`}<i>${'★'.repeat(best(L,m))}</i></button>`).join('')}</div>`:'')}
-function dots(){$('#dots').innerHTML=Array.from({length:N},(_,i)=>`<span class="${i<res.length?'d'+res[i]:''} ${i==qi&&res.length<N?'now':''}"></span>`).join('');$('#pt').textContent=`${mode=='rnd'?'':MN[mode]||'اختبار'} · السؤال ${A(Math.min(qi+1,N))} من ${A(N)}`.replace(/^ · /,'')}
+function dots(){$('#dots').innerHTML=Array.from({length:N},(_,i)=>`<span class="${i<res.length?'d'+res[i]:''} ${i==qi&&res.length<N?'now':''}"></span>`).join('');$('#pt').textContent=`${mode=='rnd'?'':ch=='w'?'الواجب':MN[mode]||'اختبار'} · السؤال ${A(Math.min(qi+1,N))} من ${A(N)}`.replace(/^ · /,'')}
 function start(i,m){L=i;const l=cur()[i];if(l.hw0&&!l.fx.length){mode='fx';seq=null;$('#rep').hidden=true;$('#idea').hidden=false;$('.work').hidden=false;drawTrack();drawIdea();$('#pt').textContent='';$('#dots').innerHTML='';$('#qa').innerHTML='<div class="done"><p class="qt">ما فيه واجب للحين.</p><p>بابا أو ماما يكتبون أسئلة الواجب من زر «اكتب الواجب».</p><button class="go" id="hwe">✏️ اكتب الواجب</button></div>';return}mode=l.fx?'fx':(m&&l[m]?m:'rnd');seq=l.fx||(mode=='rnd'?null:l[mode]);N=seq?seq.length:5;qi=0;res=[];miss=[];
  $('#rep').hidden=true;$('#idea').hidden=false;$('.work').hidden=false;drawTrack();drawIdea();ask()}
 function ask(){keyput=null;const l=cur()[L];Q=seq?mk(seq[qi],l):l.g();tries=0;dots();if(TTS)speechSynthesis.cancel();
