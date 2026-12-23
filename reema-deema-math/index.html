@@ -134,10 +134,22 @@ button.c:hover{background:var(--soft)}
 .lv{display:inline-block;padding:0 10px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap}
 .lv.a{background:#d6f5df;color:#11602f}.lv.b{background:#fff1c2;color:#7a5600}.lv.c{background:#ffd9d9;color:#9b1c1c}.lv.z{background:#e3e7f2;color:#3b4560}
 [hidden]{display:none!important}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.how button{flex:1 1 140px;min-height:48px;border-radius:14px;border:0;background:var(--sun);color:#1b1d2e;font-weight:800;font-size:18px}
+.st em{display:inline-block;font-style:normal;background:var(--sun);color:#1b1d2e;border-radius:999px;padding:0 10px;font-size:13px;font-weight:800;margin-top:3px}
+.pbar{display:flex;gap:5px;margin:10px 0 4px}.pbar span{flex:1;height:8px;border-radius:9px;background:var(--line)}.pbar .on{background:var(--ok)}
+mark{background:var(--sun);color:#1b1d2e;border-radius:8px;padding:0 8px}
+.pv{gap:22px;min-height:150px;animation:pin .35s}@keyframes pin{from{opacity:.2;transform:translateY(8px)}}
+.pv .blk{height:96px;width:auto;max-width:100%}.fr{display:block;height:auto}
+.eqn{font-size:34px;font-weight:800;color:var(--blue);text-align:center;width:100%}
+.cmp{display:flex;gap:30px;align-items:flex-end;justify-content:center}.cmp>div{display:flex;flex-direction:column;gap:8px;align-items:center}
+.col .hl{background:var(--soft);border-radius:10px;width:100%}.col .rs{color:var(--ok);min-height:1.5em}
+.hops{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:28px}.hops i{font-style:normal;font-size:17px;color:var(--bad);font-weight:800}.hops b{background:var(--soft);border-radius:12px;padding:0 12px}
+.row button:disabled{opacity:.4}
 .hwx{background:var(--soft);border-radius:12px;padding:8px 12px;margin:0 0 6px;font:inherit;font-size:16px;line-height:1.5;white-space:pre-wrap}
 #hwt{width:100%;font:inherit;font-size:20px;border:3px solid var(--blue);border-radius:14px;padding:8px 12px;background:var(--card);color:var(--ink)}
 .hwl{margin:8px 0 0;padding-inline-start:24px;font-size:17px}.hwl li{margin-bottom:4px}.hwl .bad{color:var(--bad)}
-@media(prefers-reduced-motion:reduce){.fb.good{animation:none}}
+@media(prefers-reduced-motion:reduce){.fb.good,.pv{animation:none}}
 </style>
 </head>
 <body>
@@ -160,7 +172,7 @@ button.c:hover{background:var(--soft)}
   </div>
  </div>
 </header>
-<nav class="band" aria-label="الدروس"><div class="chs" role="group" aria-label="الفصل"><button class="ch" id="ch4" data-ch="4">الفصل ٤: البيانات</button><button class="ch" id="ch5" data-ch="5">الفصل ٥: الجمع</button><button class="ch" id="ch6" data-ch="6">الفصل ٦: الطرح</button><button class="ch" id="chw" data-ch="w">✎ واجب المعلم</button></div><div class="track" id="track"></div></nav>
+<nav class="band" aria-label="الدروس"><div class="chs" role="group" aria-label="الفصل"><button class="ch" id="chb" data-ch="b">🌱 نبدأ من الأول</button><button class="ch" id="ch4" data-ch="4">الفصل ٤: البيانات</button><button class="ch" id="ch5" data-ch="5">الفصل ٥: الجمع</button><button class="ch" id="ch6" data-ch="6">الفصل ٦: الطرح</button><button class="ch" id="chw" data-ch="w">✎ واجب المعلم</button></div><div class="track" id="track"></div></nav>
 <main class="band">
  <section class="idea" id="idea"></section>
  <section class="work" aria-live="polite"><div class="prog"><span id="pt"></span><div class="dots" id="dots"></div></div><div id="qa"></div></section>
@@ -211,21 +223,21 @@ function readQ(d,k,base){const t=R(0,5);const [x,y]=shuf(d);const names=d.map(r=
 const LS=[
 {c:'٤-١',n:'جدول الإشارات',p:'كل إجابة نرسم لها خطاً |. والخط الخامس نرسمه مائلاً فوق الأربعة، فتصير «حزمة» تساوي ٥.',ex:()=>`<div class="tw">${tally(5)}</div><b>= ${A(5)}</b><div class="tw">${tally(8)}</div><b>= ${A(8)}</b>`,
  g(){const t=R(0,2);
-  if(t==0){const n=R(3,14);return{t:'كم عدد هذه الإشارات؟',v:`<div class="tw">${tally(n)}</div>`,...num(n,[n+1,n-1,n+5,n-5,n+4]),h:'كل حزمة مقفولة بخط مائل = ٥. عدّي: ٥، ١٠... وبعدها كمّلي واحد واحد',sol:A(n)}}
-  if(t==1){const n=R(3,13);let c=0;return{t:`ارسمي العدد ${A(n)} بالإشارات`,v:`<div class="tw" id="tw">${tally(0)}</div><div class="row"><button class="sm" id="add">+ خط</button><button class="sm ghost" id="del">امسحي خط</button></div>`,
+  if(t==0){const n=R(3,14);return{steps:()=>S_tally(n),t:'كم عدد هذه الإشارات؟',v:`<div class="tw">${tally(n)}</div>`,...num(n,[n+1,n-1,n+5,n-5,n+4]),h:'كل حزمة مقفولة بخط مائل = ٥. عدّي: ٥، ١٠... وبعدها كمّلي واحد واحد',sol:A(n)}}
+  if(t==1){const n=R(3,13);let c=0;return{steps:()=>[...S_tally(n),{t:'الحين ارسميها بنفسك: حزم الخمسة أول، وبعدها الباقي.',v:''}],t:`ارسمي العدد ${A(n)} بالإشارات`,v:`<div class="tw" id="tw">${tally(0)}</div><div class="row"><button class="sm" id="add">+ خط</button><button class="sm ghost" id="del">امسحي خط</button></div>`,
    on(el){const up=()=>{el.querySelector('#tw').innerHTML=tally(c)};el.querySelector('#add').onclick=()=>{if(c<20)c++;up()};el.querySelector('#del').onclick=()=>{if(c>0)c--;up()}},
    ok:()=>c==n,h:()=>c<n?`رسمتِ ${A(c)} بس، نبي ${A(n)}. أضيفي خطوط`:`رسمتِ ${A(c)}، وهذا أكثر من ${A(n)}. امسحي شوي`,sol:`${A(n)} = ${tally(n)}`}}
   const d=shuf(FR).slice(0,3);const v=distinct(3,1,9);d.forEach((r,i)=>r.v=v[i]);const [x,y]=d;const s=x.v+y.v;
-  return{t:`كم طالباً يفضّل ${x.n} و${y.n} معاً؟`,v:tbl(['الفاكهة المفضّلة','الإشارات'],d.map(r=>[fl(r),tally(r.v)])),...num(s,[s+1,s-1,x.v,y.v,s+5]),h:'عدّي إشارات كل صف، وبعدها اجمعي العددين',sol:`${A(x.v)} + ${A(y.v)} = ${A(s)}`}}},
+  return{d:d.map(r=>[r.n,r.v]),dk:'tally',t:`كم طالباً يفضّل ${x.n} و${y.n} معاً؟`,v:tbl(['الفاكهة المفضّلة','الإشارات'],d.map(r=>[fl(r),tally(r.v)])),...num(s,[s+1,s-1,x.v,y.v,s+5]),h:'عدّي إشارات كل صف، وبعدها اجمعي العددين',sol:`${A(x.v)} + ${A(y.v)} = ${A(s)}`}}},
 {c:'٤-٢',n:'التمثيل بالصور',p:'نرسم صورة لكل إجابة. انتبهي للمفتاح! إذا كان «كل صورة = إجابتين» نرسم نصف العدد: ٦ إجابات = ٣ صور.',ex:()=>`<b>٦ إجابات، والمفتاح ٢:</b><span class="row" style="gap:2px">${ic('apple','s')}${ic('apple','s')}${ic('apple','s')}</span>`,
  g(){const k=Math.random()<.6?2:1;const d=shuf(FR).slice(0,3);const p=distinct(3,1,6);d.forEach((r,i)=>r.v=p[i]*k);const f=[0,0,0];
-  return{t:`مثّلي البيانات بالصور. اضغطي على الخانات. (المفتاح: كل صورة = ${k==1?'إجابة واحدة':'إجابتان'})`,v:tbl(['الفاكهة','الإشارات','العدد'],d.map(r=>[fl(r),tally(r.v),`<b>${A(r.v)}</b>`]))+`<div id="pgw">${pgraph(d,k,1,f)}</div>`,
+  return{steps:()=>S_draw(d.map(r=>[r.n,r.v]),k,'صور'),t:`مثّلي البيانات بالصور. اضغطي على الخانات. (المفتاح: كل صورة = ${k==1?'إجابة واحدة':'إجابتان'})`,v:tbl(['الفاكهة','الإشارات','العدد'],d.map(r=>[fl(r),tally(r.v),`<b>${A(r.v)}</b>`]))+`<div id="pgw">${pgraph(d,k,1,f)}</div>`,
    on(el){el.querySelector('#pgw').onclick=e=>{const b=e.target.closest('button[data-r]');if(!b)return;const r=+b.dataset.r,i=+b.dataset.i;f[r]=f[r]==i+1?i:i+1;el.querySelector('#pgw').innerHTML=pgraph(d,k,1,f)}},
    ok:()=>d.every((r,i)=>f[i]==r.v/k),
    h:()=>{const i=d.findIndex((r,j)=>f[j]!=r.v/k);const r=d[i];return k==2?`صف ${r.n}: العدد ${A(r.v)}، وكل صورة = ٢، يعني نرسم ${A(r.v/2)} صور (نصّ العدد)`:`صف ${r.n}: العدد ${A(r.v)}، يعني ${A(r.v)} صور`},
    sol:d.map(r=>`${r.n}: ${A(r.v/k)} صور`).join('، ')}}},
 {c:'٤-٣',n:'قراءة التمثيل بالصور',p:'نعدّ الصور في كل صف. إذا كان المفتاح «كل صورة = ٢» نعدّ بالقفز: ٢، ٤، ٦، ٨...',ex:()=>`<span class="row" style="gap:2px">${ic('orange','s')}${ic('orange','s')}${ic('orange','s')}</span><b>والمفتاح ٢ ← ٢، ٤، ٦ = ${A(6)}</b>`,
- g(){const k=Math.random()<.55?2:1;const d=shuf(FR).slice(0,4);const p=distinct(4,1,7);d.forEach((r,i)=>r.v=p[i]*k);return{...readQ(d,k,'عدّي الصور في الصف'),v:pgraph(d,k)}}},
+ g(){const k=Math.random()<.55?2:1;const d=shuf(FR).slice(0,4);const p=distinct(4,1,7);d.forEach((r,i)=>r.v=p[i]*k);return{d:d.map(r=>[r.n,r.v]),dk:'k'+k,...readQ(d,k,'عدّي الصور في الصف'),v:pgraph(d,k)}}},
 {c:'٤-٤',n:'أنشئ جدولاً',p:'نرتّب المسألة في جدول: كل عمود جديد نزيد فيه نفس العدد، حتى نوصل للجواب.',ex:()=>tbl(['الوجبات','١','٢','٣'],[['الأرغفة','٣','٦','٩']]),
  g(){const inv=Math.random()<.45;
   const F=[{f:(k,n)=>`يقدّم مطعم ${A(k)} أرغفة خبز مع كل وجبة. إذا طلب ${A(n)} أشخاص وجبة لكل واحد، كم رغيفاً يقدّم لهم؟`,a:'الوجبات',b:'الأرغفة',ks:[3,4]},
@@ -237,27 +249,27 @@ const LS=[
    {f:(k,T)=>`سيارة حسين تسع ${A(k)} صناديق في كل مرة. كم مرة يحتاج ليوصل ${A(T)} صندوقاً؟`,a:'المرات',b:'الصناديق',ks:[5,10]}];
   const P=pick(inv?I:F),k=pick(P.ks),n=R(2,6),T=k*n;let c=1;
   const draw=()=>tbl([P.a,...Array.from({length:c},(_,i)=>A(i+1))],[[P.b,...Array.from({length:c},(_,i)=>A((i+1)*k))]]);
-  return{t:inv?P.f(k,T):P.f(k,n),v:`<div id="tb">${draw()}</div><button class="sm" id="col">+ أضيفي عموداً</button>`,
+  return{steps:()=>S_times(k,n,inv),t:inv?P.f(k,T):P.f(k,n),v:`<div id="tb">${draw()}</div><button class="sm" id="col">+ أضيفي عموداً</button>`,
    on(el){el.querySelector('#col').onclick=()=>{if(c<8){c++;el.querySelector('#tb').innerHTML=draw()}}},
    ...num(inv?n:T,inv?[n+1,n-1,T,k]:[T+k,T-k,T+1,k+n]),
    h:inv?`أضيفي أعمدة حتى يصير الرقم تحت = ${A(T)}، وبعدها شوفي رقم العمود فوق`:`أضيفي أعمدة حتى توصلين ${A(n)} فوق، والجواب هو الرقم اللي تحته`,sol:inv?`${A(n)}`:`${A(T)}`}}},
 {c:'٤-٥',n:'التمثيل بالأعمدة',p:'نلوّن مربعاً واحداً لكل إجابة، من تحت إلى فوق، حتى يصير طول العمود = العدد.',ex:()=>`<b>العدد ${A(3)} ←</b><span style="display:inline-flex;flex-direction:column;gap:2px">${'<span style="width:30px;height:16px;background:#fb8c00;display:block"></span>'.repeat(3)}</span>`,
  g(){const m=R(3,4);const d=shuf(FR).slice(0,m);const v=distinct(m,1,6);d.forEach((r,i)=>r.v=v[i]);const f=d.map(()=>0);
-  return{t:'لوّني الأعمدة حسب جدول الإشارات. اضغطي على المربع اللي يوصل له العمود.',v:tbl(['الفاكهة','الإشارات'],d.map(r=>[fl(r),tally(r.v)]))+`<div id="bw">${bars(d,6,1,f)}</div>`,
+  return{steps:()=>S_draw(d.map(r=>[r.n,r.v]),1,'مربعات'),t:'لوّني الأعمدة حسب جدول الإشارات. اضغطي على المربع اللي يوصل له العمود.',v:tbl(['الفاكهة','الإشارات'],d.map(r=>[fl(r),tally(r.v)]))+`<div id="bw">${bars(d,6,1,f)}</div>`,
    on(el){el.querySelector('#bw').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b)return;const c=+b.dataset.c,L=+b.dataset.l;f[c]=f[c]==L?L-1:L;el.querySelector('#bw').innerHTML=bars(d,6,1,f)}},
    ok:()=>d.every((r,i)=>f[i]==r.v),h:()=>{const i=d.findIndex((r,j)=>f[j]!=r.v);return `عمود ${d[i].n}: عدّي إشاراته (${A(d[i].v)}) ولوّني نفس العدد من المربعات`},sol:d.map(r=>`${r.n}: ${A(r.v)}`).join('، ')}}},
 {c:'٤-٦',n:'قراءة التمثيل بالأعمدة',p:'ننظر إلى رأس العمود، ثم نمشي بعيننا إلى الرقم على الجانب. العمود الأطول = الأكثر.',ex:()=>`<b>رأس العمود عند ٥ ← العدد ${A(5)}</b>`,
- g(){const m=R(3,4);const d=shuf(FR).slice(0,m);const v=distinct(m,1,8);d.forEach((r,i)=>r.v=v[i]);return{...readQ(d,1,'شوفي رأس العمود والرقم اللي جنبه'),v:bars(d,8)}}},
+ g(){const m=R(3,4);const d=shuf(FR).slice(0,m);const v=distinct(m,1,8);d.forEach((r,i)=>r.v=v[i]);return{d:d.map(r=>[r.n,r.v]),dk:'bars',...readQ(d,1,'شوفي رأس العمود والرقم اللي جنبه'),v:bars(d,8)}}},
 {c:'٤-٧',n:'الأكيد والمستحيل',p:'أكيد: يحدث دائماً، مثل سحب لون كل المكعبات من لونه. مستحيل: ما يحدث أبداً، لأن اللون مو موجود في الكيس.',ex:()=>bag(Array(5).fill('#43a047')).replace('bag"','bag" style="width:150px"')+`<b>أخضر = أكيد<br>أحمر = مستحيل</b>`,
  g(){if(Math.random()<.8){const c=pick(CU);const q=Math.random()<.5?c:pick(CU.filter(z=>z!==c));const s=q===c;
-   return{t:`اختيار مكعب ${q.n} من هذا الكيس:`,v:bag(Array(R(6,9)).fill(c.c))+`<span class="row"><b>←</b>${cube(q.c,'b')}</span>`,opts:['أكيد','مستحيل'],a:s?0:1,
+   const kk=R(6,9),bv=bag(Array(kk).fill(c.c));return{bag:[[c.n,kk]],dv:bv,t:`اختيار مكعب ${q.n} من هذا الكيس:`,v:bv+`<span class="row"><b>←</b>${cube(q.c,'b')}</span>`,opts:['أكيد','مستحيل'],a:s?0:1,
     h:s?`كل مكعبات الكيس لونها ${c.n}، فأي مكعب تسحبينه بيكون ${c.n}`:`ما في ولا مكعب ${q.n} في الكيس، فما يمكن يطلع`,sol:s?'أكيد':'مستحيل'}}
   const [a,b]=shuf(CU),n=R(3,5);
-  return{t:`في الكيس ${A(n)} مكعبات لونها ${a.n} و${A(n)} لونها ${b.n}. هل اختيار مكعب ${a.n} أكيد؟`,v:bag([...Array(n).fill(a.c),...Array(n).fill(b.c)]),opts:['نعم، أكيد','لا، مو أكيد'],a:1,h:`ممكن يطلع ${b.n}، فما نقدر نقول أكيد`,sol:'لا، مو أكيد'}}},
+  return{bag:[[a.n,n],[b.n,n]],t:`في الكيس ${A(n)} مكعبات لونها ${a.n} و${A(n)} لونها ${b.n}. هل اختيار مكعب ${a.n} أكيد؟`,v:bag([...Array(n).fill(a.c),...Array(n).fill(b.c)]),opts:['نعم، أكيد','لا، مو أكيد'],a:1,h:`ممكن يطلع ${b.n}، فما نقدر نقول أكيد`,sol:'لا، مو أكيد'}}},
 {c:'٤-٨',n:'أكثر إمكانية وأقل إمكانية',p:'اللون اللي عدده أكثر في الكيس فرصته أكبر يطلع = أكثر إمكانية. واللون اللي عدده أقل = أقل إمكانية.',ex:()=>bag(['#e53935','#e53935','#e53935','#e53935','#fbc02d']).replace('bag"','bag" style="width:150px"')+`<b>أحمر = أكثر<br>أصفر = أقل</b>`,
  g(){const [a,b]=shuf(CU);let [x,y]=distinct(2,1,7);const q=Math.random()<.5?a:b;const qv=q===a?x:y,ov=q===a?y:x;const more=qv>ov;const tl=[0,0];
   const tt=()=>tbl(['اللون','الإشارات'],[[`<span class="row" style="flex-wrap:nowrap">${cube(a.c)}${a.n}</span>`,tally(tl[0])],[`<span class="row" style="flex-wrap:nowrap">${cube(b.c)}${b.n}</span>`,tally(tl[1])]]);
-  return{t:`في الكيس ${A(x)} ${a.n} و${A(y)} ${b.n}. سحب مكعب ${q.n}:`,v:bag([...Array(x).fill(a.c),...Array(y).fill(b.c)])+`<div><div id="sim">${tt()}</div><div class="row" style="margin-top:8px"><button class="sm" id="draw">جرّبي: اسحبي ١٠ مرات</button></div></div>`,
+  const bv=bag([...Array(x).fill(a.c),...Array(y).fill(b.c)]);return{bag:[[a.n,x],[b.n,y]],dv:bv,t:`في الكيس ${A(x)} ${a.n} و${A(y)} ${b.n}. سحب مكعب ${q.n}:`,v:bv+`<div><div id="sim">${tt()}</div><div class="row" style="margin-top:8px"><button class="sm" id="draw">جرّبي: اسحبي ١٠ مرات</button></div></div>`,
    on(el){el.querySelector('#draw').onclick=()=>{tl[0]=tl[1]=0;for(let i=0;i<10;i++)tl[Math.random()<x/(x+y)?0:1]++;el.querySelector('#sim').innerHTML=tt()}},
    opts:['أكثر إمكانية','أقل إمكانية'],a:more?0:1,h:`قارني: ${q.n} ${A(qv)}، واللون الثاني ${A(ov)}. اللي عدده أكثر = أكثر إمكانية`,sol:more?'أكثر إمكانية':'أقل إمكانية'}}}
 ];
@@ -265,11 +277,12 @@ LS.push({c:'★',n:'مراجعة الفصل',p:'أسئلة من كل الدرو�
 
 /* ===== الفصل ٥: الجمع ===== */
 let keyput=null;
-function blocks(n,X=0){const t=Math.floor(n/10),o=n%10;const w=t*13+(o?Math.ceil(o/5)*12:0)+4;let s='';
+function blk(t,o,X=0,Y=0){const w=t*13+(o?Math.ceil(o/5)*12+4:0)+4;let s='';
  for(let i=0;i<t;i++){const x=i*13+2;s+=`<rect x="${x}" y="2" width="10" height="60" fill="#f37021" stroke="#a8440a"/>`;for(let j=1;j<10;j++)s+=`<line x1="${x}" x2="${x+10}" y1="${2+j*6}" y2="${2+j*6}" stroke="#a8440a" stroke-width=".7"/>`;
   if(i>=t-X)s+=`<path d="M${x-1} 4L${x+11} 60M${x+11} 4L${x-1} 60" stroke="#c62828" stroke-width="2.2"/>`}
- for(let k=0;k<o;k++){const x=t*13+6+Math.floor(k/5)*12,y=52-(k%5)*12;s+=`<rect x="${x}" y="${y}" width="10" height="10" fill="#f37021" stroke="#a8440a"/>`}
- return `<svg class="blk" viewBox="0 0 ${w} 64" width="${w}" height="64" aria-label="${A(n)}">${s}</svg>`}
+ for(let k=0;k<o;k++){const x=t*13+6+Math.floor(k/5)*12,y=52-(k%5)*12;s+=`<rect x="${x}" y="${y}" width="10" height="10" fill="#f37021" stroke="#a8440a"/>`;if(k>=o-Y)s+=`<path d="M${x} ${y}l10 10M${x+10} ${y}l-10 10" stroke="#152042" stroke-width="2.4"/>`}
+ return `<svg class="blk" viewBox="0 0 ${w} 64" width="${w}" height="64" aria-label="${A(t*10+o)}">${s}</svg>`}
+const blocks=(n,X=0)=>blk(Math.floor(n/10),n%10,X);
 function colView(nums,res,k){let g=`${k?`<span class="kv">${A(k)}</span>`:'<span></span>'}<span></span><span></span><span class="h ht">عشرات</span><span class="h ho">آحاد</span><span></span>`;
  nums.forEach((n,i)=>{g+=`<span>${n>=10?A(Math.floor(n/10)):''}</span><span>${A(n%10)}</span><span>${i==nums.length-1?'+':''}</span>`});
  return `<div class="col">${g}<span class="ln"></span><span></span><span>${A(Math.floor(res/10))}</span><span>${A(res%10)}</span><span></span></div>`}
@@ -287,7 +300,7 @@ function colQ(nums,t){const sum=nums.reduce((a,b)=>a+b,0),os=nums.reduce((a,x)=>
   empty:()=>v.o===''&&v.t==='',
   ok:()=>v.o===O&&v.t===T&&(v.k===''||v.k===cr||(!cr&&v.k===0)),
   tag:()=>v.o!==O?(os>=10?'الجمع لما الآحاد تزيد عن ٩':'جمع الآحاد'):v.t!==T?(cr&&v.t===T-cr?'نسيان العشرة المنقولة في الجمع':'جمع العشرات'):'المربع الصغير فوق العشرات',
-  say:'أوجدي ناتج الجمع: '+nums.join(' زائد '),
+  steps:()=>S_col(nums),say:'أوجدي ناتج الجمع: '+nums.join(' زائد '),
   h:()=>{const ds=nums.map(n=>A(n%10)).join(' + ');
    if(v.o!==O)return `ابدئي بالآحاد: ${ds} = ${A(os)}`+(os>=10?`. نكتب ${A(os%10)} تحت، و${A(cr)} في المربع الصغير فوق العشرات`:'');
    if(v.t!==T&&cr&&v.t===T-cr)return `الآحاد صارت ${A(os)} (أكثر من ٩)، يعني فيه عشرة تنتقل. اكتبي ${A(cr)} في المربع الصغير فوق العشرات ولا تنسين تجمعينها`;
@@ -371,7 +384,7 @@ function subQ(a,b,t){const at=Math.floor(a/10),ao=a%10,bt=Math.floor(b/10),bo=b%
   empty:()=>v.o===''&&v.t==='',
   ok:()=>v.o===O&&tOk()&&(br?(v.kt===''||v.kt===at-1)&&(v.ko===''||v.ko===ao+10):(v.kt===''&&v.ko==='')),
   tag:()=>v.o!==O?(br?'الاستلاف لما الآحاد ما تكفي':'طرح الآحاد'):!tOk()?(br&&v.t===at-bt?'نسيان تنقيص العشرات بعد الاستلاف':'طرح العشرات'):br?'حساب الآحاد بعد الاستلاف':'استلاف بدون داعي',
-  say:'أوجدي ناتج الطرح: '+a+' ناقص '+b,
+  steps:()=>S_subc(a,b),say:'أوجدي ناتج الطرح: '+a+' ناقص '+b,
   h:()=>{if(v.o!==O)return br?`ما نقدر نطرح ${A(bo)} من ${A(ao)}. نستلف عشرة: نشطب ${A(at)} ونكتب فوقه ${A(at-1)}، والآحاد تصير ${A(ao+10)}. وبعدها ${A(ao+10)} − ${A(bo)}`:`اطرحي الآحاد: ${A(ao)} − ${A(bo)}`;
    if(!tOk()&&br&&v.t===at-bt)return `استلفنا عشرة، فالعشرات نقصت واحد: نشطب ${A(at)} ونكتب فوقه ${A(at-1)} في المربع الصغير، وبعدها ${A(at-1)} − ${A(bt)}`;
    if(!tOk())return `اطرحي العشرات${br?' بعد ما نقصت واحد':''}: ${A(br?at-1:at)} − ${A(bt)}`;
@@ -446,7 +459,7 @@ function vis(it){
  if(it.blocks!=null)return blocks(it.blocks);
  return ''}
 function inQ(t,ans,h,v,unit){let s='';
- return{t,v:`${v||''}<div class="row" style="gap:20px;align-items:center;width:100%"><div class="inb" id="inb" aria-label="جوابك"></div>${PAD}</div>`,
+ return{t,an:ans,dv:v||'',v:`${v||''}<div class="row" style="gap:20px;align-items:center;width:100%"><div class="inb" id="inb" aria-label="جوابك"></div>${PAD}</div>`,
   on(el){const re=()=>{el.querySelector('#inb').textContent=s?A(s):''};keyput=d=>{if(d==='x')s=s.slice(0,-1);else if(s.length<3)s+=d;re()};
    el.querySelector('#pad').onclick=e=>{const x=e.target.closest('[data-d]');if(x)keyput(x.dataset.d==='x'?'x':x.dataset.d)}},
   ok:()=>s!==''&&+s===ans,empty:()=>s==='',h,sol:A(ans)+(unit?' '+unit:'')}}
@@ -458,12 +471,12 @@ function autoHint(q,l){if(/[−+]\s*\?|\?\s*[−+]/.test(q))return 'فكّري: 
   if(b%10==0)return `ابدئي من ${A(a)} وعدّي ${o=='+'?'للأمام':'للوراء'} بالعشرات ${A(b/10)} ${b==10?'مرة':'مرات'}. الآحاد ما تتغير`;
   return o=='+'?'اجمعي الآحاد أولاً، وبعدها العشرات':'اطرحي الآحاد أولاً (وإذا ما كفت استلفي عشرة)، وبعدها العشرات'}
  return l.hint||l.p}
-function mk(it,l){const q=String(it.q||'').replace(/؟/g,'?').replace(/(\d)\s*-\s*(?=[\d?])/g,'$1 − ');const show=A(q).replace(/\?/g,'؟');const v=vis(it);let Q;
+function mk(it,l){if(it.gen!=null)return LB[it.gen].g();const q=String(it.q||'').replace(/؟/g,'?').replace(/(\d)\s*-\s*(?=[\d?])/g,'$1 − ');const show=A(q).replace(/\?/g,'؟');const v=vis(it);let Q;
  if(it.type=='add')Q=colQ(it.nums,'أوجدي ناتج الجمع:');
  else if(it.type=='sub')Q=subQ(it.a,it.b,'أوجدي ناتج الطرح:');
- else if(it.type=='mc')Q={t:show,v,opts:it.opts.map(o=>A(o)),a:it.ans,h:it.hint||autoHint(q,l),sol:A(it.opts[it.ans])};
+ else if(it.type=='mc')Q={t:show,v,dv:v,opts:it.opts.map(o=>A(o)),a:it.ans,h:it.hint||autoHint(q,l),sol:A(it.opts[it.ans])};
  else Q=inQ(show,+it.ans,it.hint||autoHint(q,l),v,it.unit);
- Q.src=it.src;return Q}
+ if(it.bag)Q.bag=it.bag;const D=it.tally?['tally',it.tally]:it.bars?['bars',it.bars.rows]:it.pic?['k'+it.pic.key,it.pic.rows.map(([n,v])=>[n,v*it.pic.key])]:it.table&&it.table.rows.every(r=>r.length==2)?['table',it.table.rows]:null;if(D)[Q.dk,Q.d]=D;Q.src=it.src;return Q}
 /* ===== واجب المعلم ===== */
 const toWd=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 function parseHW(text){return text.split('\n').map(x=>x.trim()).filter(Boolean).map((raw,i)=>{const src='س'+(i+1);
@@ -506,48 +519,212 @@ if(TTS){pickV();speechSynthesis.onvoiceschanged=pickV}
 const toW=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 function spoken(h){const d=document.createElement('div');d.innerHTML=h;return toW(d.textContent).replace(/[=]\s*[?؟]/g,' يساوي كم؟').replace(/(^|\s)[?؟](\s)/g,'$1كم$2').replace(/\s[−-]\s/g,' ناقص ').replace(/−/g,' ناقص ').replace(/\+/g,' زائد ').replace(/≈/g,' تقريباً ').replace(/=/g,' يساوي ').replace(/[✓🔊]/g,'')}
 let UT=null,AU=null;const TTSU='https://publisher.savemateksa.com/tts?t=';
-function say(t){t=t.replace(/\s+/g,' ').trim().slice(0,400);if(!t)return;let fell=0;const fb=()=>{if(!fell){fell=1;sayDev(t)}};
- try{if(AU)AU.pause();if(TTS&&speechSynthesis.speaking)speechSynthesis.cancel();AU=new Audio(TTSU+encodeURIComponent(t));AU.onerror=fb;const p=AU.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!='AbortError')fb()})}catch(e){fb()}}
+const VOX=/*VOX*/{"نعد كل حبة مرة وحدة. وإذا امتلأ المربع فهو 10، ونكمل بعده.": "299d312c80", "نشوف الحبات. كل مربع كبير يوسع 10 حبات.": "19c363ddea", "المربع الأول مليان، يعني فيه 10.": "e3b004c00e", "نكمل العد من 10: 11، 12، 13.": "fcf30f183e", "إذن العدد 13.": "b9e7362351", "كل 10 نربطها في عصا وحدة ونسميها عشرة. واللي يبقى اسمه آحاد.": "d601684b63", "العصا الطويلة فيها 10، والمكعب الصغير واحد.": "383780f65a", "نعد العصي الطويلة: عندنا 3 عشرات.": "237288b85f", "نعد المكعبات الصغيرة: عندنا 4 آحاد.": "bb72f8f93a", "نكتب الآحاد 4 على اليمين، والعشرات 3 جنبها على اليسار. العدد 34.": "3803e58b83", "الآحاد نكتبها على اليمين، والعشرات على اليسار. 14 غير 41!": "c4f1150155", "نسمع العدد: واحد وأربعين.": "8ec7e9f316", "نسمع كلمة أربعين، يعني 4 عشرات.": "1bfd9cc88a", "ونسمع واحد، يعني 1 في الآحاد.": "28a3b00183", "الآحاد على اليمين والعشرات على اليسار. نكتبه 41.": "cd97133ba3", "نشوف العشرات أول. اللي عشراته أكثر هو الأكبر. وإذا تساوت نشوف الآحاد.": "267ca62967", "نقارن العددين. نبدأ دايم بالعشرات.": "d0172c1e42", "العدد 38 فيه 3 عشرات، والعدد 83 فيه 8 عشرات.": "31a3e6f39c", "إذن الأكبر هو 83.": "72de65127a", "الجمع يعني نزيد. نبدأ من العدد الكبير ونكمل العد.": "19d3b52841", "عندنا 4 حبات برتقالي.": "1016971e81", "نزيد عليها 3 حبات لونها أزرق.": "ab4837c9bf", "ما نعد من البداية. نبدأ من 4 ونكمل: 5، 6، 7.": "f8a0781f9b", "إذن 4 زائد 3 يساوي 7.": "37cb1675ca", "الطرح يعني نشيل. نشطب ونعد اللي بقي.": "01a9abed00", "عندنا 7 حبات.": "06fe5b9d86", "الطرح يعني نشيل. نشطب حبتين.": "b91d1d8e17", "نعد اللي ما عليه شطب. باقي 5.": "8cc9506990", "إذن 7 ناقص 2 يساوي 5.": "fe8e616a50", "نكمّل العشرة أول، وبعدها نزيد الباقي. كذا أسهل من العد.": "b4e49bbd70", "نبدأ بالعدد الكبير 8، ونحطه في المربع.": "97ac237084", "علشان يكمل المربع ونوصل 10 نحتاج 2.": "fb1b6c8fa1", "ناخذ 2 من 5، ويبقى 3.": "ae5c1bcfd3", "صار عندنا 10 و 3، يعني 13.": "88bc502dec", "إذن 8 زائد 5 يساوي 13.": "7caa05260b", "نرجع للعشرة أول، وبعدها نشيل الباقي.": "656b855bb2", "عندنا 13، يعني 10 و 3. ونبي نشيل 6.": "797190b320", "نشيل 3 أول، علشان نوصل 10.": "d73ae51cdc", "شلنا 3 من 6، باقي نشيل 3.": "5dd250a60f", "نشيل 3 من 10، يبقى 7.": "b0aece497b", "إذن 13 ناقص 6 يساوي 7.": "794df8a93a", "نجمع الآحاد مع الآحاد، والعشرات مع العشرات. ودايم نبدأ بالآحاد.": "c2975f80d9", "نكتب الأعداد فوق بعض: الآحاد تحت الآحاد، والعشرات تحت العشرات. ونبدأ دايم بالآحاد.": "02deaf2947", "الآحاد: 3 زائد 4 يساوي 7.": "9ce3d1da2f", "7 أقل من 10، نكتبه تحت الآحاد على طول.": "d38da2531c", "العشرات: 2 زائد 1 يساوي 3.": "181325a892", "الجواب 37.": "13d5252461", "إذا صارت الآحاد 10 أو أكثر، نربط 10 منها ونودّيها عند العشرات.": "606358a56e", "الآحاد: 7 زائد 5 يساوي 12.": "551aeb9e1d", "العدد 12 فيه عشرة واحدة و 2. نكتب 2 تحت الآحاد، ونحط 1 فوق العشرات.": "567ce89386", "العشرات: 1 زائد 3 زائد 2 يساوي 6. لا ننسى العشرة اللي فوق.": "cd86d0b932", "الجواب 62.": "8d702b7104", "نطرح الآحاد من الآحاد، والعشرات من العشرات. ونبدأ بالآحاد.": "ceb799d07b", "نكتب العدد الكبير فوق، والآحاد تحت الآحاد. ونبدأ دايم بالآحاد.": "9d7cd02299", "نعم، 8 تكفي نشيل منها 5.": "6f1c36aab7", "نطرح الآحاد: 8 ناقص 5 يساوي 3.": "fd62e2b106", "نطرح العشرات: 4 ناقص 2 يساوي 2.": "5861006d0c", "الجواب 23.": "4ca375b871", "إذا الآحاد اللي فوق ما تكفي، نفك عشرة وحدة ونحولها إلى 10 آحاد.": "e971a9ae70", "لا. عندنا 2 بس، وما تكفي نشيل منها 7. لازم نستلف عشرة.": "d80bee70ae", "نفك عصا وحدة من العشرات. نشطب 5 ونكتب فوقها 4.": "262fa738dc", "العصا صارت 10 آحاد. نضيفها على 2، فتصير 12.": "297ec8216b", "نطرح الآحاد: 12 ناقص 7 يساوي 5.": "c3f275fd9e", "نطرح العشرات: 4 ناقص 1 يساوي 3.": "e2017f6dcb", "الجواب 35.": "ff7775177d"}/*ENDVOX*/;const clip=(t,j)=>{t=spoken(t).replace(/\s+/g,' ').trim();return j&&VOX[t]?'vo/'+VOX[t]+'.mp3':TTSU+encodeURIComponent(t.slice(0,400))};
+function say(t,j){t=spoken(t).replace(/\s+/g,' ').trim().slice(0,400);if(!t)return;let fell=0;const fb=()=>{if(!fell){fell=1;sayDev(t)}};
+ try{if(AU)AU.pause();if(TTS&&speechSynthesis.speaking)speechSynthesis.cancel();AU=new Audio(clip(t,j));AU.onerror=fb;const p=AU.play();if(p&&p.catch)p.catch(e=>{if(e&&e.name!='AbortError')fb()})}catch(e){fb()}}
 function sayDev(t){if(!TTS){alert('المتصفح هذا ما يدعم النطق. جرّبي سفاري أو كروم.');return}
  const ss=speechSynthesis;if(!VO)pickV();if(ss.speaking||ss.pending)ss.cancel();if(ss.paused)ss.resume();
  const u=UT=new SpeechSynthesisUtterance(t);u.lang=VO?VO.lang:'ar-SA';if(VO)u.voice=VO;u.rate=.85;u.volume=1;let ok=0;u.onstart=()=>{ok=1};
- u.onerror=e=>{UT.err=e.error};ss.speak(u);setTimeout(()=>{if(!ok&&!ss.speaking){const n=$('#vnote');if(n){n.hidden=false;const v=ss.getVoices();n.insertAdjacentHTML('beforeend',`<br><small dir="ltr">[v=${v.length} ar=${v.filter(x=>/^ar/i.test(x.lang)).map(x=>x.name+'/'+x.lang).join(',')||'none'} err=${UT.err||'-'} inapp=${/FBAN|FBAV|Instagram|WhatsApp|Line|Snapchat|TikTok|GSA|wv\)/.test(navigator.userAgent)?1:0} ${(navigator.userAgent.match(/OS [\d_]+|CriOS\/\d+|Version\/[\d.]+/g)||[]).join(' ')}]</small>`)}}},2000)}
-const qSay=()=>(Q.say||spoken(Q.t))+(Q.opts?'. الخيارات: '+Q.opts.map(o=>spoken(String(o))).join('، '):'');
+ u.onerror=e=>{UT.err=e.error};ss.speak(u);setTimeout(()=>{if(!ok&&!ss.speaking){const n=$('#vnote');if(n)n.hidden=false}},2000)}
+const qSay=()=>(Q.say||spoken(Q.t))+(Q.opts&&!Q.no?'. الخيارات: '+Q.opts.map(o=>spoken(String(o))).join('، '):'');
+
+/* ===== الشرح خطوة خطوة ===== */
+const NW1=['صفر','واحد','اثنين','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية','تسعة','عشرة','أحد عشر','اثنا عشر','ثلاثة عشر','أربعة عشر','خمسة عشر','ستة عشر','سبعة عشر','ثمانية عشر','تسعة عشر'],NW10=['','عشرة','عشرين','ثلاثين','أربعين','خمسين','ستين','سبعين','ثمانين','تسعين'];
+const nw=n=>n<20?NW1[n]:(n%10?NW1[n%10]+' و':'')+NW10[Math.floor(n/10)];
+const tn=n=>n==1?'عشرة واحدة':n==2?'عشرتين':n+' عشرات';
+const hb=n=>n==1?'حبة وحدة':n==2?'حبتين':n+(n>10?' حبة':' حبات');const ah=n=>n==0?'ما عندنا آحاد':n==1?'عندنا واحد بس':n==2?'عندنا اثنين':'عندنا '+n+' آحاد';
+/* حبات في مربعات العشرة: a برتقالي والباقي أزرق، وآخر x مشطوبة */
+function fr(n,a=n,x=0){const f=Math.max(1,Math.ceil(n/10)),W=f*164-10;let s='';
+ for(let k=0;k<f*10;k++){const F=Math.floor(k/10),c=k%5,r=Math.floor(k%10/5),X=W-F*164-(c+1)*30-2,Y=2+r*30;
+  s+=`<rect x="${X}" y="${Y}" width="30" height="30" fill="none" stroke="#9fb3d9" stroke-width="1.5"/>`;
+  if(k<n)s+=`<circle cx="${X+15}" cy="${Y+15}" r="11" fill="${k<a?'#f37021':'#1e88e5'}" ${k>=n-x?'opacity=".45"':''}/>`;
+  if(k<n&&k>=n-x)s+=`<path d="M${X+5} ${Y+5}L${X+25} ${Y+25}M${X+25} ${Y+5}L${X+5} ${Y+25}" stroke="#c62828" stroke-width="3"/>`}
+ return `<svg class="fr" viewBox="0 0 ${W} 64" style="width:min(100%,${W*1.25}px)" role="img" aria-label="${A(n)} حبات">${s}</svg>`}
+/* جدول المنازل وقت الحل. hl: o آحاد، t عشرات */
+function cs(ns,op,o={}){const c=(t,k,x='')=>`<span class="${o.hl==k?'hl':''} ${x}">${t}</span>`;const kv=v=>v==null?'':`<b class="kv">${A(v)}</b>`;
+ let g=c(kv(o.kt),'t')+c(kv(o.ko),'o')+'<span></span><span class="h ht">عشرات</span><span class="h ho">آحاد</span><span></span>';
+ ns.forEach((n,i)=>{g+=c(n>=10?A(Math.floor(n/10)):'','t',i==0&&op=='−'&&o.kt!=null?'x':'')+c(A(n%10),'o',i==0&&o.ko!=null?'x':'')+`<span>${i==ns.length-1?op:''}</span>`});
+ return `<div class="col">${g}<span class="ln"></span><span></span>${c(o.t==null?'':A(o.t),'t','rs')}${c(o.o==null?'':A(o.o),'o','rs')}<span></span></div>`}
+const chip=t=>`<span class="chip" style="font-size:34px">${A(t)}</span>`;
+const eq=t=>`<div class="eqn">${A(t)}</div>`;
+const near=n=>[n+1,n-1,n+2];
+
+const S_count=n=>n>10?[{t:'نشوف الحبات. كل مربع كبير يوسع 10 حبات.',v:fr(n)},{t:'المربع الأول مليان، يعني فيه 10.',v:fr(n,10),q:'كم حبة في المربع اللي على اليمين؟',n:10},
+  {t:`نكمل العد من 10: ${Array.from({length:n-10},(_,i)=>11+i).join('، ')}.`,v:fr(n,10),q:'كم حبة زيادة على العشرة؟',vq:fr(n,10),n:n-10},{t:`إذن العدد ${n}.`,v:fr(n,10)+chip(n),q:'كم حبة كلها؟',vq:fr(n,10),n}]
+ :[{t:'نأشر على كل حبة بإصبعنا ونعد، حبة حبة.',v:fr(n)},...(n>5?[{t:'الصف اللي فوق مليان، يعني فيه 5.',v:fr(n,5),q:'كم حبة في الصف اللي فوق؟',n:5},{t:`نكمل من 5: ${Array.from({length:n-5},(_,i)=>6+i).join('، ')}.`,v:fr(n,5)}]:[{t:`نعد: ${Array.from({length:n},(_,i)=>1+i).join('، ')}.`,v:fr(n)}]),{t:`إذن العدد ${n}.`,v:fr(n)+chip(n),q:'كم حبة كلها؟',vq:fr(n),n}];
+const S_tens=n=>{const t=Math.floor(n/10),o=n%10;return[{t:'العصا الطويلة فيها 10، والمكعب الصغير واحد.',v:blocks(n)},{t:`نعد العصي الطويلة: عندنا ${tn(t)}.`,v:blocks(t*10),q:'كم عصا طويلة؟',vq:blocks(n),n:t},
+ {t:`نعد المكعبات الصغيرة: ${ah(o)}.`,v:o?blk(0,o):blocks(n),q:'كم مكعب صغير؟',vq:blocks(n),n:o},{t:`نكتب الآحاد ${o} على اليمين، والعشرات ${t} جنبها على اليسار. العدد ${n}.`,v:blocks(n)+cs([n],'',{}).replace('<span class="ln"></span>','<span></span><span></span>'),q:'وش العدد؟',vq:blocks(n),o:[n,o*10+t==n?n+1:o*10+t,n+10>99?n-10:n+10],a:0}]};
+const S_read=n=>{const t=Math.floor(n/10),o=n%10,w=eq(nw(n));return[{t:`نسمع العدد: ${nw(n)}.`,v:w},{t:t==1?'آخر الكلمة عشر، يعني عشرة واحدة.':`نسمع كلمة ${nw(t*10)}، يعني ${tn(t)}.`,v:w+blocks(t*10),q:'كم عشرة في العدد؟',vq:w,n:t},
+ {t:`ونسمع ${nw(o)}، يعني ${o} في الآحاد.`,v:w+blocks(n),q:'كم الآحاد؟',vq:w,n:o},{t:`الآحاد على اليمين والعشرات على اليسار. نكتبه ${n}.`,v:blocks(n)+chip(n),q:'كيف نكتبه؟',vq:w,o:[n,o*10+t],a:0}]};
+const S_cmp=(a,b)=>{const x=Math.floor(a/10),y=Math.floor(b/10),v=(p,q)=>`<div class="cmp"><div>${chip(a)}${p}</div><div>${chip(b)}${q}</div></div>`,V=v(blocks(a),blocks(b)),M=Math.max(a,b);
+ return[{t:'نقارن العددين. نبدأ دايم بالعشرات.',v:V},...(x!=y?[{t:`العدد ${a} فيه ${tn(x)}، والعدد ${b} فيه ${tn(y)}.`,v:v(blocks(x*10),blocks(y*10)),q:'أي عدد عشراته أكثر؟',vq:V,o:[a,b],a:x>y?0:1}]
+  :[{t:`العشرات متساوية، كل واحد فيه ${tn(x)}. نروح للآحاد.`,v:V},{t:`نقارن الآحاد: ${a%10} و ${b%10}.`,v:v(blk(0,a%10),blk(0,b%10)),q:'أي عدد آحاده أكثر؟',vq:V,o:[a,b],a:a>b?0:1}]),{t:`إذن الأكبر هو ${M}.`,v:chip(M)+blocks(M)}]};
+const S_add10=(a,b)=>{const s=a+b;return[{t:`عندنا ${hb(a)} برتقالي.`,v:fr(a)},{t:`نزيد عليها ${hb(b)} لونها أزرق.`,v:fr(s,a)},{t:`ما نعد من البداية. نبدأ من ${a} ونكمل: ${Array.from({length:b},(_,i)=>a+1+i).join('، ')}.`,v:fr(s,a),q:`نكمل من ${a}. وش العدد اللي بعده؟`,n:a+1},
+ {t:`إذن ${a} زائد ${b} يساوي ${s}.`,v:fr(s,a)+eq(`${a} + ${b} = ${s}`),q:'كم صارت كلها؟',vq:fr(s,a),n:s}]};
+const S_sub10=(a,b)=>{const s=a-b;return[{t:`عندنا ${hb(a)}.`,v:fr(a)},{t:`الطرح يعني نشيل. نشطب ${hb(b)}.`,v:fr(a,a,b),q:'كم حبة لازم نشيل؟',vq:fr(a)+eq(`${a} − ${b}`),n:b},{t:`نعد اللي ما عليه شطب. باقي ${s}.`,v:fr(a,a,b),q:'كم بقي بدون شطب؟',n:s},{t:`إذن ${a} ناقص ${b} يساوي ${s}.`,v:(s?fr(s):'')+eq(`${a} − ${b} = ${s}`)}]};
+const S_add20=(a,b)=>{const n=10-a,r=b-n,s=a+b;return[{t:`نبدأ بالعدد الكبير ${a}، ونحطه في المربع.`,v:fr(a)+eq(`${a} + ${b}`)},{t:`علشان يكمل المربع ونوصل 10 نحتاج ${n}.`,v:fr(10,a),q:'كم خانة فاضية في المربع؟',vq:fr(a),n},
+ {t:`ناخذ ${n} من ${b}، ويبقى ${r}.`,v:fr(s,a),q:`أخذنا ${n} من ${b}. كم بقي؟`,vq:fr(10,a),n:r},{t:`صار عندنا 10 و ${r}، يعني ${s}.`,v:fr(s,a),q:`10 و ${r}، كم يصير؟`,n:s},{t:`إذن ${a} زائد ${b} يساوي ${s}.`,v:fr(s,a)+eq(`${a} + ${b} = ${s}`)}]};
+const S_sub20=(a,b)=>{const o=a-10,r=b-o,s=a-b;return[{t:`عندنا ${a}، يعني 10 و ${o}. ونبي نشيل ${b}.`,v:fr(a,10)+eq(`${a} − ${b}`)},{t:`نشيل ${o} أول، علشان نوصل 10.`,v:fr(a,10,o),q:'كم نشيل علشان يبقى 10؟',vq:fr(a,10),n:o},
+ {t:`شلنا ${o} من ${b}، باقي نشيل ${r}.`,v:fr(10),q:`لازم نشيل ${b} وشلنا ${o}. كم باقي نشيل؟`,vq:fr(10),n:r},{t:`نشيل ${r} من 10، يبقى ${s}.`,v:fr(10,10,r),q:`10 ناقص ${r}، كم؟`,n:s},{t:`إذن ${a} ناقص ${b} يساوي ${s}.`,v:fr(s)+eq(`${a} − ${b} = ${s}`)}]};
+function S_col(ns){const os=ns.reduce((x,n)=>x+n%10,0),sum=ns.reduce((x,n)=>x+n,0),cr=Math.floor(os/10),O=os%10,T=Math.floor(sum/10);
+ const od=ns.map(n=>n%10).join(' زائد '),td=ns.filter(n=>n>=10).map(n=>Math.floor(n/10)),tl=(cr?[cr]:[]).concat(td),one=fr(os,ns[0]%10),z=os?one:'';
+ return[{t:'نكتب الأعداد فوق بعض: الآحاد تحت الآحاد، والعشرات تحت العشرات. ونبدأ دايم بالآحاد.',v:cs(ns,'+',{hl:'o'})},{t:`الآحاد: ${od} يساوي ${os}.`,v:cs(ns,'+',{hl:'o'})+z,q:`نجمع الآحاد: ${od}. كم؟`,n:os},
+ cr?{t:`العدد ${os} فيه ${tn(cr)} و ${O}. نكتب ${O} تحت الآحاد، ونحط ${cr} فوق العشرات.`,v:cs(ns,'+',{hl:'o',o:O,kt:cr})+z,q:`الناتج ${os}. أي رقم نكتبه تحت الآحاد؟`,vq:cs(ns,'+',{hl:'o'})+z,n:O}:{t:`${os} أقل من 10، نكتبه تحت الآحاد على طول.`,v:cs(ns,'+',{hl:'o',o:O})},
+ tl.length>1?{t:`العشرات: ${tl.join(' زائد ')} يساوي ${T}.${cr?' لا ننسى العشرة اللي فوق.':''}`,v:cs(ns,'+',{hl:'t',o:O,t:T,kt:cr||null}),q:`نجمع العشرات: ${tl.join(' زائد ')}. كم؟`,vq:cs(ns,'+',{hl:'t',o:O,kt:cr||null}),n:T}:{t:`العشرات ما معها شي، ننزل ${T} زي ما هي.`,v:cs(ns,'+',{hl:'t',o:O,t:T})},
+ {t:`الجواب ${sum}.`,v:cs(ns,'+',{o:O,t:T,kt:cr||null})+`<div>${blocks(sum)}</div>`}]}
+function S_subc(a,b){const at=Math.floor(a/10),ao=a%10,bt=Math.floor(b/10),bo=b%10,br=ao<bo,d=a-b,T=Math.floor(d/10),O=d%10,nt=br?at-1:at,no=br?ao+10:ao,n2=[a,b],k=br?{kt:at-1,ko:no}:{},C=o=>cs(n2,'−',{...k,...o});
+ const s=[{t:'نكتب العدد الكبير فوق، والآحاد تحت الآحاد. ونبدأ دايم بالآحاد.',v:cs(n2,'−',{hl:'o'})+blocks(a)},
+ {t:br?`لا. عندنا ${ao} بس، وما تكفي نشيل منها ${bo}. لازم نستلف عشرة.`:`نعم، ${ao} تكفي نشيل منها ${bo}.`,v:cs(n2,'−',{hl:'o'})+blocks(a),q:`فوق ${ao} وتحت ${bo}. نقدر نشيل ${bo} من ${ao}؟`,o:['نعم','لا'],a:br?1:0}];
+ if(br)s.push({t:`نفك عصا وحدة من العشرات. نشطب ${at} ونكتب فوقها ${at-1}.`,v:cs(n2,'−',{hl:'t',kt:at-1})+blk(at,ao,1),q:`العشرات ${at}، وأخذنا منها وحدة. كم تصير؟`,vq:cs(n2,'−',{hl:'t'})+blk(at,ao,1),n:at-1},
+  {t:`العصا صارت 10 آحاد. نضيفها على ${ao}، فتصير ${no}.`,v:C({hl:'o'})+blk(at-1,no),q:`10 زائد ${ao}، كم تصير الآحاد؟`,vq:cs(n2,'−',{hl:'o',kt:at-1})+blk(at-1,no),n:no});
+ s.push({t:`نطرح الآحاد: ${no} ناقص ${bo} يساوي ${O}.`,v:C({hl:'o',o:O})+blk(nt,no,0,bo),q:`نطرح الآحاد: ${no} ناقص ${bo}. كم؟`,vq:C({hl:'o'})+blk(nt,no,0,bo),n:O},
+ bt?{t:`نطرح العشرات: ${nt} ناقص ${bt} يساوي ${T}.`,v:C({hl:'t',o:O,t:T||(d<10?null:0)})+blk(nt,O,bt),q:`نطرح العشرات: ${nt} ناقص ${bt}. كم؟`,vq:C({hl:'t',o:O})+blk(nt,O,bt),n:T}:{t:T?`ما فيه عشرات نطرحها، ننزل ${T} زي ما هي.`:'ما بقي عشرات.',v:C({hl:'t',o:O,t:T||null})+blocks(d)},
+ {t:`الجواب ${d}.`,v:C({o:O,t:T||null})+blocks(d)});return s}
+const S_ten=(a,op,b)=>{const p=op=='+',x=a/10,y=b/10,z=p?x+y:x-y,c=z*10,V=p?blocks(a)+'<b>+</b>'+blocks(b):blocks(a,y);return[{t:`نفكر بالعشرات. ${a} يعني ${tn(x)}، و ${b} يعني ${tn(y)}.`,v:V,q:`كم عشرة في ${a}؟`,n:x},{t:`${x} ${p?'زائد':'ناقص'} ${y} يساوي ${z}.`,v:V,q:`${x} ${p?'زائد':'ناقص'} ${y}، كم؟`,n:z},{t:`${tn(z)} يعني ${c}. إذن ${a} ${p?'زائد':'ناقص'} ${b} يساوي ${c}.`,v:blocks(c)+eq(`${a} ${p?'+':'−'} ${b} = ${c}`),q:`${tn(z)}، كم تساوي؟`,vq:blocks(c),n:c}]};
+const S_hop=(a,op,b)=>{const p=op=='+',u=b%10?1:10,k=b/u,c=p?a+b:a-b,seq=Array.from({length:k+1},(_,i)=>p?a+i*u:a-i*u),tr=n=>`<div class="hops">${seq.slice(0,n).map((x,i)=>`${i?`<i>${p?'+':'−'}${A(u)}</i>`:''}<b>${A(x)}</b>`).join('')}</div>`;
+ return[{t:`نبدأ من ${a}، ونعد ${p?'لقدام':'لورا'} ${u==10?'بالعشرات':'واحد واحد'}، ${k==1?'مرة وحدة':k==2?'مرتين':k+' مرات'}.`,v:tr(1),q:u==10?`كم عشرة في ${b}؟`:`كم مرة نقفز؟`,vq:eq(`${a} ${p?'+':'−'} ${b}`),n:k},{t:`أول قفزة: ${seq[1]}.${u==10?' العشرات تتغير، والآحاد تبقى زي ما هي.':''}`,v:tr(2),q:`نقفز من ${a}. وين نوصل؟`,vq:tr(1),n:seq[1]},
+ ...(k>1?[{t:`نكمل: ${seq.slice(2).join('، ')}.`,v:tr(k+1)}]:[]),{t:`إذن ${a} ${p?'زائد':'ناقص'} ${b} يساوي ${c}.`,v:tr(k+1)+eq(`${a} ${p?'+':'−'} ${b} = ${c}`),q:'كم الجواب؟',vq:tr(k+1),n:c}]};
+/* يختار طريقة الحل المناسبة */
+function opS(a,op,b){const r=op=='+'?a+b:a-b;if(r<0||!a||!b)return null;
+ if(op=='+'){if(a<b&&b<10)[a,b]=[b,a];if(r<=10)return S_add10(a,b);if(a<10)return S_add20(a,b);if(b<10&&b>3&&r<100)return S_col([a,b]);if(a%10==0&&b%10==0)return r<=90?S_ten(a,op,b):null;if(b%10==0||b<=3)return S_hop(a,op,b);return r<100&&b>=10?S_col([a,b]):null}
+ if(a<=10)return S_sub10(a,b);if(a<19&&b<10&&b>a-10&&a>10)return S_sub20(a,b);if(a<100&&a%10==0&&b%10==0&&r)return S_ten(a,op,b);if((b%10==0||b<=3)&&r)return S_hop(a,op,b);return a<100?S_subc(a,b):null}
+const S_rnd=n=>{const T=Math.floor(n/10)*10,o=n%10,r=rnd(n);return[{t:`نشوف وين ${n} على الخط. هو بين ${T} و ${T+10}.`,v:nl(n)},{t:o==5?'الآحاد 5 بالنص، والقاعدة: نطلع للعشرة اللي بعد.':o<5?`الآحاد ${o}، أقل من 5، ننزل.`:`الآحاد ${o}، أكثر من 5، نطلع.`,v:nl(n),q:'ننزل ولا نطلع؟',o:['ننزل','نطلع'],a:o<5?0:1},{t:`إذن ${n} قريب من ${r}.`,v:nl(n)+chip(r),q:'أقرب عشرة هي؟',vq:nl(n),o:[T,T+10],a:r==T?0:1}]};
+function autoS(Q){if(Q.dv==null&&!Q.on)Q.dv=Q.v;const x=toW(plain(Q.t)).replace(/[\u064B-\u0652]/g,'').replace(/؟/g,'?').replace(/[−–]/g,'-'),op=o=>o=='-'?'−':o;let an=Q.an;if(an==null&&Q.opts&&/^[٠-٩\d]+$/.test(String(Q.opts[Q.a]).trim()))an=+toW(String(Q.opts[Q.a]));
+ const yn=Q.opts&&Q.opts.length==2&&/نعم|لا/.test(Q.opts.join()),calc=(a,o,b)=>o=='+'?a+b:a-b;let m;
+ if(Q.d||Q.bag){const r=autoD(Q,x,an);if(r)return r}
+ if(m=x.match(/عدد العشرات في العدد (\d+)|العدد (\d+): كم/)){const n=+(m[1]||m[2]);if(n>9&&n<100)return S_tens(n).slice(0,3).concat({t:/احاد|آحاد/.test(x)?`السؤال عن الآحاد. الجواب ${n%10}.`:`السؤال عن العشرات. الجواب ${Math.floor(n/10)}.`,v:blocks(n)})}
+ if(m=x.match(/(?:العدد|قربي) (\d+) (?:الى|إلى|لاقرب|لأقرب)|^(\d+) [اأ]قرب/))return S_rnd(+(m[1]||m[2]));
+ m=x.match(/(\d+)\s*([+-])\s*(\d+)/);
+ if(m&&/قدر|قرب|≈/.test(x)){const a=+m[1],b=+m[3],p=rnd(a),q=rnd(b);if(an!=null&&calc(p,m[2],q)!=an)return null;const e=q&&p&&calc(p,m[2],q)>0?(p==10&&q==10?S_hop(p,op(m[2]),q):opS(p,op(m[2]),q)):null;return e&&[...S_rnd(a).slice(-2),...S_rnd(b).slice(-2),...e]}
+ if(m&&/تجميع/.test(x)&&yn){const a=+m[1],b=+m[3],o=a%10,u=b%10;if(m[2]=='-')return S_subc(a,b).slice(0,2).concat({t:o<u?'إذن نعم، نحتاج إعادة تجميع.':'إذن لا، ما نحتاج إعادة تجميع.',v:cs([a,b],'−',{hl:'o'})});
+  return S_col([a,b]).slice(0,2).concat({t:o+u>9?`${o+u} فيها عشرة كاملة، إذن نعم نحتاج إعادة تجميع.`:`${o+u} أقل من 10، إذن لا نحتاج إعادة تجميع.`,v:cs([a,b],'+',{hl:'o'})+(o+u?fr(o+u,o):'')})}
+ if(m&&/فكتبت|كتب/.test(x)&&an!=null&&calc(+m[1],m[2],+m[3])==an)return m[2]=='+'?S_col([+m[1],+m[3]]):S_subc(+m[1],+m[3]);
+ let k=x.match(/(\d+|\?)\s*([+-])\s*(\d+|\?)\s*=\s*(\d+|\?)/);
+ if(k&&yn&&!k[0].includes('?')){const a=+k[1],b=+k[3],r=calc(a,k[2],b),s=opS(a,op(k[2]),b);return s&&s.concat({t:r==+k[4]?`الناتج المكتوب ${k[4]} نفس ناتجنا، إذن صحيح.`:`الناتج المكتوب ${k[4]}، والصحيح ${r}. إذن غلط.`,v:eq(`${a} ${op(k[2])} ${b} = ${r}`)})}
+ if(k&&an!=null&&(k[0].match(/\?/g)||[]).length==1&&k[4]!='?'){const c=+k[4],h=+(k[1]=='?'?k[3]:k[1]),add=k[1]=='?'&&k[2]=='-',a=add?c:Math.max(c,h),b=add?h:Math.min(c,h),o=add?'+':'-';if(calc(a,o,b)!=an)return null;const s=opS(a,op(o),b);
+  return s&&[{t:add?'العدد المفقود هو البداية قبل ما ننقص، فنرجّع اللي نقص ونجمع.':'نعرف واحد ونعرف الثاني، فنلقى المفقود بالطرح: الكبير ناقص الصغير.',v:eq(k[0].replace('-','−').replace('?','؟'))},...s,{t:`إذن العدد المفقود ${an}.`,v:eq(k[0].replace('-','−').replace('?',an))}]}
+ const t3=x.match(/(\d+)\s*\+\s*(\d+)\s*\+\s*(\d+)/);if(t3){const ns=t3.slice(1).map(Number);return ns.reduce((a,b)=>a+b)==an&&an<100?S_col(ns):null}
+ if(m&&an!=null&&calc(+m[1],m[2],+m[3])==an)return opS(+m[1],op(m[2]),+m[3]);
+ const z=x.match(/(\d+) عشر\S* ([+-]) (\d+) عشر/);if(z){const c=calc(+z[1],z[2],+z[3]);return S_ten(z[1]*10,op(z[2]),z[3]*10).slice(0,2).concat({t:`إذن الجواب ${c} عشرات.`,v:blocks(c*10)})}
+ const wd=(ns,o,r)=>{const s=ns.length==2?opS(ns[0],op(o),ns[1]):r<100?S_col(ns):null;return s&&[{t:`الأعداد اللي عندنا: ${ns.join(' و ')}.`,v:ns.map(chip).join('')},{t:o=='+'?'الشي يزيد أو نبي الكل مع بعض، إذن نجمع.':'الشي ينقص أو نبي الفرق، إذن نطرح: الكبير ناقص الصغير.',v:eq(ns.join(o=='+'?' + ':' − ')),q:'نقرا السؤال مرة ثانية: نجمع ولا نطرح؟',o:['نجمع','نطرح'],a:o=='+'?0:1},...s]};
+ const e=toW(plain(String(Q.sol||''))).replace(/−/g,'-').match(/^(\d+)\s*([+-])\s*(\d+)\s*=\s*(\d+)$/);if(e&&calc(+e[1],e[2],+e[3])==+e[4])return wd([+e[1],+e[3]],e[2],+e[4]);
+ if(an!=null&&!m){const ns=(x.match(/\d+/g)||[]).map(Number);if(ns.length==2){const [a,b]=ns;if(a+b==an)return wd([a,b],'+',an);if(Math.abs(a-b)==an)return wd([Math.max(a,b),Math.min(a,b)],'-',an)}if(ns.length==3&&ns.reduce((a,b)=>a+b)==an)return wd(ns,'+',an)}
+ const sq=autoD(Q,x,an);return sq}
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+function qSteps(){if(Q._s===undefined){let s=null;try{s=Q.steps?Q.steps():autoS(Q)}catch(e){console.warn(e)}Q._s=s}return Q._s}
+function fbS(){const h=Q.o0||'';return[{t:'نقرا السؤال على مهل، ونحط إصبعنا على المطلوب: '+plain(Q.t),v:Q.dv||''},{t:h||plain(String(typeof Q.h=='function'?Q.h():Q.h)),v:Q.dv||''},{t:'إذن الجواب: '+plain(String(Q.sol)),v:(Q.dv||'')+eq(plain(String(Q.sol)))}]}
+
+/* خطوات أسئلة البيانات */
+const dT=(rows,hl=[])=>tbl(['الاسم','العدد'],rows.map(([n,v])=>[hl.includes(n)?`<mark>${n}</mark>`:n,hl.includes(n)?`<mark>${A(v)}</mark>`:A(v)]));
+const RD={tally:'كل حزمة مقفولة بخط مائل فيها 5. نعد الحزم أول، وبعدها الخطوط الباقية.',bars:'نحط إصبعنا على رأس العمود، ونمشي لين الرقم اللي على الجانب.',table:'ندوّر الاسم في الجدول ونشوف الرقم اللي معه.',pic1:'كل صورة تعني واحد، فنعد الصور.'};
+const S_times=(k,n,inv,ctx)=>{const T=k*n,sq=Array.from({length:n},(_,i)=>(i+1)*k),t=c=>tbl(['المرة',...Array.from({length:c},(_,i)=>A(i+1))],[['صار عندنا',...sq.slice(0,c).map(x=>A(x))]]);
+ return[{t:`كل مرة نزيد ${k}. نسوي جدول ونبدأ من ${k}.`,v:t(1)},{t:`نزيد ${k} مرة ثانية، فيصير ${2*k}.`,v:t(2),q:`${k} زائد ${k}، كم؟`,vq:t(1),n:2*k},...(n>2?[{t:`نكمل: ${sq.slice(2).join('، ')}.`,v:t(n)}]:[]),
+ inv?{t:`وصلنا ${T} بعد ${n} مرات. الجواب ${n}.`,v:t(n),q:`كم مرة زدنا علشان نوصل ${T}؟`,n}:{t:`بعد ${n} مرات وصلنا ${T}. الجواب ${T}.`,v:t(n),q:`وش العدد عند المرة ${n}؟`,n:T}]};
+function autoD(Q,x,an){const nz=s=>toW(plain(String(s))).replace(/[\u064B-\u0652]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه'),st1=n=>nz(n).split(' ').map(w=>w.replace(/^ال/,'')).join(' '),y=nz(x).split(' ').map(w=>w.replace(/^(لل|بال|وال|ال)/,'').replace(/^و(?=\S{4})/,'')).join(' ');
+ const ansT=Q.opts?plain(String(Q.opts[Q.a])):'',sq=(toW(plain(String(typeof Q.h=='string'?Q.h:''))).match(/(\d+)(?:، ?\d+)+/)||[''])[0].split('،').map(Number);
+ if(Q.bag){const B=Q.bag,tw=y.match(/مكعب (\S+)/),nm=tw&&tw[1],r=B.find(b=>st1(b[0])==nm),V=Q.dv||'',al=B.map(b=>`${b[0]} ${b[1]}`).join('، '),s=[{t:'نشوف وش الألوان اللي داخل الكيس ونعدها.',v:V},{t:`عندنا: ${al}.`,v:V+dT(B),q:`كم مكعب ${B[0][0]}؟`,vq:V,n:B[0][1]}];
+  const why=/اكيد/.test(nz(ansT))&&!/مو|لا/.test(ansT)?'كل المكعبات من هذا اللون، فأي مكعب يطلع بيكون منه.':/مستحيل/.test(ansT)?'هذا اللون مو موجود في الكيس، فما يمكن يطلع.':/اكثر/.test(nz(ansT))?'عدده أكثر من اللون الثاني، ففرصته أكبر.':/اقل/.test(nz(ansT))?'عدده أقل من اللون الثاني، ففرصته أصغر.':/متساوي/.test(ansT)?'العددين متساويين، فالفرصة نفسها.':'فيه لون ثاني ممكن يطلع، فما نقدر نقول أكيد.';
+  if(nm)s.push({t:`السؤال عن اللون ${nm.replace('ازرق','أزرق').replace('احمر','أحمر').replace('اخضر','أخضر').replace('اصفر','أصفر')}. ${r?'عدده '+r[1]+'.':'ندوّره وما نلقاه.'}`,v:dT(B,r?[r[0]]:[]),q:'هل اللون موجود في الكيس؟',vq:V,o:['نعم','لا'],a:r?0:1});
+  s.push({t:why+` الجواب: ${ansT}.`,v:V+eq(ansT)});return s}
+ if(sq.length>1&&sq.every((q,i)=>q==sq[0]*(i+1))&&an!=null&&!/k/.test(Q.dk||'')){if(sq[sq.length-1]==an)return S_times(sq[0],sq.length,0);if(sq.length==an)return S_times(sq[0],an,1)}
+ if(!Q.d)return null;const D=Q.d.map(([n,v])=>[n,+toW(String(v))]);if(D.some(r=>isNaN(r[1])))return null;
+ const K=/^k/.test(Q.dk||'')?+Q.dk.slice(1):1,how=K>1?`كل صورة تعني ${K}، فنعد الصور ونقفز ${K} كل مرة.`:RD[Q.dk=='k1'?'pic1':Q.dk]||RD.table,V=Q.dv||'',s=[{t:how,v:V}],nm=D.filter(r=>y.includes(st1(r[0]))),M=t=>s.push({t,v:dT(D)}),names=D.map(r=>r[0]);
+ const two=x.match(/صوره? تمثل استجابتين|صورة تمثل استجابتين/);
+ if(two&&an!=null){const r=nm.find(r=>r[1]==an*2);if(!r)return null;s.length=0;s.push({t:`ندوّر ${r[0]}: عدده ${r[1]}.`,v:dT(D,[r[0]]),q:`كم عدد ${r[0]}؟`,vq:V||dT(D),n:r[1]});return r[1]>2?s.concat(S_times(2,an,1)):s.concat({t:'كل صورة تعني 2، يعني نرسم صورة 1 بس.',v:chip(1),n:1})}
+ const ri=D.findIndex(r=>ansT&&(r[0]==ansT||st1(r[0])==st1(ansT)));
+ if(ri>=0){const a=D[ri],mx=Math.max(...D.map(r=>r[1])),mn=Math.min(...D.map(r=>r[1]));M(`نكتب عدد كل واحد: ${D.map(r=>r[0]+' '+r[1]).join('، ')}.`);const Y=nz(x);
+  if(a[1]==mn&&/اقل|اقصر/.test(Y))s.push({t:`أصغر عدد هو ${mn}. الجواب: ${a[0]}.`,v:dT(D,[a[0]]),q:'وش أصغر عدد في الجدول؟',vq:dT(D),o:[...new Set(D.map(r=>r[1]))],a:[...new Set(D.map(r=>r[1]))].indexOf(mn)});
+  else if(a[1]==mx&&/اكثر|اكبر|اطول/.test(Y))s.push({t:`أكبر عدد هو ${mx}. الجواب: ${a[0]}.`,v:dT(D,[a[0]]),q:'وش أكبر عدد في الجدول؟',vq:dT(D),o:[...new Set(D.map(r=>r[1]))],a:[...new Set(D.map(r=>r[1]))].indexOf(mx)});
+  else{const o=D.find(r=>r!=a&&y.includes(st1(r[0])));s.push({t:o&&o[1]!=a[1]?`${o[0]} عدده ${o[1]}، والفرق بينه وبين ${a[0]} هو ${Math.abs(o[1]-a[1])}. الجواب: ${a[0]}.`:`ندوّر العدد ${a[1]}. الجواب: ${a[0]}.`,v:dT(D,o?[a[0],o[0]]:[a[0]]),q:o&&o[1]!=a[1]?undefined:'مين عنده العدد المطلوب؟',vq:dT(D),o:names,a:ri})}return s}
+ if(an==null)return null;const rd=r=>s.push({t:`${r[0]}: العدد ${r[1]}.`,v:dT(D,[r[0]]),q:`كم عدد ${r[0]}؟`,vq:V||dT(D),n:r[1]});
+ const diff=/يزيد|فرق|زياده|اكثر من/.test(nz(x));
+ if(diff&&nm.length==2&&Math.abs(nm[0][1]-nm[1][1])==an){rd(nm[0]);rd(nm[1]);const [a,b]=[Math.max(nm[0][1],nm[1][1]),Math.min(nm[0][1],nm[1][1])];const t=opS(a,'−',b);return t&&s.concat({t:'السؤال كم يزيد، يعني نبي الفرق. نطرح: الكبير ناقص الصغير.',v:eq(`${a} − ${b}`),q:'نجمع ولا نطرح؟',o:['نجمع','نطرح'],a:1},t)}
+ if(diff)return null;
+ const add=L=>{const ns=L.map(r=>r[1]);if(ns.length==2){const t=opS(ns[0],'+',ns[1]);return t&&s.concat({t:'نبيهم مع بعض، يعني نجمع.',v:eq(ns.join(' + ')),q:'نجمع ولا نطرح؟',o:['نجمع','نطرح'],a:0},t)}let c=ns[0];s.push({t:'نبي الكل مع بعض، يعني نجمع كل الأعداد. نجمع اثنين اثنين.',v:eq(ns.join(' + ')),q:'نجمع ولا نطرح؟',o:['نجمع','نطرح'],a:0});ns.slice(1).forEach(n=>{s.push({t:`${c} زائد ${n} يساوي ${c+n}.`,v:c+n<=30?fr(c+n,c):blocks(c+n),q:`${c} زائد ${n}، كم؟`,n:c+n});c+=n});s.push({t:`الجواب ${an}.`,v:eq(`${ns.join(' + ')} = ${an}`)});return s};
+ if(nm.length>1&&nm.reduce((a,r)=>a+r[1],0)==an){if(nm.length==2){rd(nm[0]);rd(nm[1])}return add(nm)}
+ const one=nm.find(r=>r[1]==an);if(one){rd(one);if(K>1&&an/K>1)s.splice(1,0,{t:`نعد صور ${one[0]} ونقفز ${K}: ${Array.from({length:an/K},(_,i)=>(i+1)*K).join('، ')}.`,v:V});s.push({t:`الجواب ${an}.`,v:chip(an)});return s}
+ if(D.reduce((a,r)=>a+r[1],0)==an)return add(D);
+ if(D.length==an){M(`نعد الأسماء: ${names.join('، ')}. الجواب ${an}.`);return s}
+ return null}
+const S_draw=(d,k,w)=>[{t:'نشتغل على صف واحد بس، وبعدها اللي بعده.',v:dT(d)},...d.map(([n,v])=>k==2?{t:`${n} عدده ${v}. كل صورة تعني 2، نقفز: ${Array.from({length:v/2},(_,i)=>(i+1)*2).join('، ')}. يعني ${v/2} صور.`,v:dT(d,[n]),q:`${n} عدده ${v}، وكل صورة تعني 2. كم صورة نرسم؟`,n:v/2}:{t:`${n} عدده ${v}، يعني ${w} ${v}.`,v:dT(d,[n]),q:`كم ${w} لـ${n}؟`,n:v}),{t:'الحين نسويها على الرسم بنفسنا!',v:dT(d)}];
+const S_tally=n=>{const g=Math.floor(n/5),r=n%5;return[{t:'كل حزمة مقفولة بخط مائل فيها 5.',v:`<div class="tw">${tally(n)}</div>`},...(g?[{t:g>1?`نعد الحزم بالخمسات: ${Array.from({length:g},(_,i)=>(i+1)*5).join('، ')}.`:'عندنا حزمة وحدة، يعني 5.',v:`<div class="tw">${tally(g*5)}</div>`,q:'كم حزمة مقفولة؟',vq:`<div class="tw">${tally(n)}</div>`,n:g}]:[]),...(r?[{t:`وباقي ${r} خطوط لحالها.`,v:`<div class="tw">${tally(r)}</div>`,q:'كم خط باقي لحاله؟',vq:`<div class="tw">${tally(n)}</div>`,n:r}]:[]),{t:`إذن العدد ${n}.`,v:`<div class="tw">${tally(n)}</div>`+chip(n),q:'كم صارت كلها؟',vq:`<div class="tw">${tally(n)}</div>`,n}]};
+
+/* مشغّل الخطوات */
+let P=null,ges=0;
+function play(s,g,end,j){P={s,i:0,g,end,ok:0,j};pdraw()}
+const pNum=x=>{const o=opts(x.n,near(x.n));return{o,a:o.indexOf(x.n)}};
+function pdraw(){const x=P.s[P.i],ask=P.g&&x.q&&!P.ok,box=$('#pl');let ob='';
+ if(ask){const r=x.o?{o:x.o,a:x.a}:pNum(x);if(x.o&&!/نعم|نجمع|ننزل/.test(x.o[0])){const c=r.o[r.a];r.o=shuf(r.o);r.a=r.o.indexOf(c)}P.a=r.a;ob=r.o.map((o,i)=>`<button class="op pop" data-p="${i}">${A(o)}</button>`).join('')}
+ const t=ask?x.q:x.t,last=P.i==P.s.length-1;P.t=t;
+ box.innerHTML=`<div class="qh"><span class="src">الخطوة ${A(P.i+1)} من ${A(P.s.length)}</span><button class="say" id="psay">🔊 أعيدي</button></div><div class="pbar">${P.s.map((_,i)=>`<span class="${i<=P.i?'on':''}"></span>`).join('')}</div><p class="qt">${A(t)}</p><div class="qv pv">${ask?(x.vq||x.v):x.v}</div>${ask?`<div class="ans">${ob}</div><p id="pf" class="fb"></p>`:`<div class="row"><button class="sm ghost" id="pb" ${P.i?'':'disabled'}>→ السابق</button>${last?P.end:'<button class="go" id="pn">التالي ←</button>'}</div>`}`;
+ pSay(t+(ask&&x.o?'. '+x.o.join(' ولا ')+'؟':''))}
+const pSay=t=>{P.sp=t;if(ges)say(t,P.j);const n=P.s[P.i+1];if(n&&ges&&!P.g){const u=clip(n.t,P.j);const a=P.pre=new Audio(u);a.preload='auto'}};
+function openSteps(g){const s=qSteps();$('#qb').hidden=true;$('#pl').hidden=false;if(!g&&!tries&&res.length<=qi)tries=1;if(g&&!tries&&res.length<=qi)tries=1;kpS=keyput;keyput=null;
+ play(s||fbS(),g&&s,`<button class="go" id="pc">${res.length>qi?'رجوع':'الحين أحله أنا ✏️'}</button>`)}
+let kpS=null;function closeSteps(){$('#pl').hidden=true;$('#pl').innerHTML='';$('#qb').hidden=false;keyput=res.length>qi?null:kpS;if(AU)AU.pause()}
+function teach(g,p){const l=cur()[L];N=5;res=[];$('#dots').innerHTML='';$('#pt').textContent=g?'نحل سوا':'اشرح لي';
+ $('#qa').innerHTML='<p class="vnote" id="vnote" hidden>ما طلع صوت؟ تأكدوا إن الجهاز مو على «الصامت» وارفعوا الصوت.</p><div id="pl"></div>';
+ play((g?[]:p?[]:[{t:l.p,v:`<div class="ex">${l.ex()}</div>`}]).concat(l.S(...(g||p?l.r():l.f))),g,g?'<button class="sm" data-m="tog">سؤال ثاني سوا</button><button class="go" data-m="rnd">أحل لحالي ←</button>':'<button class="sm" id="pm">مثال ثاني</button><button class="go" data-m="tog">نحل سوا ←</button>',!g&&!p)}
+
+/* ===== نبدأ من الأول ===== */
+const V=(t,v,n,c,sol)=>({t,v,...num(n,c),sol:A(sol||n)});
+const LB=[
+{n:'العد حتى ٢٠',p:'نعد كل حبة مرة وحدة. وإذا امتلأ المربع فهو 10، ونكمل بعده.',f:[13],r:()=>[R(6,20)],S:S_count,q:n=>({...V('كم حبة هنا؟',fr(n),n,near(n)),h:'المربع المليان فيه ١٠، كمّلي العد من بعده'})},
+{n:'العشرات والآحاد',p:'كل 10 نربطها في عصا وحدة ونسميها عشرة. واللي يبقى اسمه آحاد.',f:[34],r:()=>[gen(()=>R(12,69),x=>x%10&&x%11)],S:S_tens,q:n=>{const t=Math.floor(n/10),o=n%10,k=R(0,2);return k==0?{...V(`كم عشرة في العدد ${A(n)}؟`,blocks(n),t,[o,t+1,n]),h:'عدّي العصي الطويلة بس'}:k==1?{...V(`كم الآحاد في العدد ${A(n)}؟`,blocks(n),o,[t,o+1,n]),h:'عدّي المكعبات الصغيرة بس'}:{...V('وش العدد اللي في الرسم؟',blocks(n),n,[o*10+t,n+10,t+o]),h:'العصي الطويلة عشرات، والمكعبات آحاد'}}},
+{n:'نقرأ الأعداد',p:'الآحاد نكتبها على اليمين، والعشرات على اليسار. 14 غير 41!',f:[41],r:()=>[gen(()=>R(12,99),x=>x%10&&x%11)],S:S_read,q:n=>{const t=Math.floor(n/10),o=n%10;return{...V('اسمعي العدد واختاريه',eq(nw(n)),n,[o*10+t,t==9?n-10:n+10,o==9?n-1:n+1]),say:'أي عدد هذا؟ '+nw(n),no:1,h:`${nw(t*10)} يعني ${A(t)} في العشرات على اليسار`}}},
+{n:'أي عدد أكبر؟',p:'نشوف العشرات أول. اللي عشراته أكثر هو الأكبر. وإذا تساوت نشوف الآحاد.',f:[38,83],r:()=>gen(()=>{const a=R(11,99);return[a,Math.random()<.4?Math.floor(a%10)*10+Math.floor(a/10):Math.random()<.5?Math.floor(a/10)*10+R(0,9):R(11,99)]},([a,b])=>a!=b&&b>9),S:S_cmp,q:(a,b)=>({t:'أي عدد أكبر؟',v:`<div class="cmp"><div>${blocks(a)}</div><div>${blocks(b)}</div></div>`,opts:[A(a),A(b)],a:a>b?0:1,h:'شوفي العشرات أول: الرقم اللي على اليسار',sol:A(Math.max(a,b))})},
+{n:'الجمع حتى ١٠',p:'الجمع يعني نزيد. نبدأ من العدد الكبير ونكمل العد.',f:[4,3],r:()=>{const a=R(2,8);return[a,R(1,Math.min(a,10-a))]},S:S_add10,q:(a,b)=>inQ(`${A(a)} + ${A(b)} = ؟`,a+b,`ابدئي من ${A(a)} وكمّلي ${A(b)}`,fr(a+b,a))},
+{n:'الطرح حتى ١٠',p:'الطرح يعني نشيل. نشطب ونعد اللي بقي.',f:[7,2],r:()=>{const a=R(4,10);return[a,R(1,a-1)]},S:S_sub10,q:(a,b)=>inQ(`${A(a)} − ${A(b)} = ؟`,a-b,`غطّي ${A(hb(b))} بإصبعك وعدّي الباقي`,fr(a))},
+{n:'الجمع حتى ٢٠',p:'نكمّل العشرة أول، وبعدها نزيد الباقي. كذا أسهل من العد.',f:[8,5],r:()=>gen(()=>[R(6,9),R(2,9)],([a,b])=>a>=b&&a+b>10),S:S_add20,q:(a,b)=>inQ(`${A(a)} + ${A(b)} = ؟`,a+b,`كمّلي ${A(a)} إلى ١٠، وبعدها زيدي الباقي`,fr(a))},
+{n:'الطرح حتى ٢٠',p:'نرجع للعشرة أول، وبعدها نشيل الباقي.',f:[13,6],r:()=>gen(()=>[R(11,17),R(2,9)],([a,b])=>b>a-10),S:S_sub20,q:(a,b)=>inQ(`${A(a)} − ${A(b)} = ؟`,a-b,`شيلي ${A(a-10)} أول علشان توصلين ١٠، وبعدها الباقي`,fr(a,10))},
+{n:'جمع رقمين (سهل)',p:'نجمع الآحاد مع الآحاد، والعشرات مع العشرات. ودايم نبدأ بالآحاد.',f:[[23,14]],r:()=>[gen(()=>[R(11,59),R(11,39)],([a,b])=>a%10+b%10<10&&b%10)],S:S_col,q:x=>colQ(x,'أوجدي ناتج الجمع:')},
+{n:'جمع رقمين مع عشرة تنتقل',p:'إذا صارت الآحاد 10 أو أكثر، نربط 10 منها ونودّيها عند العشرات.',f:[[37,25]],r:()=>[reg2()],S:S_col,q:x=>colQ(x,'أوجدي ناتج الجمع:')},
+{n:'طرح رقمين (سهل)',p:'نطرح الآحاد من الآحاد، والعشرات من العشرات. ونبدأ بالآحاد.',f:[48,25],r:()=>gen(()=>[R(31,99),R(11,69)],([a,b])=>a-b>10&&a%10>=b%10&&b%10),S:S_subc,q:(a,b)=>subQ(a,b,'أوجدي ناتج الطرح:')},
+{n:'طرح رقمين مع الاستلاف',p:'إذا الآحاد اللي فوق ما تكفي، نفك عشرة وحدة ونحولها إلى 10 آحاد.',f:[52,17],r:()=>gen(()=>[R(31,95),R(12,69)],([a,b])=>a-b>9&&a%10<b%10),S:S_subc,q:(a,b)=>subQ(a,b,'أوجدي ناتج الطرح:')}];
+const PEX=[()=>fr(13,10),()=>blocks(34),()=>eq('41 غير 14'),()=>chip(38)+chip(83),()=>fr(7,4),()=>fr(7,7,2),()=>fr(13,8),()=>fr(13,10,3),()=>cs([23,14],'+'),()=>cs([37,25],'+',{kt:1}),()=>cs([48,25],'−'),()=>cs([52,17],'−',{kt:4,ko:12})];
+LB.forEach((l,i)=>{l.c=A(i+1);l.ex=PEX[i];l.learn=l.tog=1;l.g=()=>{const p=l.r(),q=l.q(...p);q.steps=()=>l.S(...p);return q}});
+CH.b={t:'نبدأ من الأول: خطوة خطوة',L:[{c:'؟',n:'وين نبدأ؟',tst:1,pl:1,p:'أسئلة قصيرة تعرّفنا وين نبدأ. اللي ما تعرفينه عادي، بنتعلمه سوا!',ex:()=>'',fx:LB.map((_,i)=>({gen:i}))},...LB]};
+const placing=()=>!!cur()[L].pl;
+function nextB(){const p=(st.place||{})[girl]||1;for(let i=p;i<=12;i++)if(((st[girl]||{})['b:'+i]||0)<2)return i;return 12}
+function bGo(){(st.place||{})[girl]?start(nextB()):start(0)}
+function placeEnd(){let f=res.findIndex(x=>!x);const all=f<0;f=all?12:f+1;st.place=st.place||{};st.place[girl]=f;st.g=girl;save();drawTrack();const l=CH.b.L[f];$('#pt').textContent='';
+ const m=all?`ما شاء الله يا ${girl}! الأساس عندك قوي. تقدرين تروحين للفصول.`:`عرفنا وين نبدأ يا ${girl}! بنبدأ من: ${l.n}`;
+ $('#qa').innerHTML=`<div class="done"><p class="qt">${m}</p><button class="go" data-l="${f}" data-go="1">${all?'أراجع آخر خطوة':'يلا نبدأ'} ←</button></div>`;say(plain(m))}
 
 /* ===== الحالة ===== */
 let st={};try{st=JSON.parse(localStorage.getItem('rd-math4')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('rd-math4',JSON.stringify(st))}catch(e){}};
-let girl=st.g||'ريما',ch=st.ch||6,L=0,qi=0,res=[],Q,tries=0,mode='rnd',seq=null,N=5,miss=[];
+let girl=st.g||'ريما',ch=st.ch||'b',L=0,qi=0,res=[],Q,tries=0,mode='rnd',seq=null,N=5,miss=[];
 const cur=()=>CH[ch].L;
 const bk=i=>ch==4?i:ch+':'+i;
 const sk=(i,m)=>m=='bk'||m=='hw'?bk(i)+':'+m:bk(i);
 const best=(i,m)=>(st[girl]||{})[sk(i,m)]||0;
 const stars=n=>'★'.repeat(n)+`<span class="dim">${'★'.repeat(3-n)}</span>`;
-const MN={rnd:'تدريب',bk:'أمثلة الكتاب',hw:'تمارين الكتاب'};
+const MN={learn:'١. اشرح لي',tog:'٢. نحل سوا',rnd:'تدريب',bk:'أمثلة الكتاب',hw:'تمارين الكتاب'};
 
 function drawTrack(){$('#sub').textContent=CH[ch].t;document.querySelectorAll('.ch').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ch==ch));
- $('#track').innerHTML=cur().map((l,i)=>{const b=Math.max(best(i),best(i,'bk'),best(i,'hw'));return `<button class="st ${l.tst?'tst':''}" data-l="${i}" aria-current="${i==L}"><b>${l.c}</b><span>${l.n}</span><i>${'★'.repeat(b)}${'☆'.repeat(3-b)}</i></button>`}).join('');
+ $('#track').innerHTML=cur().map((l,i)=>{const nb=ch=='b'&&(st.place||{})[girl]&&i==nextB();const b=Math.max(best(i),best(i,'bk'),best(i,'hw'));return `<button class="st ${l.tst?'tst':''}" data-l="${i}" aria-current="${i==L}"><b>${l.c}</b><span>${l.n}</span>${nb?'<em>ابدئي هنا</em>':''}<i>${'★'.repeat(b)}${'☆'.repeat(3-b)}</i></button>`}).join('');
  document.querySelectorAll('.girls button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==girl))}
-function drawIdea(){const l=cur()[L];const ms=['rnd',...(l.bk?['bk']:[]),...(l.hw?['hw']:[])];
- $('#idea').innerHTML=`<small>${l.hw0?'من المعلم':l.tst?'من الكتاب':'الدرس '+l.c}</small><h2>${l.n}</h2><p>${l.p}</p><div class="ex">${l.ex()}</div>`+(!l.fx&&ms.length>1?`<div class="modes" role="group" aria-label="نوع الأسئلة">${ms.map(m=>`<button data-m="${m}" aria-pressed="${m==mode}">${MN[m]}${m=='rnd'?'':` (${A(l[m].length)})`}<i>${'★'.repeat(best(L,m))}</i></button>`).join('')}</div>`:'')}
+function drawIdea(){const l=cur()[L];const ms=l.S?['learn','tog','rnd']:['rnd',...(l.bk?['bk']:[]),...(l.hw?['hw']:[])];
+ $('#idea').innerHTML=`<small>${l.hw0?'من المعلم':l.pl?'نتعرف على مستواك':l.tst?'من الكتاب':(l.S?'الخطوة ':'الدرس ')+l.c}</small><h2>${l.n}</h2><p>${A(l.p)}</p><div class="ex">${l.ex()}</div>`+(!l.fx&&ms.length>1?`<div class="modes" role="group" aria-label="نوع الأسئلة">${ms.map(m=>`<button data-m="${m}" aria-pressed="${m==mode}">${l.S&&m=='rnd'?'٣. أحل لحالي':MN[m]}${Array.isArray(l[m])?` (${A(l[m].length)})`:''}<i>${'★'.repeat(best(L,m))}</i></button>`).join('')}</div>`:'')}
 function dots(){$('#dots').innerHTML=Array.from({length:N},(_,i)=>`<span class="${i<res.length?'d'+res[i]:''} ${i==qi&&res.length<N?'now':''}"></span>`).join('');$('#pt').textContent=`${mode=='rnd'?'':ch=='w'?'الواجب':MN[mode]||'اختبار'} · السؤال ${A(Math.min(qi+1,N))} من ${A(N)}`.replace(/^ · /,'')}
-function start(i,m){L=i;const l=cur()[i];if(l.hw0&&!l.fx.length){mode='fx';seq=null;$('#rep').hidden=true;$('#idea').hidden=false;$('.work').hidden=false;drawTrack();drawIdea();$('#pt').textContent='';$('#dots').innerHTML='';$('#qa').innerHTML='<div class="done"><p class="qt">ما فيه واجب للحين.</p><p>بابا أو ماما يكتبون أسئلة الواجب من زر «اكتب الواجب».</p><button class="go" id="hwe">✏️ اكتب الواجب</button></div>';return}mode=l.fx?'fx':(m&&l[m]?m:'rnd');seq=l.fx||(mode=='rnd'?null:l[mode]);N=seq?seq.length:5;qi=0;res=[];miss=[];
+function start(i,m){L=i;const l=cur()[i];if(l.hw0&&!l.fx.length){mode='fx';seq=null;$('#rep').hidden=true;$('#idea').hidden=false;$('.work').hidden=false;drawTrack();drawIdea();$('#pt').textContent='';$('#dots').innerHTML='';$('#qa').innerHTML='<div class="done"><p class="qt">ما فيه واجب للحين.</p><p>بابا أو ماما يكتبون أسئلة الواجب من زر «اكتب الواجب».</p><button class="go" id="hwe">✏️ اكتب الواجب</button></div>';return}P=null;if(l.S&&m!='rnd'){mode=m=='tog'?'tog':'learn';seq=null;qi=0;miss=[];$('#rep').hidden=true;$('#idea').hidden=false;$('.work').hidden=false;drawTrack();drawIdea();teach(m=='tog');return}mode=l.fx?'fx':(m&&l[m]?m:'rnd');seq=l.fx||(mode=='rnd'?null:l[mode]);N=seq?seq.length:5;qi=0;res=[];miss=[];
  $('#rep').hidden=true;$('#idea').hidden=false;$('.work').hidden=false;drawTrack();drawIdea();ask()}
 function ask(){keyput=null;if(AU)AU.pause();const l=cur()[L];Q=seq?mk(seq[qi],l):l.g();tries=0;dots();if(TTS&&speechSynthesis.speaking)speechSynthesis.cancel();
- $('#qa').innerHTML=`<div class="qh"><span class="src">${Q.src?(ch=='w'?'الواجب: ':'الكتاب: ')+A(Q.src):''}</span><button class="say" id="say" aria-label="اسمعي السؤال">🔊 اسمعي</button></div><p class="vnote" id="vnote" hidden>ما طلع صوت؟ ١) تأكدوا إن الجهاز مو على «الصامت» وارفعوا الصوت. ٢) في الآيباد والآيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، ونزّلوا صوت «ماجد». ٣) في أندرويد: الإعدادات ← تحويل النص إلى كلام، ونزّلوا العربية.</p><p class="qt">${Q.t}</p><div class="qv">${Q.v||''}</div><div class="ans">${Q.opts?Q.opts.map((o,i)=>`<button class="op" data-i="${i}">${o}</button>`).join(''):'<button class="go" id="chk">تحقّقي ✓</button>'}</div><p id="fb" class="fb"></p><div class="next" id="nx"></div>`;
- Q.on&&Q.on($('#qa'))}
+ $('#qa').innerHTML=`<div class="qh"><span class="src">${Q.src?(ch=='w'?'الواجب: ':'الكتاب: ')+A(Q.src):''}</span><button class="say" id="say" aria-label="اسمعي السؤال">🔊 اسمعي</button></div>${l.pl?'':`<div class="how" id="how" ${l.tst?'hidden':''}><button data-h="0">👀 وريني الطريقة</button>${qSteps()?'<button data-h="1">🤝 نحلها سوا</button>':''}</div>`}<div id="pl" hidden></div><p class="vnote" id="vnote" hidden>ما طلع صوت؟ ١) تأكدوا إن الجهاز مو على «الصامت» وارفعوا الصوت. ٢) في الآيباد والآيفون: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← العربية، ونزّلوا صوت «ماجد». ٣) في أندرويد: الإعدادات ← تحويل النص إلى كلام، ونزّلوا العربية.</p><div id="qb"><p class="qt">${Q.t}</p><div class="qv">${Q.v||''}</div><div class="ans">${Q.opts?Q.opts.map((o,i)=>`<button class="op" data-i="${i}">${o}</button>`).join(''):'<button class="go" id="chk">تحقّقي ✓</button>'}</div><p id="fb" class="fb"></p><div class="next" id="nx"></div></div>`;
+ Q.on&&Q.on($('#qa'));if(ch=='b'&&ges)say(qSay())}
 let ac;function tone(ok){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();(ok?[523,784]:[220]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.start(t);o.stop(t+.26)})}catch(e){}}
 const PR=['أحسنتِ يا '+'{g}'+'!','ممتاز يا {g}!','برافو عليكِ يا {g}!','شاطرة يا {g}!'];
 function lg(){st.log=st.log||{};const G=st.log[girl]=st.log[girl]||{};const k=ch+':'+L;return G[k]=G[k]||{n:0,f:0,t:{}}}
 const sayB='<button class="say sm2" id="sayfb" aria-label="اسمعي">🔊</button>';
-function judge(ok,btn){const fb=$('#fb');if(res.length>qi)return;const g=lg();
+function judge(ok,btn){const fb=$('#fb');if(res.length>qi)return;const g=placing()?{n:0,f:0,t:{}}:lg();if(!ok&&placing()){res.push(0);fb.className='fb';fb.textContent='ما عليه، هذي بنتعلمها سوا';finishQ();return}
  if(ok){tone(1);if(btn)btn.classList.add('yes');res.push(tries?0:1);g.n++;if(!tries)g.f++;else miss.push(Q.src||A(qi+1));save();fb.className='fb good';fb.innerHTML=(tries?`صح يا ${girl}! المرة الجاية من أول محاولة`:pick(PR).replace('{g}',girl))+' '+sayB;finishQ()}
  else{tone(0);tries++;if(btn)btn.classList.add('no');fb.className='fb bad';const h=typeof Q.h=='function'?Q.h():Q.h;const tg=Q.tag?Q.tag():null;if(tg)g.t[tg]=(g.t[tg]||0)+1;
-  if(tries>=3){res.push(0);g.n++;miss.push(Q.src||A(qi+1));fb.innerHTML=`الجواب الصحيح: ${Q.sol} ${sayB}`;finishQ()}else fb.innerHTML=`مو صح، حاولي مرة ثانية. تلميح: ${h} ${sayB}`;save()}}
-function finishQ(){keyput=null;document.querySelectorAll('.op,#chk,.bx,.pad button,#hop,#bk').forEach(b=>b.disabled=true);dots();$('#nx').innerHTML=`<button class="go" id="nb">${qi+1<N?'السؤال التالي ←':'شوفي النتيجة'}</button>`;$('#nb').focus()}
+  if(tries>=3){res.push(0);g.n++;miss.push(Q.src||A(qi+1));fb.innerHTML=`الجواب الصحيح: ${Q.sol} ${sayB}`;finishQ()}else fb.innerHTML=`قريب! حاولي مرة ثانية. تلميح: ${h} ${sayB}${tries>1?'<br>أو اضغطي «وريني الطريقة» فوق':''}`;save()}}
+function finishQ(){keyput=null;const hw=$('#how');if(hw)hw.hidden=false;document.querySelectorAll('.op,#chk,.bx,.pad button,#hop,#bk').forEach(b=>b.disabled=true);dots();$('#nx').innerHTML=`<button class="go" id="nb">${qi+1<N?'السؤال التالي ←':'شوفي النتيجة'}</button>`;$('#nb').focus({preventScroll:true})}
 function result(){const c=res.filter(x=>x).length,r=c/N;const s=r==1?3:r>=.8?2:r>=.4?1:0;st[girl]=st[girl]||{};const k=sk(L,mode);if(s>(st[girl][k]||0))st[girl][k]=s;st.g=girl;save();drawTrack();drawIdea();
  const msg=s==3?`رهيبة يا ${girl}! كل الأسئلة صح من أول مرة`:s==2?`حلو يا ${girl}! باقي شوي وتوصلين للكامل`:s==1?`بداية طيبة يا ${girl}. جرّبي مرة ثانية`:`ولا يهمك يا ${girl}، اقري «الفكرة» وجرّبي مرة ثانية`;
- $('#pt').textContent='النتيجة';$('#qa').innerHTML=`<div class="done"><div class="big">${stars(s)}</div><p class="qt">${msg}</p><p>صح من أول محاولة: ${A(c)} من ${A(N)}</p>${seq&&miss.length?`<p class="src" style="font-size:16px">راجعي هذي الأسئلة: ${miss.map(x=>A(x)).join('، ')}</p>`:''}<div class="row"><button class="go" id="again">مرة ثانية</button>${L<cur().length-1?'<button class="sm" id="nextL">التالي ←</button>':''}${seq?'<button class="sm" id="repb2">تقرير المستوى</button>':''}</div></div>`}
+ $('#pt').textContent='النتيجة';$('#qa').innerHTML=`<div class="done"><div class="big">${stars(s)}</div><p class="qt">${msg}</p><p>صح من أول محاولة: ${A(c)} من ${A(N)}</p>${seq&&miss.length?`<p class="src" style="font-size:16px">راجعي هذي الأسئلة: ${miss.map(x=>A(x)).join('، ')}</p>`:''}<div class="row">${cur()[L].S?(s>=2?(L<12?'<button class="go" id="nextL">الخطوة التالية ←</button>':''):'<button class="go" data-m="learn">نرجع للشرح سوا</button>')+'<button class="sm" id="again">مرة ثانية</button>':`<button class="go" id="again">مرة ثانية</button>${L<cur().length-1?'<button class="sm" id="nextL">التالي ←</button>':''}`}${seq?'<button class="sm" id="repb2">تقرير المستوى</button>':''}</div></div>`}
 
 /* ===== تقرير المستوى ===== */
 const TIPS={'نسيان العشرة المنقولة في الجمع':'هاتوا ٢٠ عود (أو قلم): لما تصير الآحاد ١٠ أو أكثر نربط ١٠ منها حزمة ونحطها عند العشرات. خلّوها تكتب ١ الصغير فوق العشرات قبل ما تجمع العشرات.',
@@ -561,12 +738,13 @@ const TIPS={'نسيان العشرة المنقولة في الجمع':'هاتو
 function lvl(g){if(!g||g.n<3)return['z','لسه ما حلّت كفاية'];const r=g.f/g.n;return r>=.85?['a','متمكنة']:r>=.6?['b','متوسطة']:['c','تحتاج شرح']}
 const pc=g=>g&&g.n?A(Math.round(g.f/g.n*100))+'٪':'—';
 function report(){const html=['ريما','ديما'].map(name=>{const G=(st.log||{})[name]||{};const ks=Object.keys(G).filter(k=>CH[k.split(':')[0]]&&CH[k.split(':')[0]].L[+k.split(':')[1]]);
-  const nm=k=>{const [c,i]=k.split(':');const l=CH[c].L[+i];if(c=='w')return 'واجب المعلم';return (l.tst?'':l.c+' ')+l.n+(l.tst?' (ف'+A(c)+')':'')};
+  const nm=k=>{const [c,i]=k.split(':');const l=CH[c].L[+i];if(c=='w')return 'واجب المعلم';return (l.tst?'':(c=='b'?'الخطوة ':'')+l.c+' ')+l.n+(l.tst&&c!='b'?' (ف'+A(c)+')':'')};
   const tot=ks.reduce((a,k)=>({n:a.n+G[k].n,f:a.f+G[k].f}),{n:0,f:0});
   const weak=ks.filter(k=>G[k].n>=3&&G[k].f/G[k].n<.6).sort((a,b)=>G[a].f/G[a].n-G[b].f/G[b].n).slice(0,4);
   const tags={};ks.forEach(k=>Object.entries(G[k].t||{}).forEach(([t,v])=>tags[t]=(tags[t]||0)+v));const tt=Object.entries(tags).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>=2).slice(0,3);
   const [lc,ll]=lvl(tot);
   let h=`<div class="rg"><h3>${name} <span class="lv ${lc}">${ll}</span></h3><p>عدد الأسئلة اللي حلّتها: ${A(tot.n)}، والصح من أول محاولة: ${pc(tot)}</p>`;
+  const pl=(st.place||{})[name];if(pl)h+=`<p><b>نبدأ معها من:</b> الخطوة ${A(pl)}، ${CH.b.L[pl].n}</p>`;
   if(!tot.n)return h+'<p class="src">ما حلّت أي سؤال على هذا الجهاز بعد.</p></div>';
   h+='<h4>وش يصعب عليها؟</h4>'+(weak.length||tt.length?'<ul>'+weak.map(k=>{const l=CH[k.split(':')[0]].L[+k.split(':')[1]];return `<li><b>${nm(k)}</b> (صح ${pc(G[k])})${l.tst?'':`<br><span class="src">نشرحه كذا: ${l.p}</span>`}</li>`}).join('')+tt.map(([t,v])=>`<li><b>خطأ يتكرر: ${t}</b> (${A(v)} مرة)${TIPS[t]?`<br><span class="src">${TIPS[t]}</span>`:''}</li>`).join('')+'</ul>':'<p>ما فيه شي واضح يصعب عليها، ما شاء الله. كمّلوا التدريب.</p>');
   h+='<h4>كل الدروس</h4>'+Object.keys(CH).map(c=>{const rows=ks.filter(k=>k.split(':')[0]==c).sort((a,b)=>a.split(':')[1]-b.split(':')[1]);if(!rows.length)return '';
@@ -576,27 +754,36 @@ function report(){const html=['ريما','ديما'].map(name=>{const G=(st.log|
  $('#rep').innerHTML=`<div class="qh"><h2 style="margin:0">تقرير المستوى</h2><button class="sm" id="repx">رجوع للدروس</button></div><p class="src">«صح من أول محاولة» هو المقياس: ٨٥٪ وأكثر متمكنة، من ٦٠٪ متوسطة، وأقل تحتاج شرح. الدرس يظهر بعد ما تحل فيه ٣ أسئلة على الأقل. التقرير محفوظ في هذا الجهاز بس.</p><div class="rgs">${html}</div>`;
  $('#rep').scrollIntoView({behavior:'smooth',block:'start'})}
 
-document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;ges=1;
+ if(t.dataset.p!=null){if(+t.dataset.p==P.a){tone(1);P.ok=1;pdraw()}else{tone(0);t.classList.add('no');t.disabled=true;$('#pf').className='fb bad';$('#pf').textContent='قريب! شوفي الرسم وجرّبي مرة ثانية'}return}
+ if(t.id=='pn'||t.id=='pb'){P.i+=t.id=='pn'?1:-1;P.ok=t.id=='pb'?1:0;pdraw();return}
+ if(t.id=='psay'){say(P.sp,P.j);return}
+ if(t.id=='pc'){closeSteps();return}
+ if(t.id=='pm'){teach(false,1);return}
+ if(t.dataset.h){openSteps(+t.dataset.h);return}
+ if(t.dataset.go){start(+t.dataset.l);return}
  if(t.id=='say'){say(qSay());return}
  if(t.id=='sayfb'){say(spoken($('#fb').innerHTML));return}
  if(t.id=='repb'||t.id=='repb2'){report();return}
  if(t.id=='repx'){start(L,mode);return}
- if(t.dataset.g){girl=t.dataset.g;st.g=girl;save();start(L,mode);return}
- if(t.dataset.ch){ch=t.dataset.ch=='w'?'w':+t.dataset.ch;st.ch=ch;save();start(0);return}
+ if(t.dataset.g){girl=t.dataset.g;st.g=girl;save();ch=='b'?bGo():start(L,mode);return}
+ if(t.dataset.ch){ch=isNaN(t.dataset.ch)?t.dataset.ch:+t.dataset.ch;st.ch=ch;save();ch=='b'?bGo():start(0);return}
  if(t.id=='hwe'){hwEditor();return}
  if(t.id=='hws'){hwSet($('#hwt').value);start(0);return}
  if(t.id=='hwc'){if(confirm('تمسح الواجب؟')){hwSet('');start(0)}return}
  if(t.id=='hwl'){const v=$('#hwt').value.trim();if(!v)return;const u=location.origin+location.pathname+'#hw='+encodeURIComponent(v);const done=()=>{$('#hwm').className='fb good';$('#hwm').textContent='انسخ الرابط. أرسله للجوال الثاني (واتساب مثلاً)، وإذا انفتح ينحفظ الواجب فيه.'};(navigator.clipboard?navigator.clipboard.writeText(u).then(done,()=>prompt('انسخ الرابط:',u)):prompt('انسخ الرابط:',u));return}
  if(t.dataset.m){start(L,t.dataset.m);return}
- if(t.classList.contains('st')){start(+t.dataset.l);$('main').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(t.classList.contains('st')){start(+t.dataset.l);$(ch=='b'?'.work':'main').scrollIntoView({behavior:'smooth',block:'start'});return}
  if(t.classList.contains('op')){judge(+t.dataset.i==Q.a,t);return}
  if(t.id=='chk'){if(Q.empty&&Q.empty()&&res.length<=qi){$('#fb').className='fb bad';$('#fb').textContent='اكتبي جوابك أول: اضغطي على الأرقام';return}judge(Q.ok(),null);return}
- if(t.id=='nb'){qi++;qi<N?ask():result();return}
+ if(t.id=='nb'){qi++;if(placing()&&(qi>=N||(!res[qi-1]&&!res[qi-2]&&qi>1)))placeEnd();else qi<N?ask():result();return}
  if(t.id=='again'){start(L,mode);return}
  if(t.id=='nextL'){start(L+1)}});
 document.addEventListener('keydown',e=>{if(!keyput)return;if(/^[0-9٠-٩]$/.test(e.key)){keyput(+String('٠١٢٣٤٥٦٧٨٩'.indexOf(e.key)>=0?'٠١٢٣٤٥٦٧٨٩'.indexOf(e.key):e.key))}else if(e.key=='Backspace'){keyput('x')}});
 {const m=location.hash.match(/^#hw=(.*)$/);if(m){try{hwSet(decodeURIComponent(m[1]));st.ch='w';ch='w';save()}catch(e){}history.replaceState(null,'',location.pathname+location.search)}}
-start(0);
+if(!st.b1){st.b1=1;if(ch!='w')ch=st.ch='b';save()}
+ch=='b'?bGo():start(0);
+window.RDT={LB,spoken,nw,mk,BOOK,CH,autoS};
 }
 </script>
 
