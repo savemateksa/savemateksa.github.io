@@ -19,6 +19,7 @@
 <link rel="canonical" href="https://savemateksa.com/games/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#eadcb6">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="تسالي">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Lalezar&display=swap" rel="stylesheet">
 <style>
@@ -183,6 +184,8 @@ footer a{color:inherit}
 /* مشاركة اللعبة ونتائجي */
 .btn.wa{background:#12703f;border-color:#12703f;color:#fff}.btn.x{background:#000;border-color:#000;color:#fff}
 .btn.im{background:var(--red);border-color:var(--red);color:#fff}#gp{width:132px;aspect-ratio:4/5;border:1px solid var(--ink)}.gs.hot p{flex:1}
+.app{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 16px;margin-top:18px;padding:12px 14px;border:1px solid var(--ink)}.app[hidden]{display:none}.app img{display:block;border-radius:14px;border:1px solid var(--line)}.app b{font-size:22px;line-height:1.35}.app p{margin:0;color:var(--soft);font-size:17px;line-height:1.45}.app ol{list-style:arabic-indic;grid-column:1/-1;margin:6px 0 2px;padding-inline-start:26px;font-size:18px}
+@media(max-width:560px){.app{grid-template-columns:auto 1fr}.app .btn{grid-column:1/-1;min-height:46px}}
 .top2{margin-top:22px}.pips{gap:5px!important;margin-top:6px}.pips i{width:22px;height:9px;border:1px solid var(--ink)}.pips .on{background:var(--red);border-color:var(--red)}.share .res{display:block}
 #more{border-top:4px double var(--ink);margin-top:26px}#more .tiles{grid-template-columns:repeat(4,1fr)}#more .sec{margin-top:14px}#more h2{font-size:26px}
 .gs{border:1px solid var(--ink);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap}
@@ -252,6 +255,7 @@ footer a{color:inherit}
 
 <div class="sec"><h2>من الجرايد</h2><p>تتغير كل يوم</p></div><nav class="tiles" id="tn" aria-label="ألعاب الجرايد"></nav>
 <section class="share top2" aria-label="شارك نتيجتك"><div class="res"><p id="score"></p><div class="pips" id="pips" aria-hidden="true"></div></div><div><a class="btn wa" id="wa" target="_blank" rel="noopener">أرسلها واتساب</a><a class="btn x" id="tw" target="_blank" rel="noopener">انشرها في X</a><button class="btn im" id="ti" hidden>صورة نتيجتي</button></div></section>
+<section class="app" id="app" hidden aria-label="تسالي في جوالك"><img src="icon-192.png" alt="" width="64" height="64"><div><b>خل تسالي في جوالك</b><p>تفتحها من الشاشة الرئيسية زي أي تطبيق.</p></div><button class="btn" id="ab" aria-expanded="false" aria-controls="as">أضف تسالي لجوالك</button><ol id="as" hidden></ol></section>
 <div class="shelf"><div class="sec"><h2>من المجلات</h2><p>لغز جديد كل يوم، والقضية والاختبار كل أسبوع</p></div><nav class="tiles" id="tm" aria-label="ألعاب المجلات"></nav></div>
 <div class="pair"><section class="coupon"><h2>قسيمة الأسبوع</h2><p>حل لعبة وحدة كل يوم وينختم مربعك. بدون جوائز، بس فخر!</p><ol id="cp"></ol></section>
 <section class="prn"><h2>تحبها على ورق؟</h2><p>اطبع العدد وحلّه بالقلم مثل أول. ٤ صفحات، والحل ينزل بكرة.</p><button class="btn" id="prn">اطبع العدد</button></section></div>
@@ -877,6 +881,16 @@ function paper(){if($('pr').firstChild)return;
  pg(4,B('cs','قضية الأسبوع. واحد من الثلاثة كلامه ما يركب، مين؟',PR.cs+'<p class="ln">الجاني: <i></i> والسبب: <i></i></p>'),B('pq','اختبار الأسبوع. جاوب بصراحة، وهو للوناسة بس.',PR.pq))].join('')}
 {let t='';addEventListener('beforeprint',()=>{paper();t=document.title;document.title='تسالي العدد '+N});addEventListener('afterprint',()=>{if(t)document.title=t})}
 $('prn').onclick=()=>{paper();print()};
+// زر «أضف تسالي لجوالك»: نافذة التثبيت لو المتصفح يدعمها، وإلا خطوات تناسب الجهاز. يختفي لو الصفحة مفتوحة كتطبيق
+{const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),mob=ios||/Android/.test(ua),box=$('app'),b=$('ab'),ol=$('as');let ask;
+ // متصفح داخل تطبيق (واتساب، انستقرام، سناب…) ما فيه خيار الإضافة
+ const inapp=ios?!/Safari\//.test(ua)||/Snapchat|Instagram|FBA[NV]|Twitter|TikTok|musical_ly|BytedanceWebview/i.test(ua):/; wv\)|Snapchat|Instagram|FBA[NV]|Twitter|TikTok|musical_ly|BytedanceWebview/i.test(ua);
+ const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;box.hidden=app||!mob;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(!app)box.hidden=false});
+ addEventListener('appinstalled',()=>{ask=null;box.hidden=true});
+ b.onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();const{outcome}=await a.userChoice;if(outcome==='accepted')box.hidden=true;return}
+  const st=[...(inapp?[ios?'افتح savemateksa.com/games في سفاري، لأن المتصفح اللي داخل التطبيقات ما يضيفها.':'افتح savemateksa.com/games في كروم، لأن المتصفح اللي داخل التطبيقات ما يضيفها.']:[]),...(ios?['اضغط زر المشاركة (مربع فيه سهم لفوق). إذا ما لقيته اضغط النقاط الثلاث أول.','اختر «إضافة إلى الشاشة الرئيسية».','اضغط «إضافة»، وتلقى تسالي بين تطبيقاتك.']:['افتح قائمة المتصفح (النقاط الثلاث).','اختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق».','وافق، وتلقى تسالي بين تطبيقاتك.'])];
+  const o=ol.hidden;ol.replaceChildren(...st.map(x=>el('li','',x)));ol.hidden=!o;b.setAttribute('aria-expanded',o)}}
 
 for(const k in names){drawT(k);if(S[k].d)finish(k)}share();route(1);ready=true;
 </script>

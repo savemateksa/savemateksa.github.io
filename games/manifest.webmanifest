@@ -1,0 +1,18 @@
+{
+  "id": "/games/",
+  "name": "تسالي: ألعاب الجرايد أيام زمان",
+  "short_name": "تسالي",
+  "description": "كلمة السر وسودوكو ومتقاطعة وألغاز، وعدد جديد كل يوم.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/games/",
+  "scope": "/games/",
+  "display": "standalone",
+  "background_color": "#eadcb6",
+  "theme_color": "#eadcb6",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
