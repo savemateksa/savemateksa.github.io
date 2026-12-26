@@ -198,6 +198,17 @@ footer a{color:inherit}
 .log{list-style:none;margin:0;padding:0}.log li{display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px dotted var(--ink);padding:8px 0}
 .log b{font-size:20px}.log small{color:var(--soft);font-size:16px;margin-inline-start:10px}.log span{display:block;line-height:1.5}.log a{color:inherit;flex:none;max-width:9em;text-underline-offset:4px;min-height:42px;display:inline-flex;align-items:center}
 @media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stats div{border:0;border-bottom:1px solid var(--line)}}
+/* المتصدرين */
+.lb{border:1px solid var(--ink);padding:12px 16px;margin-bottom:14px}.lbt{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:4px double var(--ink)}.lbt h2{font-size:26px}
+.lbt a,.tpg a{color:inherit;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:42px}
+.lb form{margin-top:12px;background:#ffe3a0;border:3px double var(--red)}.lb form p{font-weight:700;font-size:20px}.lb small{display:block;margin-top:6px;font-size:16px;color:var(--soft)}
+.lbn{margin:8px 0 0}.lbn:empty{display:none}
+.lb ol,.tpg ol{list-style:none;margin:6px 0 0;padding:0;counter-reset:r}.lb li,.tpg li{counter-increment:r;display:flex;align-items:baseline;gap:10px;border-bottom:1px dotted var(--ink);padding:5px 4px}
+.lb li::before,.tpg li::before{content:counter(r,arabic-indic);min-width:1.4em;color:var(--red);font-weight:700}.lb li b,.tpg li b{flex:1;min-width:0;overflow-wrap:anywhere;unicode-bidi:isolate;text-align:start}.lb li span,.tpg li span{direction:ltr;font-weight:700}
+.lb .me,.tpg .me{background:var(--sel)}
+.tpg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 26px}.tpg a{font-weight:700;font-size:23px;border:0}.tpg>div{border-top:1px solid var(--ink)}.tpg p{margin:0;color:var(--soft)}
+@media(max-width:860px){.tpg{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.tpg{grid-template-columns:minmax(0,1fr)}.issues{flex-wrap:wrap;gap:0 14px}}
 /* الألعاب الضيقة في عمود واحد بالوسط */
 #mz,#dt,#od,#mt,#rb,#cs{max-width:580px;margin-inline:auto}
 #mz .sq,#dt .sq,#od .odds{max-width:none}
@@ -252,7 +263,7 @@ footer a{color:inherit}
  <div class="name"><h1>تسالي</h1><p>ألعاب الجرايد والمجلات، مثل أيام زمان</p></div>
  <div class="ear"><b>عدد جديد كل يوم</b>والحل ينزل بكرة</div>
 </header>
-<div class="date"><span id="date"></span><nav class="issues" aria-label="الأعداد"><button id="prev">العدد السابق</button><button id="next">العدد التالي</button><a href="#me">نتائجي</a></nav></div>
+<div class="date"><span id="date"></span><nav class="issues" aria-label="الأعداد"><button id="prev">العدد السابق</button><button id="next">العدد التالي</button><a href="#me">نتائجي</a><a href="#tp">المتصدرين</a></nav></div>
 
 <div class="sec"><h2>من الجرايد</h2><p>تتغير كل يوم</p></div><nav class="tiles" id="tn" aria-label="ألعاب الجرايد"></nav>
 <section class="share top2" aria-label="شارك نتيجتك"><div class="res"><p id="score"></p><div class="pips" id="pips" aria-hidden="true"></div></div><div><a class="btn wa" id="wa" target="_blank" rel="noopener">أرسلها واتساب</a><a class="btn x" id="tw" target="_blank" rel="noopener">انشرها في X</a><button class="btn im" id="ti" hidden>صورة نتيجتي</button></div></section>
@@ -296,6 +307,10 @@ footer a{color:inherit}
 
 <div id="mag"></div>
 <section id="mine" class="game" hidden aria-labelledby="h1m"><div class="head"><h2 id="h1m">نتائجي</h2></div><dl class="stats" id="st"></dl><ol class="log" id="lg"></ol><p class="how">نتائجك محفوظة في هذا الجهاز بس، وبدون تسجيل. إذا مسحت بيانات المتصفح أو غيّرت جوالك تنمسح.</p></section>
+<section id="tops" class="game" hidden aria-labelledby="h1t"><div class="head"><h2 id="h1t">المتصدرين</h2></div><p class="how" id="tpn"></p><div class="tpg" id="tpg"></div></section>
+<section class="lb" id="lb" hidden aria-labelledby="lbh"><div class="lbt"><h2 id="lbh"></h2><a href="#tp">كل المتصدرين</a></div>
+<form id="lbf" hidden><p><label for="lbi">سجّل اسمك مع الأسرع</label></p><div class="row"><input id="lbi" maxlength="16" autocomplete="nickname" enterkeyhint="done" placeholder="اسم مستعار"><button class="btn">سجلني</button></div><small>الاسم يطلع للكل، فلا تكتب رقمك ولا اسمك الكامل.</small></form>
+<p class="lbn" id="lbn" role="status"></p><ol id="lbo"></ol></section>
 <div class="gs" id="gs"><p></p><img id="gp" alt="صورة نتيجتك" hidden><div><button class="btn im" id="gi" hidden>صورة نتيجتي</button><a class="btn wa" id="gw" target="_blank" rel="noopener">أرسلها واتساب</a><a class="btn x" id="gx" target="_blank" rel="noopener">انشرها في X</a><button class="btn o" id="gn">غيرها</button></div></div>
 <section id="more"><div class="sec"><h2>باقي ألعاب العدد</h2></div><nav class="tiles" id="mr" aria-label="باقي الألعاب"></nav></section></div>
 <footer>من <a href="https://savemateksa.com/" target="_blank" rel="noopener">صديق التوفير</a></footer>
@@ -322,15 +337,16 @@ const puz=n=>{const[t,s,G,W,X,l,p,S,K]=PK.i[(n-1)%PK.i.length],[th,ws,se]=PK.t[t
 const KEY='tasali:'+LAUNCH+':'+N;
 let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
 S.ws??={f:[],t:0};S.su??={v:Array(81).fill(0),n:Array(81).fill(0),t:0};S.cw??={v:Array(81).fill(''),t:0};
+S.tm??={};S.td??={};S.hp??={};S.bd??={}; // وقت ألعاب المجلات: الجاري، والنهائي، ومن شاف الحل، ومن سجل في القائمة
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 let act=null,ready=false;
 // بعد الفوز نوصل المستخدم لزر المشاركة إذا كان برا الشاشة
-const show=()=>ready&&setTimeout(()=>$('gs').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),1100);
+const show=()=>ready&&setTimeout(()=>$($('lbf').hidden?'gs':'lb').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),1100);
 const clock=t=>ar(String(t/60|0).padStart(2,'0')+':'+String(t%60).padStart(2,'0'));
 const drawT=k=>$(k).querySelector('time').textContent=clock(S[k].t);
 const msg=(k,x,no)=>{const m=$(k).querySelector('.msg');m.textContent=x;m.classList.toggle('no',!!no)};
 const names={ws:'كلمة السر',su:'سودوكو',cw:'المتقاطعة'};
-function finish(k){if(!S[k].d){S[k].d=1;save()}$(k).classList.add('done');msg(k,'كفو! حليتها في '+clock(S[k].t));share();show()}
+function finish(k){if(!S[k].d){S[k].d=1;if(k==='ws'&&S.ws.f.length<Z.ws.words.length)S.hp.ws=1;save()}$(k).classList.add('done');msg(k,'كفو! حليتها في '+clock(S[k].t));share();show()}
 setInterval(()=>{if(act&&!S[act].d&&!document.hidden){S[act].t++;drawT(act);save()}},1000);
 for(const k in names)$(k).addEventListener('pointerdown',()=>act=k),$(k).addEventListener('focusin',()=>act=k);
 
@@ -704,8 +720,13 @@ f:(h,c)=>RE(0,0,300,150,c[0],K)+RE(0,158,300,62,c[1],K)+RE(0,150,300,9,'#8a5a34'
 S.mg??={};S.df??=[];
 const MGN={df:'الفروق السبعة',mz:'المتاهة',mt:'أعواد الكبريت',dt:'وصّل النقاط',od:'الشكل المختلف',rb:'الريبوس',cs:'من الجاني؟',pq:'اعرف شخصيتك'};
 const WK=(N-1)/7|0,mr=MAG.rng(N*31+5);
-const mdone=(k,x=1)=>{S.mg[k]=x;save();$(k).classList.add('done');share();if(k!=='cs'&&k!=='pq')show()};
-function sec(k,title,how,html){const s=el('section','game mag');s.id=k;s.innerHTML=`<div class="head"><h2></h2></div><div class="stamp">انحلّت</div><p class="how"></p>${html}<p class="msg" role="status"></p>`;s.querySelector('h2').textContent=title;s.querySelector('.how').textContent=how;$('mag').append(s);s.addEventListener('pointerdown',()=>act=null);if(S.mg[k])s.classList.add('done');return s}
+// الألعاب اللي لها قائمة متصدرين: الأسرع. «من الجاني» و«شخصيتك» ما فيها سباق
+const TM=['ws','su','cw','df','mz','mt','dt','od','rb'];
+for(const k of TM)if(!names[k]&&S.mg[k]&&S.td[k]==null)S.hp[k]??=2;if(S.ws.d&&S.ws.f.length<Z.ws.words.length)S.hp.ws=1;
+const secs=k=>names[k]?S[k].d?S[k].t:null:S.td[k]??null,drawM=k=>$(k).querySelector('time').textContent=clock(S.td[k]??S.tm[k]??0),cheat=k=>{if(!S.mg[k]&&!S.hp[k]){S.hp[k]=1;save();gshare()}};
+setInterval(()=>{const k=view;if(TM.includes(k)&&!names[k]&&!S.mg[k]&&!S.hp[k]&&S.td[k]==null&&!document.hidden){S.tm[k]=(S.tm[k]||0)+1;drawM(k);save()}},1000);
+const mdone=(k,x=1)=>{if(TM.includes(k)&&!S.hp[k])S.td[k]??=S.tm[k]||0;S.mg[k]=x;save();$(k).classList.add('done');share();if(k!=='cs'&&k!=='pq')show()};
+function sec(k,title,how,html){const s=el('section','game mag');s.id=k;s.innerHTML=`<div class="head"><h2></h2>${TM.includes(k)?'<time></time>':''}</div><div class="stamp">انحلّت</div><p class="how"></p>${html}<p class="msg" role="status"></p>`;s.querySelector('h2').textContent=title;s.querySelector('.how').textContent=how;$('mag').append(s);s.addEventListener('pointerdown',()=>act=null);if(S.mg[k])s.classList.add('done');if(TM.includes(k))drawM(k);return s}
 const pt=(svg,e)=>{const r=svg.getBoundingClientRect(),v=svg.viewBox.baseVal;return[v.x+(e.clientX-r.left)/r.width*v.width,v.y+(e.clientY-r.top)/r.height*v.height]};
 const poly=(cells,f)=>{const w=Math.max(...cells.map(c=>c[0]))+1,h=Math.max(...cells.map(c=>c[1]))+1;return`<svg viewBox="${w/2-2.2} ${h/2-2.2} 4.4 4.4">${cells.map(([x,y])=>`<rect x="${x}" y="${y}" width="1" height="1" fill="${f}" stroke="#1e1a14" stroke-width=".07"/>`).join('')}</svg>`};
 const TH={},PR={}; // TH صورة الفهرس، PR نسخة الورق
@@ -720,7 +741,7 @@ const v=[...s.querySelectorAll('.box')];let peek=false;
 const draw=()=>v.forEach((x,i)=>x.innerHTML=pic(i?hid:new Set,ds.map((d,k)=>S.df.includes(k)||peek?`<circle cx="${d[1]}" cy="${d[2]}" r="${d[3]}" fill="none" stroke="${S.df.includes(k)?'#d11f12':'#1f3f94'}" stroke-width="3"/>`:'').join('')));
 v.forEach(x=>x.onclick=e=>{if(peek||S.mg.df)return;const[a,b]=pt(x,e);let k=-1,bd=99;ds.forEach((d,i)=>{const q=Math.hypot(d[1]-a,d[2]-b);if(q<Math.max(15,d[3])&&q<bd&&!S.df.includes(i)){bd=q;k=i}});
  if(k<0)return msg('df','ما فيه فرق جديد هنا',1);S.df.push(k);save();draw();if(S.df.length===7){mdone('df');msg('df','كفو! لقيت السبعة كلها')}else msg('df',`لقيت ${ar(S.df.length)} من ٧`)});
-s.querySelector('.btn').onclick=()=>{if(S.mg.df)return;peek=true;draw();msg('df','الباقي معلّم بالأزرق')};draw()}
+s.querySelector('.btn').onclick=()=>{if(S.mg.df)return;cheat('df');peek=true;draw();msg('df','الباقي معلّم بالأزرق')};draw()}
 
 {// المتاهة
 const n=13,o=MAG.maze(n,mr),a0=n-1,z0=n*(n-1);let w='';for(let i=0;i<n*n;i++){const x=i%n,y=i/n|0;if(!(o[i]&1))w+=`M${x} ${y}h1`;if(!(o[i]&8))w+=`M${x} ${y}v1`}w+=`M0 ${n}h${n}M${n} 0v${n}`;
@@ -751,7 +772,7 @@ v.onclick=e=>{if(lock||S.mg.mt)return;const[a,b]=pt(v,e);let k=-1,bd=14;P.forEac
  if(k<0)return;const c=P[k];if(st[c[0]]&c[1]){up=up===k?null:k;msg('mt',up==null?'':'وين تحطه؟ اضغط على مكان منقّط');return draw()}
  const f=P[up];st[f[0]]&=~f[1];st[c[0]]|=c[1];up=null;draw();
  if(MAG.right(st)){mdone('mt');msg('mt','صح عليك! عود واحد وانضبطت')}else{lock=true;msg('mt','مو هذي، رجّعت العود مكانه',1);setTimeout(()=>{st=[...s0];lock=false;draw()},1300)}};
-s.querySelector('.btn').onclick=()=>{if(S.mg.mt)return;lock=true;up=null;st=[...sol];draw();msg('mt','هذا الحل. بكرة معادلة جديدة')};draw()}
+s.querySelector('.btn').onclick=()=>{if(S.mg.mt)return;cheat('mt');lock=true;up=null;st=[...sol];draw();msg('mt','هذا الحل. بكرة معادلة جديدة')};draw()}
 
 {// وصّل النقاط
 // كل دورة تنقلب الرسمة وتتغير نقطة البداية، حتى ما تصير نسخة من اللي قبلها
@@ -770,7 +791,7 @@ const R=[[6,5],[6,6],[9,7]].map(a=>MAG.odd(...a,mr)),col=['#e2622b','#0f6f72','#
 TH.od=`<svg viewBox="0 0 90 60">${R[0].items.map((c,i)=>poly(c,col[0]).replace('<svg ',`<svg x="${6+i%3*27}" y="${4+(i/3|0)*27}" width="24" height="24" `)).join('')}</svg>`;
 PR.od=R.map((x,j)=>`<div class="ro"><b>${ar(j+1)}</b>${x.items.map(c=>poly(c,'#bbb')).join('')}</div>`).join('');
 const s=sec('od',MGN.od,'كلها نفس القطعة بس ملفوفة، إلا وحدة معكوسة كأنها في المراية. طلّعها. ثلاث جولات.','<div class="odds"></div>'),g=s.querySelector('.odds');
-function draw(){g.textContent='';R[r].items.forEach((c,i)=>{const b=el('button');b.type='button';b.setAttribute('aria-label','شكل '+ar(i+1));b.innerHTML=poly(c,S.mg.od&&i===R[r].ans?'#d11f12':col[r]);b.onclick=()=>{if(S.mg.od)return;if(i!==R[r].ans){b.classList.add('x');return msg('od','هذي مثلهم، بس ملفوفة',1)}if(r<2){r++;draw();msg('od',`صح! الجولة ${ar(r+1)} من ٣`)}else{mdone('od');draw();msg('od','عينك صقر! خلصت الجولات الثلاث')}};g.append(b)})}draw()}
+function draw(){g.textContent='';R[r].items.forEach((c,i)=>{const b=el('button');b.type='button';b.setAttribute('aria-label','شكل '+ar(i+1));b.innerHTML=poly(c,S.mg.od&&i===R[r].ans?'#d11f12':col[r]);b.onclick=()=>{if(S.mg.od)return;if(i!==R[r].ans){if(!b.classList.contains('x')){b.classList.add('x');S.tm.od=(S.tm.od||0)+5;drawM('od');save()}return msg('od','هذي مثلهم، بس ملفوفة. زادت ٥ ثواني',1)}if(r<2){r++;draw();msg('od',`صح! الجولة ${ar(r+1)} من ٣`)}else{mdone('od');draw();msg('od','عينك صقر! خلصت الجولات الثلاث')}};g.append(b)})}draw()}
 
 {// الريبوس
 const z=REBUS[(N-1)%REBUS.length];TH.rb=`<svg viewBox="0 0 90 60"><text x="45" y="38" font-size="19" font-weight="700" text-anchor="middle" direction="rtl">${z.p.map(x=>x.split(':')[0].replace('+','')).join(' + ')}</text></svg>`;
@@ -779,7 +800,7 @@ z.p.forEach((x,i)=>{if(i)s.querySelector('.reb').append(el('s','','+'));s.queryS
 PR.rb=s.querySelector('.reb').innerHTML;PR.rbq=`كلمة من ${ar(z.a.length)} حروف: ${z.c}`;PR.rbn=z.a.length;
 const f=s.querySelector('form');if(S.mg.rb)$('rbi').value=z.a;
 f.onsubmit=e=>{e.preventDefault();const v=$('rbi').value;if(!v.trim())return;if(loose(v)===loose(z.a)){mdone('rb');msg('rb',`صح! ${z.a}`)}else msg('rb','مو هي، قل اسم الصورة بصوت عالي وجرّب',1)};
-s.querySelector('.tools .btn').onclick=()=>msg('rb',`الحل: ${z.a}`)}
+s.querySelector('.tools .btn').onclick=()=>{cheat('rb');msg('rb',`الحل: ${z.a}`)}}
 
 {// من القاتل
 const z=CASES[WK%CASES.length];TH.cs=`<svg viewBox="0 0 90 60"><circle cx="40" cy="25" r="16" fill="#cfe8e6" stroke="#1e1a14" stroke-width="3"/><path d="M52 37l16 15" stroke="#8a5a34" stroke-width="7" stroke-linecap="round"/><text x="40" y="33" font-size="22" font-weight="700" text-anchor="middle" fill="#c3271b">؟</text></svg>`;
@@ -810,7 +831,7 @@ function gtext(k){const u=URL_+'#'+N+'/'+k,t=names[k]?` في ${clock(S[k].t)}`:'
  if(k==='cs'&&S.mg.cs)return S.mg.cs-1===CASES[WK%CASES.length].a?`🔎 مسكت الجاني في قضية «${CASES[WK%CASES.length].t}» من أول اتهام!\nتقدر تكشفه؟ 👇\n${u}`:`🔎 قضية «${CASES[WK%CASES.length].t}» خدعتني!\nشف تقدر تكشف الجاني 👇\n${u}`;
  if(k==='pq')return`${QUIZ[WK%QUIZ.length].t}\nاختبار سريع من أربع أسئلة، جرّبه 👇\n${u}`;
  return fin(k)?`✅ حليت «${ALL[k]}»${t}، تسالي العدد ${ar(N)}\nتقدر تغلبني؟ 👇\n${u}`:`أتحداك تحل «${ALL[k]}» اليوم في تسالي 👇\n${u}`}
-function gshare(){const on=ALL[view];$('gs').hidden=!on;if(!on)return;const f=!!fin(view),x=gtext(view);$('gs').classList.toggle('hot',f);$('gs').firstChild.textContent=view==='pq'?'شف وش يطلع لربعك':view==='cs'&&f&&S.mg.cs-1!==CASES[WK%CASES.length].a?'شف ربعك تخدعهم بعد؟':f?'ورّهم شطارتك':'صعبت عليك؟ أرسلها لواحد من ربعك';
+function gshare(){lb();const on=ALL[view];$('gs').hidden=!on;if(!on)return;const f=!!fin(view),x=gtext(view);$('gs').classList.toggle('hot',f);$('gs').firstChild.textContent=view==='pq'?'شف وش يطلع لربعك':view==='cs'&&f&&S.mg.cs-1!==CASES[WK%CASES.length].a?'شف ربعك تخدعهم بعد؟':f?'ورّهم شطارتك':'صعبت عليك؟ أرسلها لواحد من ربعك';
  $('gw').href='https://wa.me/?text='+encodeURIComponent(x);$('gx').href='https://x.com/intent/post?text='+encodeURIComponent(x);$('gn').hidden=!navigator.share;$('gn').onclick=()=>navigator.share({text:x}).catch(()=>{});
  $('gi').hidden=!f;$('gp').hidden=true;if(f){const v=view;card(v).then(b=>{if(view===v){$('gp').src=b.u;$('gp').hidden=false}}).catch(()=>{});$('gi').onclick=()=>sendCard(v,x)}}
 // صورة النتيجة: قصاصة جريدة ٤:٥ بدون ما تكشف الحل. تنرسم بعد الحل على طول حتى تفتح قائمة المشاركة بسرعة
@@ -841,6 +862,24 @@ async function drawCard(k){
  const b=await new Promise((y,n)=>c.toBlob(b=>b?y(b):n(Error('blob')),'image/png'));return{f:new File([b],`tasali-${N}${k?'-'+k:''}.png`,{type:'image/png'}),u:URL.createObjectURL(b)}}
 // الجوال: قائمة المشاركة بالصورة والنص. الكمبيوتر: تنحفظ الصورة
 async function sendCard(k,x){try{const{f,u}=await card(k);if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))return await navigator.share({files:[f],text:x});const a=el('a');a.href=u;a.download=f.name;a.click()}catch(e){if(e.name!=='AbortError')alert('ما ضبطت الصورة، جرّب مرة ثانية')}}
+// ---- قائمة المتصدرين: الاسم المستعار والوقت على سيرفرنا، ولو تعطل ما تتأثر الألعاب
+const API=local?'http://127.0.0.1:8797/tasali/':'https://events.savemateksa.com/tasali/';
+let TP=null,tpAt=0;const tops=()=>{if(!TP||Date.now()-tpAt>2e4){tpAt=Date.now();TP=fetch(API+'top?n='+N).then(r=>r.ok?r.json():Promise.reject());TP.catch(()=>{TP=null})}return TP};
+const row=(k,[a,t,id])=>{const l=el('li',id===S.bd[k]?.tag?'me':'');l.append(el('b','',a),el('span','',clock(t)));return l};
+function lb(){const k=view,on=TM.includes(k);$('lb').hidden=!on;if(!on)return;const s=secs(k),me=S.bd[k],old=N!==today();
+ $('lbh').textContent=old?`الأسرع في العدد ${ar(N)}`:'الأسرع اليوم';$('lbf').hidden=old||s==null||!!S.hp[k]||!!me;
+ const say=x=>{$('lbn').textContent=x},hint=S.hp[k]===1?(k==='ws'?'القائمة للي يشطب كل الكلمات قبل ما يجاوب.':'شفت الحل، فهالمرة برا القائمة.'):S.hp[k]?'حليتها قبل ما تنزل القائمة، فرصتك في عدد بكرة.':me?`سجلناك يا ${me.name}، وقتك ${clock(me.t)}.`:old||s!=null?'':k==='ws'?'اشطب كل الكلمات ثم اكتب كلمة السر، ويطلع لك مكان تسجل فيه اسمك.':'حلها ويطلع لك مكان تسجل فيه اسمك.';
+ say(hint);tops().then(d=>{if(view!==k)return;const o=d[k],mine=o&&S.bd[k]?o.top.findIndex(x=>x[2]===S.bd[k].tag)+1:0;$('lbo').replaceChildren(...(o?o.top.map(x=>row(k,x)):[]));
+  say(S.bd[k]?`سجلناك يا ${S.bd[k].name}. ترتيبك ${ar(mine||S.bd[k].rank)} من ${ar(o?o.total:1)}، ووقتك ${clock(S.bd[k].t)}.`:o?hint:old?'ما سجل أحد في هذا العدد.':(hint+(S.hp[k]===1?'':' القائمة فاضية، كن أول واحد.')).trim())}).catch(()=>{if(view===k){$('lbo').replaceChildren();say('القائمة مو متاحة الحين، ووقتك محفوظ في جهازك.')}})}
+$('lbf').onsubmit=async e=>{e.preventDefault();const k=view,name=$('lbi').value.trim(),b=$('lbf').querySelector('button'),no=x=>{$('lbn').textContent=x};if(!name)return $('lbi').focus();if(b.disabled)return;b.disabled=true;
+ try{let id=localStorage.getItem('tasali:id');if(!id){id=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('tasali:id',id)}
+  const t=secs(k),r=await fetch(API+'score',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({n:N,g:k,t,name,id})}),d=await r.json();
+  if(r.ok){localStorage.setItem('tasali:name',d.name);S.bd[k]={tag:d.tag,rank:d.rank,name:d.name,t};save();TP=Promise.resolve(d.games);tpAt=Date.now();if(view===k)lb()}
+  else no({name:'الاسم ما ينفع. اكتب من حرفين إلى ١٦ حرف، بدون رموز ولا أرقام طويلة.',closed:'هذا العدد خلص وقته، سجل في عدد اليوم.',time:'الوقت هذا ما ينقبل في القائمة.',slow:'المحاولات كثيرة، جرّب بعد شوي.'}[d.error]||'ما تسجلت، جرّب مرة ثانية.')
+ }catch{no('ما تسجلت، شيك على النت وجرّب مرة ثانية.')}b.disabled=false};
+try{$('lbi').value=localStorage.getItem('tasali:name')||''}catch{}
+function allTops(){$('tpn').textContent=`أسرع ثلاثة في كل لعبة، العدد ${ar(N)}. الوقت ينحسب واللعبة مفتوحة قدامك بس.`;$('tpg').textContent='';
+ tops().then(d=>{if(view!=='tp')return;$('tpg').replaceChildren(...TM.map(k=>{const b=el('div'),h=el('a','',ALL[k]),o=d[k];h.href='#'+pre+k;b.append(h);if(o){const l=el('ol');l.append(...o.top.slice(0,3).map(x=>row(k,x)));b.append(l)}else b.append(el('p','',N===today()?'فاضية، كن أول واحد':'ما سجل أحد'));return b}))}).catch(()=>{if(view==='tp')$('tpg').replaceChildren(el('p','','القائمة مو متاحة الحين، جرّب بعد شوي.'))})}
 // نتائج كل الأعداد من ذاكرة الجهاز
 function mine(){const T=today(),rows=[];for(let n=T;n>=1;n--){let q=null;try{q=n===N?S:JSON.parse(localStorage.getItem('tasali:'+LAUNCH+':'+n))}catch{}rows.push([n,Object.keys(ALL).filter(k=>q&&(names[k]?q[k]?.d:q.mg?.[k])),q])}
  const tot=rows.reduce((a,r)=>a+r[1].length,0);let run=0;for(let i=rows[0][1].length?0:1;rows[i]?.[1].length;i++)run++;
@@ -856,10 +895,10 @@ function share(){gshare();const d=Object.keys(ALL).filter(fin),t=d.length;$('sco
  const w=WK*7+1;$('cp').textContent='';for(let i=0;i<7;i++){let q=null;try{q=w+i===N?S:JSON.parse(localStorage.getItem('tasali:'+LAUNCH+':'+(w+i)))}catch{}const on=q&&(q.ws?.d||q.su?.d||q.cw?.d||Object.keys(q.mg||{}).length);const l=el('li',on?'on':'',on?'تم':ar(i+1));$('cp').append(l)}}
 let view='';
 function route(first){const m=/^#(?:(\d+)\/?)?([a-z]{2})?$/.exec(location.hash)||[],n=m[1]?Math.min(+m[1]||1,today()):today();if(!first&&n!==N)return location.reload();
- view=ALL[m[2]]||m[2]==='me'?m[2]:'';$('mine').hidden=view!=='me';$('nx').hidden=view==='me';if(view==='me')mine();gshare();act=names[view]?view:null;$('home').hidden=!!view;$('play').hidden=!view;for(const k in ALL)$(k).hidden=k!==view;
- if(view==='me')$('back').href=home();else if(view){const o=Object.keys(ALL),i=o.indexOf(view),nx=[...o.slice(i+1),...o.slice(0,i)].find(k=>!fin(k))||o[(i+1)%11];$('back').href=home();$('nx').href='#'+pre+nx;$('nx').textContent='التالية: '+ALL[nx]}
+ view=ALL[m[2]]||m[2]==='me'||m[2]==='tp'?m[2]:'';$('mine').hidden=view!=='me';$('tops').hidden=view!=='tp';$('nx').hidden=!ALL[view];if(view==='me')mine();if(view==='tp')allTops();gshare();act=names[view]?view:null;$('home').hidden=!!view;$('play').hidden=!view;for(const k in ALL)$(k).hidden=k!==view;
+ if(view&&!ALL[view])$('back').href=home();else if(view){const o=Object.keys(ALL),i=o.indexOf(view),nx=[...o.slice(i+1),...o.slice(0,i)].find(k=>!fin(k))||o[(i+1)%11];$('back').href=home();$('nx').href='#'+pre+nx;$('nx').textContent='التالية: '+ALL[nx]}
  {const o=Object.keys(ALL),i=o.indexOf(view),r=[...o.slice(i+1),...o.slice(0,Math.max(i,0))].filter(k=>!fin(k)&&k!==view).slice(0,4);$('more').hidden=!view||!r.length;$('mr').replaceChildren(...r.map(k=>TL[k].cloneNode(true)))}
- document.title=(view?(ALL[view]||'نتائجي')+' | ':'')+'تسالي: ألعاب الجرايد والمجلات أيام زمان';if(!first)scrollTo(0,0)}
+ document.title=(view?(ALL[view]||(view==='tp'?'المتصدرين':'نتائجي'))+' | ':'')+'تسالي: ألعاب الجرايد والمجلات أيام زمان';if(!first)scrollTo(0,0)}
 addEventListener('hashchange',()=>route());
 
 // ---- نسخة الورق: ٤ صفحات A4 فاضية للحل بالقلم، تنبني وقت الطباعة
